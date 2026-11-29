@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SudokuVariants from "../ReactPages/SudokuVariants.tsx";
+import "../styles.css";
+---
+
+<Layout title="X Sudoku - Sudoku Variants | Sudoku Plays">
+    <h1 class="sr-only">Play X Sudoku Online</h1>
+    <SudokuVariants client:load />
+</Layout>
