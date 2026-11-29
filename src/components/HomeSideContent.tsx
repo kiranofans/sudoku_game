@@ -37,7 +37,7 @@ export const HomeSideContent: React.FC = () => {
                 {/* Block 3: How to play */}
                 <section className="py-4">
                     <h2 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight mb-2">
-                        How to Play
+                        First Time Playing Sudoku?
                     </h2>
                     <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-2.5">
                         New to SudokuPlays? Open the <b>Quick Guide</b> dropdown on the top right corner for a quick overview for each Sudoku variant,

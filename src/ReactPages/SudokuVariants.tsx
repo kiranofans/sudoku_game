@@ -15,7 +15,7 @@ export default function SudokuVariants() {
                 </aside>
             }
             pageHeading={
-                <h1 className="mb-4 text-2xl font-bold text-gray-900 dark:text-gray-100">
+                <h1 className="mb-4 self-start text-left text-xl font-semibold text-gray-700 dark:text-gray-100">
                     Try Diagonal Sudoku aka X Sudoku Online
                 </h1>
             }

@@ -36,14 +36,20 @@ export function SudokuVariantsWidget({
     const availableVariations = sudokuVariations.filter((variation) => variation.id !== currentVariant);
 
     return (
-        <div className={isSidebar ? 'flex w-full flex-col gap-3' : 'mt-4 flex snap-x gap-4 overflow-x-auto pb-3'}>
-            {availableVariations.map((variation) => (
-                <article
-                    key={variation.id}
-                    className={`rounded-2xl border border-gray-200 dark:border-gray-700 ${
-                        isSidebar ? 'w-full p-3' : 'w-[22rem] max-w-full shrink-0 snap-start p-4'
-                    }`}
-                >
+        <>
+            {isSidebar && (
+                <h2 className="mb-3 text-lg font-bold text-gray-900 dark:text-gray-100">
+                    Other Sudoku Variants
+                </h2>
+            )}
+            <div className={isSidebar ? 'flex w-full flex-col gap-3' : 'mt-4 flex snap-x gap-4 overflow-x-auto pb-3'}>
+                {availableVariations.map((variation) => (
+                    <article
+                        key={variation.id}
+                        className={`rounded-2xl border border-gray-200 dark:border-gray-700 ${
+                            isSidebar ? 'w-full p-3' : 'w-[22rem] max-w-full shrink-0 snap-start p-4'
+                        }`}
+                    >
                     <svg
                         aria-label={variation.id === 'x-sudoku' ? 'A Sudoku grid with both long diagonals highlighted' : 'A classic Sudoku grid'}
                         className={`mx-auto block aspect-square w-full ${isSidebar ? 'max-w-[9rem]' : 'max-w-[18rem]'}`}
@@ -80,9 +86,10 @@ export function SudokuVariantsWidget({
                         Play now
                         <span aria-hidden="true">→</span>
                     </a>
-                </article>
-            ))}
-        </div>
+                    </article>
+                ))}
+            </div>
+        </>
     );
 }
 
