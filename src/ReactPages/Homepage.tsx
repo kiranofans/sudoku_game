@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { ThemeProvider } from '@/components/ThemeContext.tsx';
 import { generateSudoku, Difficulty } from '@/lib/generatesSudoku.ts';
 import { trackGA4Event } from '@/lib/analytics';
@@ -27,9 +27,11 @@ type CellNotes = Set<number>;
 interface HomepageProps {
     initialGameMode?: GameMode;
     showHomeContent?: boolean;
+    pageHeading?: ReactNode;
+    sideContent?: ReactNode;
 }
 
-function Homepage({ initialGameMode = 'sudoku', showHomeContent = true }: HomepageProps) {
+function Homepage({ initialGameMode = 'sudoku', showHomeContent = true, pageHeading, sideContent }: HomepageProps) {
     const { KnownIssuesBox } = SmallUiWidgets;
     const issues = getLatestKnownIssues();
 
@@ -454,7 +456,8 @@ function Homepage({ initialGameMode = 'sudoku', showHomeContent = true }: Homepa
                     and timer control, all in a fast, mobile-friendly experience for iOS and Android.
                 </div>
 
-                <div className="sudoku-app !max-w-7xl w-full mx-auto px-3 sm:px-6" style={{ maxWidth: '1240px' }}>
+                <div className="sudoku-app !max-w-7xl w-full mx-auto px-2 sm:px-6" style={{ maxWidth: '1240px' }}>
+                    {pageHeading}
                     <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 lg:gap-10 xl:gap-14 w-full">
                         {/* Sudoku game: Board, controls and game information */}
                         <div className="flex flex-col items-center w-full max-w-[720px]">
@@ -658,7 +661,7 @@ function Homepage({ initialGameMode = 'sudoku', showHomeContent = true }: Homepa
                             />
                         </div>
 
-                        {showHomeContent && <HomeSideContent />}
+                        {sideContent ?? (showHomeContent && <HomeSideContent />)}
                     </div>
                 </div>
                 {

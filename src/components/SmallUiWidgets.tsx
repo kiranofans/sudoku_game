@@ -3,6 +3,89 @@ import React, { useEffect, useRef } from "react";
 
 import ExpandableBox from "./ExpandableBox";
 
+type SudokuVariantId = 'classic' | 'x-sudoku';
+
+const sudokuVariations: {
+    id: SudokuVariantId;
+    title: string;
+    description: string;
+    href: string;
+}[] = [
+    {
+        id: 'x-sudoku',
+        title: 'Diagonal Sudoku (X Sudoku)',
+        description: 'Both diagonals must also contain numbers 1–9.',
+        href: '/sudokuVariants',
+    },
+    {
+        id: 'classic',
+        title: 'Classic Sudoku',
+        description: 'Fill each row, column, and 3×3 box with numbers 1–9.',
+        href: '/',
+    },
+];
+
+export function SudokuVariantsWidget({
+    layout = 'horizontal',
+    currentVariant = 'classic',
+}: {
+    layout?: 'horizontal' | 'sidebar';
+    currentVariant?: SudokuVariantId;
+}) {
+    const isSidebar = layout === 'sidebar';
+    const availableVariations = sudokuVariations.filter((variation) => variation.id !== currentVariant);
+
+    return (
+        <div className={isSidebar ? 'flex w-full flex-col gap-3' : 'mt-4 flex snap-x gap-4 overflow-x-auto pb-3'}>
+            {availableVariations.map((variation) => (
+                <article
+                    key={variation.id}
+                    className={`rounded-2xl border border-gray-200 dark:border-gray-700 ${
+                        isSidebar ? 'w-full p-3' : 'w-[22rem] max-w-full shrink-0 snap-start p-4'
+                    }`}
+                >
+                    <svg
+                        aria-label={variation.id === 'x-sudoku' ? 'A Sudoku grid with both long diagonals highlighted' : 'A classic Sudoku grid'}
+                        className={`mx-auto block aspect-square w-full ${isSidebar ? 'max-w-[9rem]' : 'max-w-[18rem]'}`}
+                        role="img"
+                        viewBox="0 0 300 300"
+                    >
+                        <rect x="10" y="10" width="280" height="280" rx="8" fill="#eff6ff" />
+                        {[10, 103.33, 196.66, 290].map((point) => (
+                            <React.Fragment key={point}>
+                                <line x1={point} y1="10" x2={point} y2="290" stroke="#60a5fa" strokeWidth="5" />
+                                <line x1="10" y1={point} x2="290" y2={point} stroke="#60a5fa" strokeWidth="5" />
+                            </React.Fragment>
+                        ))}
+                        {variation.id === 'x-sudoku' && (
+                            <>
+                                <line x1="10" y1="10" x2="290" y2="290" stroke="#329f93" strokeWidth="7" opacity="0.8" />
+                                <line x1="290" y1="10" x2="10" y2="290" stroke="#329f93" strokeWidth="7" opacity="0.8" />
+                            </>
+                        )}
+                        <text x="54" y="79" fontSize="48" fontWeight="700" fill="#111827">5</text>
+                        <text x="139" y="171" fontSize="48" fontWeight="700" fill="#111827">7</text>
+                        <text x="229" y="254" fontSize="48" fontWeight="700" fill="#111827">3</text>
+                    </svg>
+                    <h3 className={`mt-4 font-bold text-gray-900 dark:text-gray-100 ${isSidebar ? 'text-lg' : 'text-xl'}`}>
+                        {variation.title}
+                    </h3>
+                    <p className={`mt-3 leading-relaxed text-gray-600 dark:text-gray-300 ${isSidebar ? 'text-sm' : 'text-base'}`}>
+                        {variation.description}
+                    </p>
+                    <a
+                        href={variation.href}
+                        className={`mt-3 inline-flex items-center gap-2 font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 ${isSidebar ? 'text-sm' : 'text-base'}`}
+                    >
+                        Play now
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+            ))}
+        </div>
+    );
+}
+
 /**
  * Small UI Widgets Collection
  * A grouped set of reusable UI components
