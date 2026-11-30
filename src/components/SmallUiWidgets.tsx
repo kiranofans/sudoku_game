@@ -107,7 +107,7 @@ export function SudokuVariantsWidget({
                     <p className="mb-3">You can also check the <b>Quick Play Guide</b> dropdown on the top right.
                         For more details, check the <strong>{activeVariation.guideTitle}</strong> Play Guide:
                     </p>
-                    <a href="/{activeVariation.guideTitle.toLowerCase().replace(/\s+/g, '-')}Guide"
+                    <a href="/sudokuVariantsGuide"
                         className="gap-3">
                         {activeVariation.guideTitle} Play Guide <span aria-hidden="true">→</span>
                     </a>
