@@ -5,25 +5,33 @@ import ExpandableBox from "./ExpandableBox";
 
 type SudokuVariantId = 'classic' | 'x-sudoku';
 
-const sudokuVariations: {
+type SudokuVariation = {
     id: SudokuVariantId;
     title: string;
     description: string;
     href: string;
-}[] = [
-        {
-            id: 'x-sudoku',
-            title: 'Diagonal Sudoku (X Sudoku)',
-            description: 'Both diagonals must also contain numbers 1–9.',
-            href: '/sudokuVariants',
-        },
-        {
-            id: 'classic',
-            title: 'Classic Sudoku',
-            description: 'Fill each row, column, and 3×3 box with numbers 1–9.',
-            href: '/',
-        },
-    ];
+    guideTitle: string;
+    guideDescription: string;
+};
+
+const sudokuVariations: Record<SudokuVariantId, SudokuVariation> = {
+    'x-sudoku': {
+        id: 'x-sudoku',
+        title: 'Diagonal Sudoku (X Sudoku)',
+        description: 'Both diagonals must also contain numbers 1–9.',
+        href: '/sudokuVariants',
+        guideTitle: 'Diagonal Sudoku (X Sudoku)',
+        guideDescription: 'Follow the standard Sudoku rules, and make sure both long diagonals contain 1–9 exactly once.',
+    },
+    classic: {
+        id: 'classic',
+        title: 'Classic Sudoku',
+        description: 'Fill each row, column, and 3×3 box with numbers 1–9.',
+        href: '/',
+        guideTitle: 'Classic Sudoku Guide',
+        guideDescription: 'Fill every row, column, and 3×3 box with the numbers 1–9 exactly once.',
+    },
+};
 
 export function SudokuVariantsWidget({
     layout = 'horizontal',
@@ -33,22 +41,23 @@ export function SudokuVariantsWidget({
     currentVariant?: SudokuVariantId;
 }) {
     const isSidebar = layout === 'sidebar';
-    const availableVariations = sudokuVariations.filter((variation) => variation.id !== currentVariant);
+    const activeVariation = sudokuVariations[currentVariant];
+    const availableVariations = Object.values(sudokuVariations).filter((variation) => variation.id !== currentVariant);
 
     return (
         <>
-            {isSidebar && (
-                <h2 className="mb-3 text-lg font-bold text-gray-900 dark:text-gray-100">
-                    Other Sudoku Variants
-                </h2>
-            )}
             <div className={isSidebar ? 'flex w-full flex-col gap-3' : 'mt-4 flex snap-x gap-4 overflow-x-auto pb-3'}>
-                {availableVariations.map((variation) => (
+                {availableVariations.map((variation, index) => (
                     <article
                         key={variation.id}
-                        className={`rounded-2xl border border-gray-200 dark:border-gray-700 ${isSidebar ? 'w-full p-3' : 'w-[22rem] max-w-full shrink-0 snap-start p-4'
+                        className={`rounded-xl border border-gray-200 dark:border-gray-700 ${isSidebar ? 'w-full p-3' : 'w-[22rem] max-w-full shrink-0 snap-start p-4'
                             }`}
                     >
+                        {isSidebar && index === 0 && (
+                            <h2 className="mb-3 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900 dark:border-gray-700 dark:text-gray-100">
+                                Other Sudoku Variants
+                            </h2>
+                        )}
                         <svg
                             aria-label={variation.id === 'x-sudoku' ? 'A Sudoku grid with both long diagonals highlighted' : 'A classic Sudoku grid'}
                             className={`mx-auto block aspect-square w-full ${isSidebar ? 'max-w-[9rem]' : 'max-w-[12rem]'}`}
@@ -88,6 +97,22 @@ export function SudokuVariantsWidget({
                     </article>
                 ))}
             </div>
+            {isSidebar && (
+                <section className="mt-4 rounded-xl border border-gray-200 p-3 text-sm text-gray-600 dark:border-gray-700 dark:text-gray-300">
+                    <h2 className="mb-3 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900 dark:border-gray-700 dark:text-gray-100">
+                        {activeVariation.guideTitle} Guide
+                    </h2>
+                    <p className="leading-relaxed mb-2">{activeVariation.guideDescription}
+                    </p>
+                    <p className="mb-3">You can also check the <b>Quick Play Guide</b> dropdown on the top right.
+                        For more details, check the <strong>{activeVariation.guideTitle}</strong> Play Guide:
+                    </p>
+                    <a href="/{activeVariation.guideTitle.toLowerCase().replace(/\s+/g, '-')}Guide"
+                        className="gap-3">
+                        {activeVariation.guideTitle} Play Guide <span aria-hidden="true">→</span>
+                    </a>
+                </section>
+            )}
         </>
     );
 }
