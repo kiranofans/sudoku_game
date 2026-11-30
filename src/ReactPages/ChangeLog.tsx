@@ -23,9 +23,19 @@ function ChangeLog({ }) {
                             items={issues} />
                         <Timeline>
                             <ChangelogEntry
+                                date={'2026-11-30'}
+                                version={'v1.0.1'}
+                                title={'Improvement & Feature'}
+                                items={[
+                                    <>Added Sudoku Variants section in <a href="/">Home</a> page's side content.</>,
+                                    <>Added a new <a href="/sudokuVariants">Sudoku Variant</a> game page to play other Sudoku games.</>,
+                                    <>Also added detailed play guide for each Sudoku game in the Sudoku Variant game page.</>
+                                ]}
+                            />
+                            <ChangelogEntry
                                 date={'2026-11-24'}
                                 version={'v1.0.1'}
-                                title={'Improvement & New Feature'}
+                                title={'Improvement & Feature'}
                                 items={[
                                     <>Tried to change the site's logo which may be subjected to change later.</>,
                                     <>Removed Umami analytics, and replaced with Google Analytics.</>,
