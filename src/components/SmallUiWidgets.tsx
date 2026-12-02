@@ -1,10 +1,11 @@
 import { changelog } from "@/hooks/useChangeLog";
-import React, { useEffect, useRef } from "react";
-import { ChevronRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { getLocalDateKey, type CompletedDailyPuzzle } from "@/lib/persistenceStorage";
 
 import ExpandableBox from "./ExpandableBox";
 
-type SudokuVariantId = 'classic' | 'x-sudoku';
+export type SudokuVariantId = 'classic' | 'x-sudoku';
 
 type SudokuVariation = {
     id: SudokuVariantId;
@@ -123,7 +124,7 @@ export function SudokuVariantsWidget({
  * A grouped set of reusable UI components
  */
 export const SmallUiWidgets = {
-    Breadcrumb, ChangelogEntry, KnownIssuesBox, Timeline
+    Breadcrumb, ChangelogEntry, DailyPuzzleWidget, KnownIssuesBox, Timeline
 };
 
 export interface BreadcrumbItem {
@@ -170,6 +171,156 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                 })}
             </ol>
         </nav>
+    );
+}
+
+export interface DailyPuzzleWidgetProps {
+    variant?: SudokuVariantId;
+    completedPuzzles?: CompletedDailyPuzzle[];
+    onDateSelect?: (date: Date) => void;
+}
+
+export function DailyPuzzleWidget({
+    variant = 'classic',
+    completedPuzzles = [],
+    onDateSelect,
+}: DailyPuzzleWidgetProps) {
+    const [selectedDate, setSelectedDate] = useState(() => new Date());
+    const today = new Date();
+    const todayKey = getLocalDateKey(today);
+    const selectedDateKey = getLocalDateKey(selectedDate);
+    const weekStart = new Date(selectedDate);
+    weekStart.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7));
+    const weekDates = Array.from({ length: 7 }, (_, index) => {
+        const date = new Date(weekStart);
+        date.setDate(weekStart.getDate() + index);
+        return date;
+    });
+    const completedDateKeys = new Set(
+        completedPuzzles
+            .filter((puzzle) => puzzle.variant === variant)
+            .map((puzzle) => puzzle.date)
+    );
+    const weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+    const monthLabel = selectedDate.toLocaleDateString('en-US', {
+        month: 'long',
+        year: 'numeric',
+    });
+    const shortMonthLabel = selectedDate.toLocaleDateString('en-US', {
+        month: 'short',
+        year: 'numeric',
+    });
+
+    function selectDate(date: Date) {
+        const nextDate = new Date(date);
+        setSelectedDate(nextDate);
+        onDateSelect?.(new Date(nextDate));
+    }
+
+    function changeWeek(offset: number) {
+        const nextDate = new Date(selectedDate);
+        nextDate.setDate(selectedDate.getDate() + offset * 7);
+        selectDate(nextDate);
+    }
+
+    return (
+        <section
+            aria-label="Daily puzzle selector"
+            className="rounded-2xl bg-[#eef2ff] p-4 text-gray-900 dark:bg-slate-800 dark:text-gray-100"
+        >
+            <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 className="text-start text-xl font-semibold">Daily Play</h2>
+                    <p className="mt-1 text-base text-gray-600 dark:text-gray-300">
+                        Choose a daily puzzle
+                    </p>
+                </div>
+                <div className="flex items-center gap-3">
+                    <button
+                        type="button"
+                        aria-label="Previous week"
+                        onClick={() => changeWeek(-1)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-white/70 dark:text-gray-300 dark:hover:bg-slate-700"
+                    >
+                        <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+                    </button>
+                    <h3 aria-label={monthLabel} className="min-w-[8rem] text-center text-xl font-semibold sm:min-w-[10rem]">
+                        <span className="daily-puzzle-month-short">{shortMonthLabel}</span>
+                        <span className="daily-puzzle-month-full">{monthLabel}</span>
+                    </h3>
+                    <button
+                        type="button"
+                        aria-label="Next week"
+                        onClick={() => changeWeek(1)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-white/70 dark:text-gray-300 dark:hover:bg-slate-700"
+                    >
+                        <ChevronRight aria-hidden="true" className="h-5 w-5" />
+                    </button>
+                </div>
+            </header>
+            <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-2">
+                {weekDates.map((date, index) => {
+                    const dateKey = getLocalDateKey(date);
+                    const isSelected = dateKey === selectedDateKey;
+                    const isToday = dateKey === todayKey;
+                    const isHighlighted = isSelected || isToday;
+                    const isCompleted = completedDateKeys.has(dateKey);
+
+                    return (
+                        <button
+                            key={dateKey}
+                            type="button"
+                            aria-label={`${weekdays[index]} ${date.toLocaleDateString('en-US', {
+                                month: 'long',
+                                day: 'numeric',
+                                year: 'numeric',
+                            })}${isToday ? ', today' : ''}${isCompleted ? ', completed' : ''}`}
+                            aria-pressed={isSelected}
+                            aria-current={isToday ? 'date' : undefined}
+                            onClick={() => selectDate(date)}
+                            style={isHighlighted ? {
+                                backgroundColor: 'var(--num-pad-bg)',
+                                borderColor: 'var(--num-pad-bg)',
+                            } : undefined}
+                            className={`flex min-h-[6.4rem] min-w-[7rem] flex-1 shrink-0 snap-start flex-col items-center justify-center rounded-xl border px-1 py-2 transition-colors ${isHighlighted
+                                ? 'border-[var(--num-pad-bg)] bg-[var(--num-pad-bg)] text-white shadow-sm'
+                                : 'border-neutral-200 bg-white/80 text-[#64748b] hover:border-blue-300 dark:border-slate-600 dark:bg-slate-700 dark:text-gray-300'
+                                }`}
+                        >
+                            <span className={`text-sm font-medium tracking-wide ${isHighlighted
+                                ? 'text-white'
+                                : 'text-[#64748b] dark:text-gray-300'
+                                }`}>
+                                {weekdays[index]}
+                            </span>
+                            <span className={`mt-1 text-2xl font-semibold leading-8 ${isHighlighted ? 'text-white' : 'text-[#26364d] dark:text-gray-100'
+                                }`}>
+                                {date.getDate()}
+                            </span>
+                            <span className="mt-1 flex min-h-4 items-center justify-center gap-1">
+                                {isCompleted && (
+                                    <Check
+                                        aria-hidden="true"
+                                        className={`h-4 w-4 ${isHighlighted ? 'text-white' : 'text-gray-600 dark:text-emerald-400'
+                                            }`}
+                                        strokeWidth={2.5}
+                                    />
+                                )}
+                                {isToday ? (
+                                    <span className="text-sm text-white">Today</span>
+                                ) : !isCompleted ? (
+                                    <span
+                                        aria-hidden="true"
+                                        className={`h-1 w-1 rounded-full ${isHighlighted ? 'bg-white' : 'bg-[#328fd0]'
+                                            }`}
+                                    />
+                                ) : null}
+                            </span>
+                        </button>
+                    );
+                })}
+            </div>
+        </section>
     );
 }
 

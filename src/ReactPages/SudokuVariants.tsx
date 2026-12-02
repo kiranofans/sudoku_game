@@ -8,6 +8,7 @@ export default function SudokuVariants() {
         <Homepage
             initialGameMode="x-sudoku"
             showHomeContent={false}
+            showDailyPuzzleCalendar
             sideContent={
                 <aside
                     aria-label="Sudoku variants"
@@ -18,7 +19,7 @@ export default function SudokuVariants() {
             }
             pageHeading={
                 <>
-                    <div className="flex w-full justify-start px- pb-4">
+                    <div className="flex w-full justify-start pb-4">
                         <div className="w-full max-w-[720px] text-left">
                             <Breadcrumb items={[
                                 { label: 'Home', href: '/' },

@@ -15,10 +15,20 @@ import { useTimer } from '@/hooks/useTimer.ts';
 import { useScore } from '@/hooks/useScore.ts';
 import { useNumberInput } from '@/hooks/useNumberInput.ts';
 import ScoreSystem from '@/components/ScoreSystem.tsx';
-import { loadPersistedHints, savePersistedHints, loadGameHistory, saveGameToHistory, GameHistoryEntry } from '@/lib/persistenceStorage.ts';
-import { SmallUiWidgets, getLatestKnownIssues } from '@/components/SmallUiWidgets.tsx';
+import { DailyPuzzleWidget, SmallUiWidgets, getLatestKnownIssues } from '@/components/SmallUiWidgets.tsx';
 import { useCompletedDomains, type SudokuVariant } from '@/hooks/useCompletedDomains.ts';
 import HomeSideContent from '@/components/HomeSideContent.tsx';
+import {
+    getLocalDateKey,
+    loadCompletedDailyPuzzles,
+    loadPersistedHints,
+    saveCompletedDailyPuzzle,
+    savePersistedHints,
+    loadGameHistory,
+    saveGameToHistory,
+    type CompletedDailyPuzzle,
+    type GameHistoryEntry,
+} from '@/lib/persistenceStorage.ts';
 
 type GameMode = 'sudoku' | 'x-sudoku' | 'jigsaw-sudoku' | string;
 
@@ -27,11 +37,18 @@ type CellNotes = Set<number>;
 interface HomepageProps {
     initialGameMode?: GameMode;
     showHomeContent?: boolean;
+    showDailyPuzzleCalendar?: boolean;
     pageHeading?: ReactNode;
     sideContent?: ReactNode;
 }
 
-function Homepage({ initialGameMode = 'sudoku', showHomeContent = true, pageHeading, sideContent }: HomepageProps) {
+function Homepage({
+    initialGameMode = 'sudoku',
+    showHomeContent = true,
+    showDailyPuzzleCalendar = false,
+    pageHeading,
+    sideContent,
+}: HomepageProps) {
     const { KnownIssuesBox } = SmallUiWidgets;
     const issues = getLatestKnownIssues();
 
@@ -64,6 +81,7 @@ function Homepage({ initialGameMode = 'sudoku', showHomeContent = true, pageHead
     const progressRef = useRef<HTMLDivElement>(null);
     const [gameKey, setGameKey] = useState(0);
     const [history, setHistory] = useState<GameHistoryEntry[]>(loadGameHistory());
+    const [completedDailyPuzzles, setCompletedDailyPuzzles] = useState<CompletedDailyPuzzle[]>([]);
     const lastRecordedGameKey = useRef<number>(-1);
     const timer = useTimer(gameKey, isGameOver, isLoading, [board, notes, mistakes, hintsUsedInGame]);
     const isPaused = !timer.isRunning && !isGameOver && !isLoading;
@@ -151,6 +169,10 @@ function Homepage({ initialGameMode = 'sudoku', showHomeContent = true, pageHead
     useEffect(() => {
         startNewGame();
     }, [difficulty, gameMode]);
+
+    useEffect(() => {
+        setCompletedDailyPuzzles(loadCompletedDailyPuzzles());
+    }, []);
 
 
 
@@ -383,11 +405,14 @@ function Homepage({ initialGameMode = 'sudoku', showHomeContent = true, pageHead
                 difficulty: difficulty,
                 timestamp: Date.now()
             };
+            const completedAt = new Date();
+            saveCompletedDailyPuzzle(getLocalDateKey(completedAt), completionVariant);
+            setCompletedDailyPuzzles(loadCompletedDailyPuzzles());
             saveGameToHistory(entry);
             setHistory(loadGameHistory());
             lastRecordedGameKey.current = gameKey;
         }
-    }, [isGameOver, mistakes, score, timer.timeLeft, hintsUsedInGame, difficulty, gameKey]);
+    }, [isGameOver, mistakes, score, timer.timeLeft, hintsUsedInGame, difficulty, gameKey, completionVariant]);
 
     return (
         <ThemeProvider>
@@ -458,6 +483,14 @@ function Homepage({ initialGameMode = 'sudoku', showHomeContent = true, pageHead
 
                 <div className="sudoku-app !max-w-7xl w-full mx-auto px-2 sm:px-6" style={{ maxWidth: '1240px' }}>
                     {pageHeading}
+                    {showDailyPuzzleCalendar && (
+                        <div className="mb-6 w-full">
+                            <DailyPuzzleWidget
+                                variant={completionVariant}
+                                completedPuzzles={completedDailyPuzzles}
+                            />
+                        </div>
+                    )}
                     <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 lg:gap-10 xl:gap-14 w-full">
                         {/* Sudoku game: Board, controls and game information */}
                         <div className="flex flex-col items-center w-full max-w-[720px]">

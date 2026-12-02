@@ -1242,9 +1242,20 @@ body {
     display: none;
 }
 
+.daily-puzzle-month-short {
+    display: none;
+}
+
 /* */
 
 @media (max-width: 767px) and (orientation: portrait) {
+    .daily-puzzle-month-full {
+        display: none;
+    }
+
+    .daily-puzzle-month-short {
+        display: inline;
+    }
 
     /* 1. The Wrapper becomes a strict flex container */
     .wrapper {
