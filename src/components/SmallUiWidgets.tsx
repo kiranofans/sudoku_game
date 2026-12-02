@@ -235,12 +235,12 @@ export function DailyPuzzleWidget({
                         Choose a daily puzzle
                     </p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1">
                     <button
                         type="button"
                         aria-label="Previous week"
                         onClick={() => changeWeek(-1)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-white/70 dark:text-gray-300 dark:hover:bg-slate-700"
+                        className="inline-flex h-8 w-8 items-center justify-center !rounded-full !border-0 !bg-transparent !p-0 !text-gray-600 hover:!bg-white/70 dark:!text-gray-300 dark:hover:!bg-slate-700"
                     >
                         <ChevronLeft aria-hidden="true" className="h-5 w-5" />
                     </button>
@@ -252,7 +252,7 @@ export function DailyPuzzleWidget({
                         type="button"
                         aria-label="Next week"
                         onClick={() => changeWeek(1)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-white/70 dark:text-gray-300 dark:hover:bg-slate-700"
+                        className="inline-flex h-8 w-8 items-center justify-center !rounded-full !border-0 !bg-transparent !p-0 !text-gray-600 hover:!bg-white/70 dark:!text-gray-300 dark:hover:!bg-slate-700"
                     >
                         <ChevronRight aria-hidden="true" className="h-5 w-5" />
                     </button>
