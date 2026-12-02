@@ -1,5 +1,6 @@
 import { changelog } from "@/hooks/useChangeLog";
 import React, { useEffect, useRef } from "react";
+import { ChevronRight } from "lucide-react";
 
 import ExpandableBox from "./ExpandableBox";
 
@@ -14,7 +15,7 @@ type SudokuVariation = {
     guideDescription: string;
 };
 
-const sudokuVariations: Record<SudokuVariantId, SudokuVariation> = {
+export const sudokuVariations: Record<SudokuVariantId, SudokuVariation> = {
     'x-sudoku': {
         id: 'x-sudoku',
         title: 'Diagonal Sudoku (X Sudoku)',
@@ -122,8 +123,55 @@ export function SudokuVariantsWidget({
  * A grouped set of reusable UI components
  */
 export const SmallUiWidgets = {
-    ChangelogEntry, KnownIssuesBox, Timeline
+    Breadcrumb, ChangelogEntry, KnownIssuesBox, Timeline
 };
+
+export interface BreadcrumbItem {
+    label: string;
+    href?: string;
+}
+
+export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+    if (items.length === 0) return null;
+
+    return (
+        <nav aria-label="Breadcrumb" className="text-sm text-gray-600 dark:text-gray-300">
+            <ol className="flex flex-wrap items-center gap-2">
+                {items.map((item, index) => {
+                    const isCurrentPage = index === items.length - 1;
+                    const content = (
+                        <>
+                            {item.label === 'Home' && (
+                                <span aria-hidden="true" className="mr-1">⌂</span>
+                            )}
+                            {item.label}
+                        </>
+                    );
+
+                    return (
+                        <li key={`${item.label}-${index}`} className="flex items-center gap-2">
+                            {index > 0 && <span aria-hidden="true">
+                                <ChevronRight className="h-4 w-4 text-gray-400 dark:text-gray-500" />
+                            </span>}
+                            {item.href && !isCurrentPage ? (
+                                <a
+                                    href={item.href}
+                                    className="hover:text-blue-600 hover:underline dark:hover:text-blue-400"
+                                >
+                                    {content}
+                                </a>
+                            ) : (
+                                <span aria-current={isCurrentPage ? 'page' : undefined}>
+                                    {content}
+                                </span>
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
+        </nav>
+    );
+}
 
 function Timeline({ children }: { children: React.ReactNode }) {
     return (

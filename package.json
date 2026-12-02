@@ -43,6 +43,7 @@
     "@astrojs/react": "^5.0.4",
     "@emailjs/browser": "^4.4.1",
     "astro": "^6.2.2",
+    "lucide-react": "^0.468.0",
     "postcss": "^8.5.12",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
