@@ -79,7 +79,7 @@ describe('DailyPuzzleWidget', () => {
             render(
                 <DailyPuzzleWidget
                     completedPuzzles={[
-                        { date: '2026-11-30', variant: 'classic' },
+                        { date: '2026-11-30', variant: 'classic', difficulty: 'very-easy' },
                         { date: '2026-12-03', variant: 'classic' },
                     ]}
                 />
@@ -95,6 +95,8 @@ describe('DailyPuzzleWidget', () => {
 
             expect(pastDateButton.querySelector('svg')).not.toBeNull();
             expect(pastDateButton).not.toBeDisabled();
+            expect(pastDateButton.textContent).toContain('Very Easy');
+            expect(pastDateButton.getAttribute('aria-label')).toContain('Very Easy difficulty');
             expect(futureDateButton.getAttribute('aria-label')).not.toContain('completed');
             expect(futureDateButton.querySelector('svg')).toBeNull();
             expect(futureDateButton).toBeDisabled();

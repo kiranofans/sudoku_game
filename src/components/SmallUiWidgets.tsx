@@ -196,10 +196,10 @@ export function DailyPuzzleWidget({
         date.setDate(weekStart.getDate() + index);
         return date;
     });
-    const completedDateKeys = new Set(
+    const completedPuzzlesByDate = new Map(
         completedPuzzles
             .filter((puzzle) => puzzle.variant === variant)
-            .map((puzzle) => puzzle.date)
+            .map((puzzle) => [puzzle.date, puzzle] as const)
     );
     const weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
     const monthLabel = selectedDate.toLocaleDateString('en-US', {
@@ -265,7 +265,12 @@ export function DailyPuzzleWidget({
                     const isToday = dateKey === todayKey;
                     const isFuture = dateKey > todayKey;
                     const isHighlighted = isSelected || isToday;
-                    const isCompleted = !isFuture && completedDateKeys.has(dateKey);
+                    const completion = isFuture ? undefined : completedPuzzlesByDate.get(dateKey);
+                    const isCompleted = completion !== undefined;
+                    const difficultyLabel = completion?.difficulty
+                        ?.split('-')
+                        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                        .join(' ');
 
                     return (
                         <button
@@ -276,7 +281,7 @@ export function DailyPuzzleWidget({
                                 month: 'long',
                                 day: 'numeric',
                                 year: 'numeric',
-                            })}${isToday ? ', today' : ''}${isCompleted ? ', completed' : ''}`}
+                            })}${isToday ? ', today' : ''}${isCompleted ? ', completed' : ''}${difficultyLabel ? `, ${difficultyLabel} difficulty` : ''}`}
                             aria-pressed={isSelected}
                             aria-current={isToday ? 'date' : undefined}
                             onClick={() => selectDate(date)}
@@ -309,7 +314,13 @@ export function DailyPuzzleWidget({
                                     />
                                 )}
                                 {isToday ? (
-                                    <span className="text-sm text-white">Today</span>
+                                    <span className="text-xs text-white">
+                                        {difficultyLabel ? `Today · ${difficultyLabel}` : 'Today'}
+                                    </span>
+                                ) : isCompleted && difficultyLabel ? (
+                                    <span className={`text-xs ${isHighlighted ? 'text-white' : 'text-gray-600 dark:text-gray-300'}`}>
+                                        {difficultyLabel}
+                                    </span>
                                 ) : !isCompleted ? (
                                     <span
                                         aria-hidden="true"
