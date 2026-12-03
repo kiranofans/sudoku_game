@@ -1,4 +1,5 @@
 import type { SudokuVariant } from '@/hooks/useCompletedDomains';
+import type { Difficulty } from '@/lib/generatesSudoku';
 
 const STORAGE_KEY = 'sudoku_app_persistence_state';
 const COMPLETED_DAILY_PUZZLES_KEY = 'sudoku_completed_daily_puzzles';
@@ -7,6 +8,7 @@ const RESET_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
 export interface CompletedDailyPuzzle {
     date: string;
     variant: SudokuVariant;
+    difficulty?: Difficulty;
 }
 
 export interface GameHistoryEntry {
@@ -43,7 +45,13 @@ const isCompletedDailyPuzzle = (value: unknown): value is CompletedDailyPuzzle =
 
     const puzzle = value as Record<string, unknown>;
     return typeof puzzle.date === 'string'
-        && (puzzle.variant === 'classic' || puzzle.variant === 'x-sudoku');
+        && (puzzle.variant === 'classic' || puzzle.variant === 'x-sudoku')
+        && (puzzle.difficulty === undefined
+            || puzzle.difficulty === 'very-easy'
+            || puzzle.difficulty === 'easy'
+            || puzzle.difficulty === 'medium'
+            || puzzle.difficulty === 'hard'
+            || puzzle.difficulty === 'expert');
 };
 
 export const loadCompletedDailyPuzzles = (): CompletedDailyPuzzle[] => {
@@ -65,18 +73,31 @@ export const loadCompletedDailyPuzzles = (): CompletedDailyPuzzle[] => {
     }
 };
 
-export const saveCompletedDailyPuzzle = (date: string, variant: SudokuVariant): void => {
+export const saveCompletedDailyPuzzle = (
+    date: string,
+    variant: SudokuVariant,
+    difficulty?: Difficulty
+): void => {
     if (typeof window === 'undefined') return;
 
     try {
         const completedPuzzles = loadCompletedDailyPuzzles();
-        if (completedPuzzles.some((puzzle) => puzzle.date === date && puzzle.variant === variant)) {
+        const existingPuzzle = completedPuzzles.find((puzzle) => puzzle.date === date && puzzle.variant === variant);
+        if (existingPuzzle) {
+            if (existingPuzzle.difficulty || !difficulty) return;
+
+            window.localStorage.setItem(
+                COMPLETED_DAILY_PUZZLES_KEY,
+                JSON.stringify(completedPuzzles.map((puzzle) => (
+                    puzzle === existingPuzzle ? { ...puzzle, difficulty } : puzzle
+                )))
+            );
             return;
         }
 
         window.localStorage.setItem(
             COMPLETED_DAILY_PUZZLES_KEY,
-            JSON.stringify([...completedPuzzles, { date, variant }])
+            JSON.stringify([...completedPuzzles, { date, variant, ...(difficulty ? { difficulty } : {}) }])
         );
     } catch (error) {
         console.error('Failed to save completed daily puzzle:', error);
@@ -84,8 +105,10 @@ export const saveCompletedDailyPuzzle = (date: string, variant: SudokuVariant): 
 };
 
 const getPersistedState = (): PersistenceState => {
+    if (typeof window === 'undefined') return DEFAULT_STATE;
+
     try {
-        const stored = localStorage.getItem(STORAGE_KEY);
+        const stored = window.localStorage.getItem(STORAGE_KEY);
         if (!stored) {
             return resetPersistence();
         }
@@ -105,8 +128,10 @@ const getPersistedState = (): PersistenceState => {
 };
 
 const savePersistedState = (state: PersistenceState) => {
+    if (typeof window === 'undefined') return;
+
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (error) {
         console.error('Failed to save persistence state:', error);
     }

@@ -412,7 +412,7 @@ function Homepage({
                 timestamp: Date.now()
             };
             const completedAt = new Date();
-            saveCompletedDailyPuzzle(getLocalDateKey(completedAt), completionVariant);
+            saveCompletedDailyPuzzle(getLocalDateKey(completedAt), completionVariant, difficulty);
             setCompletedDailyPuzzles(loadCompletedDailyPuzzles());
             saveGameToHistory(entry);
             setHistory(loadGameHistory());
