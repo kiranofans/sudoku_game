@@ -23,6 +23,16 @@ function ChangeLog({ }) {
                             items={issues} />
                         <Timeline>
                             <ChangelogEntry
+                                date={'2026-12-02'}
+                                version={'v1.0.1'}
+                                title={'Improvements & Bug Fixes'}
+                                items={[
+                                    <>Past dates in the daily puzzle calendar now start a fresh game for the active Sudoku variant, while future dates are disabled.</>,
+                                    <>Daily puzzle completion marks and difficulty levels are saved locally by date and variant, and remain available beyond the 24-hour score reset.</>,
+                                    <>Fixed server-rendering access to local storage, invalid SVG attributes, and nested paragraph markup that caused hydration warnings.</>
+                                ]}
+                            />
+                            <ChangelogEntry
                                 date={'2026-11-30'}
                                 version={'v1.0.1'}
                                 title={'Improvement & Feature'}
