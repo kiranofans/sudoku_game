@@ -226,6 +226,12 @@ function Homepage({
         }, 300);
     }, [difficulty, gameMode, updateNumberCounts]);
 
+    const handleDailyDateSelect = useCallback((date: Date) => {
+        if (getLocalDateKey(date) < getLocalDateKey(new Date())) {
+            startNewGame();
+        }
+    }, [startNewGame]);
+
     const handleCellClick = (row: number, col: number) => {
         if (isGameOver || isPaused) return;
         trackGA4Event('game_board_cell_select', { game_mode: gameMode });
@@ -488,6 +494,7 @@ function Homepage({
                             <DailyPuzzleWidget
                                 variant={completionVariant}
                                 completedPuzzles={completedDailyPuzzles}
+                                onDateSelect={handleDailyDateSelect}
                             />
                         </div>
                     )}

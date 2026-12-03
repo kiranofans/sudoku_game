@@ -263,13 +263,15 @@ export function DailyPuzzleWidget({
                     const dateKey = getLocalDateKey(date);
                     const isSelected = dateKey === selectedDateKey;
                     const isToday = dateKey === todayKey;
+                    const isFuture = dateKey > todayKey;
                     const isHighlighted = isSelected || isToday;
-                    const isCompleted = completedDateKeys.has(dateKey);
+                    const isCompleted = !isFuture && completedDateKeys.has(dateKey);
 
                     return (
                         <button
                             key={dateKey}
                             type="button"
+                            disabled={isFuture}
                             aria-label={`${weekdays[index]} ${date.toLocaleDateString('en-US', {
                                 month: 'long',
                                 day: 'numeric',
@@ -285,7 +287,7 @@ export function DailyPuzzleWidget({
                             className={`flex min-h-[6.4rem] min-w-[7rem] flex-1 shrink-0 snap-start flex-col items-center justify-center rounded-xl border px-1 py-2 transition-colors ${isHighlighted
                                 ? 'border-[var(--num-pad-bg)] bg-[var(--num-pad-bg)] text-white shadow-sm'
                                 : 'border-neutral-200 bg-white/80 text-[#64748b] hover:border-blue-300 dark:border-slate-600 dark:bg-slate-700 dark:text-gray-300'
-                                }`}
+                                } disabled:cursor-not-allowed disabled:opacity-50`}
                         >
                             <span className={`text-sm font-medium tracking-wide ${isHighlighted
                                 ? 'text-white'

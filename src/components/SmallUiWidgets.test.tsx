@@ -70,4 +70,36 @@ describe('DailyPuzzleWidget', () => {
         expect(onDateSelect).toHaveBeenCalledTimes(1);
         expect(onDateSelect.mock.calls[0]?.[0]).toBeInstanceOf(Date);
     });
+
+    it('marks completed past dates but never marks future dates completed', () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date(2026, 11, 2, 12));
+
+        try {
+            render(
+                <DailyPuzzleWidget
+                    completedPuzzles={[
+                        { date: '2026-11-30', variant: 'classic' },
+                        { date: '2026-12-03', variant: 'classic' },
+                    ]}
+                />
+            );
+
+            const calendar = screen.getByRole('region', { name: 'Daily puzzle selector' });
+            const pastDateButton = within(calendar).getByRole('button', {
+                name: /MON November 30, 2026, completed/,
+            });
+            const futureDateButton = within(calendar).getByRole('button', {
+                name: /THU December 3, 2026/,
+            });
+
+            expect(pastDateButton.querySelector('svg')).not.toBeNull();
+            expect(pastDateButton).not.toBeDisabled();
+            expect(futureDateButton.getAttribute('aria-label')).not.toContain('completed');
+            expect(futureDateButton.querySelector('svg')).toBeNull();
+            expect(futureDateButton).toBeDisabled();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
 });
