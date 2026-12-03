@@ -138,11 +138,11 @@ const GameStatusModal: React.FC<GameStatusModalProps> = ({ isOpen, onClose, stat
 
                 <div className="bg-[#f0f7ff] dark:bg-[#1c252e] rounded-[16px] p-5 mb-2">
                     {isWon ? (
-                        <p className="text-[0.95rem] leading-relaxed text-[#444] dark:text-[#bbb] font-medium">{randomTip}
+                        <div className="text-[0.95rem] leading-relaxed text-[#444] dark:text-[#bbb] font-medium">{randomTip}
                             <p className='pt-3'>
                                 <span className='text-sm'>For more details, please visit <a href="/sudokuTips" className="text-[var(--num-pad-bg)] font-bold hover:underline inline-block">Tips</a></span>
                             </p>
-                        </p>
+                        </div>
                     ) : (
                         <div className="space-y-3">
                             <p className="text-[0.95rem] p-0 leading-relaxed text-[#444] dark:text-[#bbb] font-medium">
