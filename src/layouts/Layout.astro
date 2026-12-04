@@ -3,7 +3,12 @@ import "../App.css"; // Make sure this path is correct
 
 import "../styles.css";
 
-const { title = "SudokuPlays" } = Astro.props;
+type Props = {
+  title?: string;
+  schema?: Record<string, unknown>;
+};
+
+const { title = "SudokuPlays", schema }: Props = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -34,6 +39,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       })();
     </script>
     <title>{title}</title>
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"

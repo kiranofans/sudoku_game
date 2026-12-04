@@ -2,9 +2,81 @@
 import Layout from "../layouts/Layout.astro";
 import Homepage from "../ReactPages/Homepage.tsx";
 import "../styles.css";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": "https://sudokuplays.com/#website",
+            "url": "https://sudokuplays.com/",
+            "name": "Sudoku Plays",
+            "description": "Play Sudoku online for free. Featuring a responsive, glassy UI, multiple difficulty levels, and daily challenges.",
+            "inLanguage": "en"
+        },
+        {
+            "@type": "VideoGame",
+            "@id": "https://sudokuplays.com/#game",
+            "name": "Sudoku Plays",
+            "url": "https://sudokuplays.com/",
+            "genre": "Puzzle Game",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Web",
+            "description": "A modern, logic-based Sudoku puzzle game designed for a smooth and distraction-free experience."
+        },
+        {
+            "@type": "SoftwareApplication",
+            "@id": "https://sudokuplays.com/#software",
+            "name": "Sudoku Plays",
+            "alternateName": "Free Sudoku Game Online",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "en",
+            "description": "Play Sudoku online for free. Featuring a responsive, glassy UI, multiple difficulty levels, and daily challenges.",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "keywords": [
+                "Sudoku Plays",
+                "Sudoku",
+                "Free Sudoku",
+                "Play Sudoku Online",
+                "Online Sudoku Game",
+                "Classic Sudoku",
+                "Daily Sudoku Puzzle",
+                "Easy Sudoku Online",
+                "Beginner-Friendly Sudoku",
+                "Sudoku with Timer",
+                "Timer and Stats",
+                "Score History",
+                "Sudoku No Login",
+                "Mobile Sudoku",
+                "Free Sudoku for iPad",
+                "Dark Mode",
+                "Casual Puzzle Game",
+                "Brain Training",
+                "Logic Puzzle Game",
+                "Mind Games"
+            ],
+            "featureList": [
+                "Multiple Difficulty Levels",
+                "Mobile Responsive Design",
+                "No Signup Required",
+                "Timer and Stats Tracking",
+                "Score History",
+                "Theme Switching (Dark/Light)",
+                "Sudoku Tips and Strategies",
+                "Daily Challenges",
+                "Offline Support Capabilities"
+            ]
+        }
+    ]
+};
 ---
 
-<Layout title="Sudoku Plays - One Sudoku, Multiple Ways to Play!">
+<Layout title="Sudoku Plays - One Sudoku, Multiple Ways to Play!" schema={schema}>
     <h1 class="sr-only">Sudoku Plays - Enjoy Daily Free Sudoku Puzzles</h1>
 
     <Homepage client:load showDailyPuzzleCalendar />
@@ -89,76 +161,3 @@ import "../styles.css";
     });
 </script> -->
 <meta name="keywords" content="sudoku, sodoku, free sudoku" />
-<script type="application/ld+json" is:inline>
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebSite",
-                "@id": "https://sudokuplays.com/#website",
-                "url": "https://sudokuplays.com/",
-                "name": "Sudoku Plays",
-                "description": "Play Sudoku online for free. Featuring a responsive, glassy UI, multiple difficulty levels, and daily challenges.",
-                "inLanguage": "en"
-            },
-            {
-                "@type": "VideoGame",
-                "@id": "https://sudokuplays.com/#game",
-                "name": "Sudoku Plays",
-                "url": "https://sudokuplays.com/",
-                "genre": "Puzzle Game",
-                "applicationCategory": "GameApplication",
-                "operatingSystem": "Web",
-                "description": "A modern, logic-based Sudoku puzzle game designed for a smooth and distraction-free experience."
-            },
-            {
-                "@type": "SoftwareApplication",
-                "@id": "https://sudokuplays.com/#software",
-                "name": "Sudoku Plays",
-                "alternateName": "Free Sudoku Game Online",
-                "applicationCategory": "GameApplication",
-                "operatingSystem": "Web",
-                "inLanguage": "en",
-                "description": "Play Sudoku online for free. Featuring a responsive, glassy UI, multiple difficulty levels, and daily challenges.",
-                "offers": {
-                    "@type": "Offer",
-                    "price": "0",
-                    "priceCurrency": "USD"
-                },
-                "keywords": [
-                    "Sudoku Plays",
-                    "Sudoku",
-                    "Free Sudoku",
-                    "Play Sudoku Online",
-                    "Online Sudoku Game",
-                    "Classic Sudoku",
-                    "Daily Sudoku Puzzle",
-                    "Easy Sudoku Online",
-                    "Beginner-Friendly Sudoku",
-                    "Sudoku with Timer",
-                    "Timer and Stats",
-                    "Score History",
-                    "Sudoku No Login",
-                    "Mobile Sudoku",
-                    "Free Sudoku for iPad",
-                    "Dark Mode",
-                    "Casual Puzzle Game",
-                    "Brain Training",
-                    "Logic Puzzle Game",
-                    "Mind Games"
-                ],
-                "featureList": [
-                    "Multiple Difficulty Levels",
-                    "Mobile Responsive Design",
-                    "No Signup Required",
-                    "Timer and Stats Tracking",
-                    "Score History",
-                    "Theme Switching (Dark/Light)",
-                    "Sudoku Tips and Strategies",
-                    "Daily Challenges",
-                    "Offline Support Capabilities"
-                ]
-            }
-        ]
-    }
-</script>

@@ -2,98 +2,96 @@
 import AstroLayout from "../layouts/Layout.astro";
 import "../styles.css";
 import SudokuVariantsGuide from "../ReactPages/SudokuVariantsGuide.tsx";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/sudokuVariantsGuide/#webpage",
+            "url": "https://sudokuplays.com/sudokuVariantsGuide/",
+            "name": "Diagonal Sudoku (X Sudoku) Guide | Sudoku Plays",
+            "description": "Learn the rules and solving routine for X Sudoku, including its two long diagonals and shared center cell.",
+            "breadcrumb": {
+                "@id": "https://sudokuplays.com/sudokuVariantsGuide/#breadcrumb"
+            },
+            "inLanguage": "en",
+            "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                "name": "Sudoku Plays",
+                "url": "https://sudokuplays.com/"
+            },
+            "mainEntity": {
+                "@id": "https://sudokuplays.com/sudokuVariantsGuide/#howto"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/sudokuVariantsGuide/#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        "url": "https://sudokuplays.com/",
+                        "name": "Home"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                        "@id": "https://sudokuplays.com/sudokuVariantsGuide/",
+                        "name": "Sudoku Variant Guides"
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/sudokuVariantsGuide/#howto",
+            "name": "How to Solve Diagonal Sudoku (X Sudoku)",
+            "description": "Use classic Sudoku techniques alongside the rule that both long diagonals must contain every digit from 1 to 9 exactly once.",
+            "step": [
+                {
+                    "@type": "HowToStep",
+                    "position": 1,
+                    "name": "Scan rows, columns, and boxes",
+                    "text": "Find missing digits in each row, column, and 3×3 box, as in classic Sudoku."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 2,
+                    "name": "Check both diagonals",
+                    "text": "Track missing digits on both long diagonals and remove candidates that conflict with a row, column, box, or diagonal."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 3,
+                    "name": "Place forced digits",
+                    "text": "Place a digit when a cell has only one legal candidate, or when a digit has only one possible location in a row, column, box, or diagonal."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 4,
+                    "name": "Update affected units",
+                    "text": "After each placement, update the affected row, column, box, and any diagonal crossing that cell, then repeat the scan."
+                },
+                {
+                    "@type": "HowToStep",
+                    "position": 5,
+                    "name": "Complete every unit",
+                    "text": "Fill all 81 cells so every row, column, 3×3 box, and both long diagonals contain the digits 1–9 exactly once."
+                }
+            ]
+        }
+    ]
+};
 ---
 
-<AstroLayout title="Sudoku Variant Guides | Sudoku Plays">
+<AstroLayout title="Sudoku Variant Guides | Sudoku Plays" schema={schema}>
     <SudokuVariantsGuide client:load />
 </AstroLayout>
-
-<script type="application/ld+json" is:inline>
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebPage",
-                "@id": "https://sudokuplays.com/sudokuVariantsGuide/#webpage",
-                "url": "https://sudokuplays.com/sudokuVariantsGuide/",
-                "name": "Diagonal Sudoku (X Sudoku) Guide | Sudoku Plays",
-                "description": "Learn the rules and solving routine for X Sudoku, including its two long diagonals and shared center cell.",
-                "breadcrumb": {
-                    "@id": "https://sudokuplays.com/sudokuVariantsGuide/#breadcrumb"
-                },
-                "inLanguage": "en",
-                "isPartOf": {
-                    "@type": "WebSite",
-                    "@id": "https://sudokuplays.com/#website",
-                    "name": "Sudoku Plays",
-                    "url": "https://sudokuplays.com/"
-                },
-                "mainEntity": {
-                    "@id": "https://sudokuplays.com/sudokuVariantsGuide/#howto"
-                }
-            },
-            {
-                "@type": "BreadcrumbList",
-                "@id": "https://sudokuplays.com/sudokuVariantsGuide/#breadcrumb",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "item": {
-                            "@type": "WebPage",
-                            "@id": "https://sudokuplays.com/",
-                            "url": "https://sudokuplays.com/",
-                            "name": "Home"
-                        }
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "item": {
-                            "@id": "https://sudokuplays.com/sudokuVariantsGuide/",
-                            "name": "Sudoku Variant Guides"
-                        }
-                    }
-                ]
-            },
-            {
-                "@type": "HowTo",
-                "@id": "https://sudokuplays.com/sudokuVariantsGuide/#howto",
-                "name": "How to Solve Diagonal Sudoku (X Sudoku)",
-                "description": "Use classic Sudoku techniques alongside the rule that both long diagonals must contain every digit from 1 to 9 exactly once.",
-                "step": [
-                    {
-                        "@type": "HowToStep",
-                        "position": 1,
-                        "name": "Scan rows, columns, and boxes",
-                        "text": "Find missing digits in each row, column, and 3×3 box, as in classic Sudoku."
-                    },
-                    {
-                        "@type": "HowToStep",
-                        "position": 2,
-                        "name": "Check both diagonals",
-                        "text": "Track missing digits on both long diagonals and remove candidates that conflict with a row, column, box, or diagonal."
-                    },
-                    {
-                        "@type": "HowToStep",
-                        "position": 3,
-                        "name": "Place forced digits",
-                        "text": "Place a digit when a cell has only one legal candidate, or when a digit has only one possible location in a row, column, box, or diagonal."
-                    },
-                    {
-                        "@type": "HowToStep",
-                        "position": 4,
-                        "name": "Update affected units",
-                        "text": "After each placement, update the affected row, column, box, and any diagonal crossing that cell, then repeat the scan."
-                    },
-                    {
-                        "@type": "HowToStep",
-                        "position": 5,
-                        "name": "Complete every unit",
-                        "text": "Fill all 81 cells so every row, column, 3×3 box, and both long diagonals contain the digits 1–9 exactly once."
-                    }
-                ]
-            }
-        ]
-    }
-</script>
