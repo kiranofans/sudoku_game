@@ -8,7 +8,7 @@ import OutlinedCard, {
     type PageSection,
 } from '@/components/SmallUiWidgets';
 import { ThemeProvider } from '@/components/ThemeContext';
-import useXsudokuGuide, { type SudokuVariantGuideData } from '@/data/sudokuTips/xSudokuGuide';
+import useXsudokuGuide, { type SudokuVariantGuideData } from '@/data/xSudokuGuide';
 import { useSectionNavigation } from '@/hooks/useGeneralUtils';
 
 function GuideSection({
