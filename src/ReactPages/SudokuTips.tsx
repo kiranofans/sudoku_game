@@ -174,15 +174,26 @@ function SudokuTips() {
                                 <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
                                     Beginner Techniques
                                 </h3>
-                                <div className="max-w-xs">
-                                    <TipLinkCard
-                                        label="Beginner technique"
-                                        title="Cross-hatching"
-                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
-                                        href="/crossHatching"
-                                        imageSrc="/images/svg/beginner-tips.svg"
-                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
-                                    />
+                                <div className="grid w-full max-w-[576px] grid-cols-1 justify-items-center gap-3 sm:grid-cols-2">
+                                    <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                        <TipLinkCard
+                                            label="Beginner technique"
+                                            title="Cross-hatching"
+                                            description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
+                                            href="/crossHatching"
+                                            imageSrc="/images/svg/beginner-tips.svg"
+                                            imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
+                                        />
+                                    </div>
+                                    <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                        <TipLinkCard
+                                            label="Beginner technique"
+                                            title="Counting"
+                                            description="Use the rows and columns crossing a 3×3 box to eliminate impossible positions and find where a missing digit must go."
+                                            href="/counting"
+                                            iconText="Counting #"
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </section>

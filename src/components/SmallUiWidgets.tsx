@@ -541,6 +541,16 @@ export function OutlinedButton({
     );
 }
 
+type TipLinkCardProps = {
+    label: string;
+    title: string;
+    description: string;
+    href: string;
+} & (
+        | { imageSrc: string; imageAlt: string; iconText?: never }
+        | { imageSrc?: never; imageAlt?: never; iconText: string }
+    );
+
 export function TipLinkCard({
     label,
     title,
@@ -548,28 +558,31 @@ export function TipLinkCard({
     href,
     imageSrc,
     imageAlt,
-}: {
-    label: string;
-    title: string;
-    description: string;
-    href: string;
-    imageSrc: string;
-    imageAlt: string;
-}) {
+    iconText,
+}: TipLinkCardProps) {
     return (
         <a
             href={href}
             aria-label={`${label}: ${title}`}
             className="group block h-full rounded-xl border border-gray-200 bg-white/70 p-4 text-gray-700 transition-colors hover:border-teal-500 hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-200 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:outline-teal-400"
         >
-            <img
-                src={imageSrc}
-                alt={imageAlt}
-                width="640"
-                height="360"
-                loading="lazy"
-                className="mb-4 aspect-[16/9] w-full rounded-lg object-cover"
-            />
+            {imageSrc ? (
+                <img
+                    src={imageSrc}
+                    alt={imageAlt}
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    className="mb-4 aspect-[16/9] w-full rounded-lg object-cover"
+                />
+            ) : (
+                <span
+                    aria-hidden="true"
+                    className="mb-4 flex aspect-[16/9] w-full items-center justify-center rounded-lg bg-teal-50 text-4xl font-bold text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
+                >
+                    {iconText}
+                </span>
+            )}
             <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">{label}</span>
             <span className="mt-1 flex items-center justify-between gap-2 text-base font-semibold">
                 {title}

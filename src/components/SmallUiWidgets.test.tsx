@@ -124,4 +124,21 @@ describe('TipLinkCard', () => {
         expect(within(link).getByRole('img', { name: 'Sudoku grid with a row and column highlighted for cross-hatching' }))
             .toHaveAttribute('src', '/images/svg/beginner-tips.svg');
     });
+
+    it('renders a text icon when no image is provided', () => {
+        render(
+            <TipLinkCard
+                label="Beginner technique"
+                title="Counting"
+                description="Count candidates to narrow down placements."
+                href="/counting"
+                iconText="#"
+            />
+        );
+
+        const link = screen.getByRole('link', { name: /Beginner technique: Counting/ });
+        expect(link).toHaveAttribute('href', '/counting');
+        expect(within(link).getByText('#')).toHaveAttribute('aria-hidden', 'true');
+        expect(within(link).queryByRole('img')).not.toBeInTheDocument();
+    });
 });

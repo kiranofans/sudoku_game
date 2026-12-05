@@ -1,0 +1,33 @@
+---
+import CountingPage from "@/ReactPages/Counting";
+import AstroLayout from "../layouts/Layout.astro";
+import "../styles.css";
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/counting/#webpage",
+            url: "https://sudokuplays.com/counting/",
+            name: "Counting Technique | SudokuPlays",
+            description:
+                "Learn the counting technique in Sudoku to improve your solving skills.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/counting/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+    ],
+};
+---
+
+<AstroLayout title="Counting Technique | Sudoku Plays" schema={schema}>
+    <h1 class="sr-only">Counting Technique in Sudoku</h1>
+    <CountingPage client:load />
+</AstroLayout>

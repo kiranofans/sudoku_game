@@ -2,8 +2,35 @@
 import CrossHatching from "../ReactPages/crossHatching.tsx";
 import AstroLayout from "../layouts/Layout.astro";
 import "../styles.css";
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/crossHatching/#webpage",
+            url: "https://sudokuplays.com/crossHatching/",
+            name: "Cross-hatching Sudoku Technique | SudokuPlays",
+            description:
+                "Learn the cross-hatching technique in Sudoku to improve your solving skills.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/crossHatching/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+    ],
+};
 ---
 
-<AstroLayout title="Cross-hatching Sudoku Technique | Sudoku Plays">
+<AstroLayout
+    title="Cross-hatching Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Cross-Hatching in Sudoku</h1>
     <CrossHatching client:load />
 </AstroLayout>
