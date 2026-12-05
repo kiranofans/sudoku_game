@@ -1,70 +1,91 @@
 import { useRef, useState } from 'react';
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
-import OutlinedCard, { SectionHeader, PageLevelNavMenu } from '@/components/SmallUiWidgets';
+import OutlinedCard, { SectionHeader, PageLevelNavMenu, TipLinkCard } from '@/components/SmallUiWidgets';
 import { useSectionNavigation } from '@/hooks/useGeneralUtils';
 import ShareBoxes from '@/components/ShareBoxes';
 
+const TIP_CATEGORIES = {
+    beginner: {
+        label: 'Section 01 · Beginner',
+        title: 'Building the Foundation',
+        description: 'Build reliable scanning, candidate elimination, and constraint habits.',
+        href: '#beginner-techniques',
+        imageSrc: '/images/svg/beginner-tips.svg',
+        imageAlt: 'Sudoku grid with a row highlighted for scanning',
+    },
+    intermediate: {
+        label: 'Section 02 · Intermediate',
+        title: 'Named Techniques',
+        description: 'Use singles and pairs to solve puzzles through precise candidate elimination.',
+        href: '#intermediate-techniques',
+        imageSrc: '/images/svg/intermediate-tips.svg',
+        imageAlt: 'Sudoku grid showing candidate notes and a highlighted pair',
+    },
+    advanced: {
+        label: 'Section 03 · Advanced',
+        title: 'Pattern Recognition',
+        description: 'Recognize advanced patterns such as pointing pairs and X-Wing.',
+        href: '#advanced-techniques',
+        imageSrc: '/images/svg/advanced-tips.svg',
+        imageAlt: 'Sudoku grid with an X-Wing pattern marked across two rows',
+    },
+};
+
 const BEGINNER_TIPS = [
     {
-        n: "01",
-        title: "Scan Before You Write",
-        body: "Before placing any number, spend 30 seconds scanning rows, columns, and boxes. You're building a mental map of what's already placed — and what's missing.",
-        callout: "A quick scan at the start often reveals 3–5 cells you can solve immediately.",
+        n: '01',
+        title: 'Scan Before You Write',
+        body: "Before placing any number, scan rows, columns, and boxes to build a mental map of what's already placed and what's missing.",
+        callout: 'A quick scan at the start often reveals cells you can solve immediately.',
     },
     {
-        n: "02",
+        n: '02',
         title: "Eliminate, Don't Guess",
-        body: "For each empty cell, note which digits already appear in its row, column, and 3×3 box. The digits that don't appear are its candidates. Work from what you know.",
-        callout: "If a cell has exactly one candidate remaining, it's solved. Write it in.",
+        body: "For each empty cell, remove digits already present in its row, column, and 3×3 box. The remaining digits are its candidates.",
+        callout: 'If a cell has exactly one candidate remaining, it is solved.',
     },
     {
-        n: "03",
-        title: "Work the Constraints",
-        body: "Digits that appear many times across the board create tighter constraints elsewhere. If 7 is in six rows, the remaining three rows are highly restricted — start there.",
-        callout: "Heavily-placed digits reduce the search space dramatically. Use that.",
+        n: '03',
+        title: 'Work the Constraints',
+        body: 'Digits already placed many times create tighter constraints elsewhere. Focus on the rows, columns, and boxes where that digit is still missing.',
+        callout: 'Heavily placed digits can reduce the search space quickly.',
     },
 ];
 
 const INTERMEDIATE_TIPS = [
     {
-        n: "04",
-        title: "Naked Singles",
-        body: "When a cell's only remaining candidate is a single digit, fill it. Then immediately re-scan all adjacent cells — your new placement eliminates candidates from up to 20 neighboring cells.",
-        badge: "Technique",
+        n: '04',
+        title: 'Naked Singles',
+        body: "When a cell's only remaining candidate is a single digit, fill it and remove that digit from candidates in its row, column, and box.",
     },
     {
-        n: "05",
-        title: "Hidden Singles",
-        body: "A digit is a hidden single when — despite a cell having multiple candidates — that digit can appear in only one cell within a unit (row, column, or box). The number has only one valid home.",
-        badge: "Technique",
+        n: '05',
+        title: 'Hidden Singles',
+        body: 'A digit is a hidden single when it can appear in only one cell within a row, column, or box—even if that cell has other candidates.',
     },
     {
-        n: "06",
-        title: "Naked Pairs",
-        body: "When two cells in the same unit share exactly the same two candidates (and no others), those digits are locked to those cells. Eliminate both candidates from every other cell in that unit.",
-        badge: "Technique",
+        n: '06',
+        title: 'Naked Pairs',
+        body: 'When two cells in a unit share the same two candidates exclusively, those digits are locked to those cells and can be removed from other cells in the unit.',
     },
 ];
 
 const ADVANCED_TIPS = [
     {
-        n: "07",
-        title: "Pointing Pairs",
-        body: "If a candidate in a 3×3 box is restricted to a single row or column, that digit must appear in one of those cells. Remove it as a candidate from all other cells in that row or column outside the box.",
-        badge: "Advanced",
+        n: '07',
+        title: 'Pointing Pairs',
+        body: 'If a candidate in a 3×3 box is restricted to one row or column, remove it from the rest of that line outside the box.',
     },
     {
-        n: "08",
-        title: "Box/Line Reduction",
-        body: "The inverse: if a candidate appears in only one box along a given row or column, it can't appear anywhere else in that box. Remove it from all other cells within the box.",
-        badge: "Advanced",
+        n: '08',
+        title: 'Box/Line Reduction',
+        body: 'If a candidate in a row or column is restricted to one box, remove it from the other cells in that box outside the line.',
     },
     {
-        n: "09",
-        title: "X-Wing",
-        body: "When a candidate appears in exactly two cells in each of two rows, and those cells share the same two columns, the digit must land in one of those four corners. Remove it from both columns everywhere else.",
-        badge: "Advanced",
+        n: '09',
+        title: 'X-Wing',
+        body: 'When a candidate appears in exactly two cells in each of two rows, aligned in the same columns, remove it from those columns in other rows.',
     },
 ];
 
@@ -80,33 +101,6 @@ function SudokuTips() {
     // const tips = getTips();
     const [activeSlug, setActiveSlug] = useState('solving-mindset');
     const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
-
-    // // Scroll-spy: track which section is currently in view
-    // useEffect(() => {
-    //     const observers: IntersectionObserver[] = [];
-    //     const slugs = PAGE_SECTIONS.map(s => s.id);
-
-    //     slugs.forEach((slug) => {
-    //         const el = sectionRefs.current[slug];
-    //         if (!el) return;
-
-    //         const observer = new IntersectionObserver(
-    //             ([entry]) => {
-    //                 if (entry.isIntersecting) {
-    //                     setActiveSlug(slug);
-    //                 }
-    //             },
-    //             {
-    //                 rootMargin: '-120px 0px -60% 0px',
-    //                 threshold: 0,
-    //             }
-    //         );
-    //         observer.observe(el);
-    //         observers.push(observer);
-    //     });
-
-    //     return () => observers.forEach(o => o.disconnect());
-    // }, []);
 
     const { handleNavClick } = useSectionNavigation(
         PAGE_SECTIONS, sectionRefs, activeSlug, setActiveSlug
@@ -176,6 +170,21 @@ function SudokuTips() {
                                     </OutlinedCard>
                                 ))}
                             </div>
+                            <div id="beginner-techniques" className="mt-8">
+                                <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
+                                    Beginner Techniques
+                                </h3>
+                                <div className="max-w-xs">
+                                    <TipLinkCard
+                                        label="Beginner technique"
+                                        title="Cross-hatching"
+                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
+                                        href="/crossHatching"
+                                        imageSrc="/images/svg/beginner-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
+                                    />
+                                </div>
+                            </div>
                         </section>
 
                         {/* Section 3 */}
@@ -185,7 +194,10 @@ function SudokuTips() {
                                 heading="Named Techniques"
                                 subtext="Once you can scan and eliminate reliably, these named patterns will let you solve any medium-difficulty puzzle without guessing."
                             />
-                            <div className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
+                            <div className="mb-6 max-w-xs">
+                                <TipLinkCard {...TIP_CATEGORIES.intermediate} />
+                            </div>
+                            <div id="intermediate-techniques" className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
                                 {INTERMEDIATE_TIPS.map((tip) => (
                                     <OutlinedCard
                                         key={tip.n}
@@ -217,7 +229,10 @@ function SudokuTips() {
                                 heading="Pattern Recognition"
                                 subtext="These techniques require fully marked candidate grids and systematic pattern search. Master them and no expert puzzle will stop you."
                             />
-                            <div className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
+                            <div className="mb-6 max-w-xs">
+                                <TipLinkCard {...TIP_CATEGORIES.advanced} />
+                            </div>
+                            <div id="advanced-techniques" className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
                                 {ADVANCED_TIPS.map((tip) => (
                                     <OutlinedCard
                                         key={tip.n}

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { DailyPuzzleWidget } from './SmallUiWidgets';
+import { DailyPuzzleWidget, TipLinkCard } from './SmallUiWidgets';
 import { getLocalDateKey } from '@/lib/persistenceStorage';
 
 describe('DailyPuzzleWidget', () => {
@@ -103,5 +103,25 @@ describe('DailyPuzzleWidget', () => {
         } finally {
             vi.useRealTimers();
         }
+    });
+});
+
+describe('TipLinkCard', () => {
+    it('renders a clickable technique card with its image and destination', () => {
+        render(
+            <TipLinkCard
+                label="Beginner technique"
+                title="Cross-hatching"
+                description="Scan across the 3×3 boxes."
+                href="/crossHatching"
+                imageSrc="/images/svg/beginner-tips.svg"
+                imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
+            />
+        );
+
+        const link = screen.getByRole('link', { name: /Beginner technique: Cross-hatching/ });
+        expect(link).toHaveAttribute('href', '/crossHatching');
+        expect(within(link).getByRole('img', { name: 'Sudoku grid with a row and column highlighted for cross-hatching' }))
+            .toHaveAttribute('src', '/images/svg/beginner-tips.svg');
     });
 });

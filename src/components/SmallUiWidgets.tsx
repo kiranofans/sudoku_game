@@ -174,6 +174,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
     );
 }
 
+/* DailyPuzzle Calendar Widget */
 export interface DailyPuzzleWidgetProps {
     variant?: SudokuVariantId;
     completedPuzzles?: CompletedDailyPuzzle[];
@@ -539,6 +540,48 @@ export function OutlinedButton({
         </div>
     );
 }
+
+export function TipLinkCard({
+    label,
+    title,
+    description,
+    href,
+    imageSrc,
+    imageAlt,
+}: {
+    label: string;
+    title: string;
+    description: string;
+    href: string;
+    imageSrc: string;
+    imageAlt: string;
+}) {
+    return (
+        <a
+            href={href}
+            aria-label={`${label}: ${title}`}
+            className="group block h-full rounded-xl border border-gray-200 bg-white/70 p-4 text-gray-700 transition-colors hover:border-teal-500 hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-200 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:outline-teal-400"
+        >
+            <img
+                src={imageSrc}
+                alt={imageAlt}
+                width="640"
+                height="360"
+                loading="lazy"
+                className="mb-4 aspect-[16/9] w-full rounded-lg object-cover"
+            />
+            <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">{label}</span>
+            <span className="mt-1 flex items-center justify-between gap-2 text-base font-semibold">
+                {title}
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </span>
+            <span className="mt-2 block text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                {description}
+            </span>
+        </a>
+    );
+}
+
 /* outlined card*/
 export default function OutlinedCard({ icon, title, href, children, bgColor }:
     { icon?: string; title: string; href?: string, children: React.ReactNode, bgColor?: string }) {
