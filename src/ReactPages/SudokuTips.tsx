@@ -129,7 +129,7 @@ function SudokuTips() {
                     <div className="w-full space-y-12 max-w-[800px] mx-auto">
 
                         {/* Section 1 */}
-                        <section className="border border-gray-600 rounded-lg md:rounded-md sm:rounded-sm pt-4 p-2 py-3 px-3 bg-yellow-50 
+                        <section className="border border-gray-600 rounded-lg md:rounded-md sm:rounded-sm pt-4 p-2 py-2 px-3 bg-yellow-50 
                         dark:bg-gray-800" id="solving-mindset"
                             ref={(el) => { sectionRefs.current['solving-mindset'] = el; }} >
                             <h2 className="text-2xl font-bold mb-4 text-gray-600 dark:text-gray-300">Think Broadly, Not Quickly</h2>
@@ -150,20 +150,21 @@ function SudokuTips() {
                         </section>
 
                         {/* Section 2 */}
-                        <section id="beginner" ref={(el) => { sectionRefs.current['beginner'] = el; }} className="pt-4">
+                        <section id="beginner" ref={(el) => { sectionRefs.current['beginner'] = el; }} className="">
 
                             <SectionHeader
                                 label="Section 01 · Beginner"
                                 heading="Building the Foundation"
                                 subtext="Before techniques, before tricks — these three habits separate solvers who improve from those who plateau."
                             />
-                            <div className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
+                            <div className='flex grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 w-full'>
                                 {BEGINNER_TIPS.map((tip) => (
                                     <OutlinedCard
                                         key={tip.n}
                                         icon={tip.n}
                                         title={tip.title}
                                         bgColor='bg-orange-50'
+                                        maxWidthVar='max-w-[260px]'
                                     >
                                         {tip.body}
                                         <>{tip.callout}</>
@@ -199,7 +200,7 @@ function SudokuTips() {
                         </section>
 
                         {/* Section 3 */}
-                        <section id="intermediate" ref={(el) => { sectionRefs.current['intermediate'] = el; }} className="pt-4">
+                        <section id="intermediate" ref={(el) => { sectionRefs.current['intermediate'] = el; }} className="">
                             <SectionHeader
                                 label="Section 02 · Intermediate"
                                 heading="Named Techniques"
@@ -208,13 +209,14 @@ function SudokuTips() {
                             <div className="mb-6 max-w-xs">
                                 <TipLinkCard {...TIP_CATEGORIES.intermediate} />
                             </div>
-                            <div id="intermediate-techniques" className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
+                            <div id="intermediate-techniques" className='flex grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 w-full'>
                                 {INTERMEDIATE_TIPS.map((tip) => (
                                     <OutlinedCard
                                         key={tip.n}
                                         icon={tip.n}
                                         title={tip.title}
                                         bgColor='bg-green-50'
+                                        maxWidthVar='max-w-[260px]'
                                     >
                                         {tip.body}
                                     </OutlinedCard>
@@ -234,7 +236,7 @@ function SudokuTips() {
                         </section>
 
                         {/* Section 4 */}
-                        <section id="advanced" ref={(el) => { sectionRefs.current['advanced'] = el; }} className="pt-4">
+                        <section id="advanced" ref={(el) => { sectionRefs.current['advanced'] = el; }} className="">
                             <SectionHeader
                                 label="Section 03 · Advanced"
                                 heading="Pattern Recognition"
@@ -243,13 +245,14 @@ function SudokuTips() {
                             <div className="mb-6 max-w-xs">
                                 <TipLinkCard {...TIP_CATEGORIES.advanced} />
                             </div>
-                            <div id="advanced-techniques" className='grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
+                            <div id="advanced-techniques" className='flex grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
                                 {ADVANCED_TIPS.map((tip) => (
                                     <OutlinedCard
                                         key={tip.n}
                                         icon={tip.n}
                                         title={tip.title}
                                         bgColor='bg-pink-50'
+                                        maxWidthVar='max-w-[280px]'
                                     >
                                         {tip.body}
                                     </OutlinedCard>
