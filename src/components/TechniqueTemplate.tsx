@@ -1,0 +1,204 @@
+import type { ReactNode } from 'react';
+
+import OutlinedCard, { Breadcrumb, LabelBadge } from '@/components/SmallUiWidgets';
+import ShareBoxes from '@/components/ShareBoxes';
+import '../styles.css';
+
+export interface TechniqueBreadcrumbItem {
+    label: string;
+    href?: string;
+}
+
+export interface TechniquePageProps {
+    /** Main page heading */
+    title: string;
+
+    /** Small category badge above the page heading */
+    badgeTitle: string;
+    badgeIcon?: string;
+
+    /** Short introduction beneath the main heading */
+    intro: ReactNode;
+
+    /** Breadcrumbs displayed above the badge */
+    breadcrumbs: TechniqueBreadcrumbItem[];
+
+    /** Optional introductory diagram displayed beneath the page introduction */
+    hero?: {
+        diagram: ReactNode;
+        caption?: ReactNode;
+    };
+
+    sections: {
+        whatIs: {
+            title: string;
+            paragraphs: ReactNode[];
+        };
+        howToApply: {
+            title: string;
+            description?: ReactNode;
+            steps: ReactNode[];
+        };
+        workedExample: {
+            title: string;
+            paragraphs: ReactNode[];
+            diagram?: ReactNode;
+            diagramCaption?: ReactNode;
+            note?: ReactNode;
+            noteIcon?: string;
+        };
+        commonMistakes: {
+            title: string;
+            description?: ReactNode;
+            items: ReactNode[];
+        };
+    };
+
+    /** Destination and label for the practice button */
+    practiceHref?: string;
+    practiceLabel?: string;
+}
+
+export default function TechniquePage({
+    title,
+    badgeTitle,
+    badgeIcon = '✨',
+    intro,
+    breadcrumbs,
+    hero,
+    sections,
+    practiceHref = '/',
+    practiceLabel = 'Practice this Technique',
+}: TechniquePageProps) {
+    return (
+        <div>
+            {/* Breadcrumb and category badge */}
+            <div className="mb-6 w-full text-left">
+                <Breadcrumb items={breadcrumbs} />
+                <LabelBadge icon={badgeIcon} title={badgeTitle} />
+            </div>
+
+            {/* Main page heading and introduction */}
+            <header className="mb-6 text-center">
+                <h1 className="mb-6 text-3xl font-bold dark:text-white">
+                    {title}
+                </h1>
+                <p className="mx-auto max-w-[650px] leading-[1.6] text-ink-muted">
+                    {intro}
+                </p>
+            </header>
+
+            {/* Optional introductory diagram */}
+            {hero && (
+                <figure className="mx-auto mb-6 w-full max-w-[720px]">
+                    {hero.diagram}
+                    {hero.caption != null && (
+                        <figcaption className="mt-2 text-center text-sm text-gray-600 dark:text-gray-300">
+                            {hero.caption}
+                        </figcaption>
+                    )}
+                </figure>
+            )}
+
+            <div className="space-y-4">
+                {/* What is this technique? */}
+                <section>
+                    <h2 className="text-xl font-semibold">
+                        {sections.whatIs.title}
+                    </h2>
+                    {sections.whatIs.paragraphs.map((paragraph, index) => (
+                        <p key={index} className="mt-2 text-md leading-relaxed">
+                            {paragraph}
+                        </p>
+                    ))}
+                </section>
+
+                {/* How to apply the technique */}
+                <section>
+                    <h2 className="pt-2 text-xl font-semibold">
+                        {sections.howToApply.title}
+                    </h2>
+                    {sections.howToApply.description != null && (
+                        <p className="mt-2 text-md leading-relaxed">
+                            {sections.howToApply.description}
+                        </p>
+                    )}
+                    <OutlinedCard icon="📖" bgColor="bg-orange-50">
+                        <ol className="list-decimal space-y-2 pl-4 text-md">
+                            {sections.howToApply.steps.map((step, index) => (
+                                <li key={index}>{step}</li>
+                            ))}
+                        </ol>
+                    </OutlinedCard>
+                </section>
+
+                {/* Worked example */}
+                <section>
+                    <h2 className="pt-4 text-xl font-semibold">
+                        {sections.workedExample.title}
+                    </h2>
+                    {sections.workedExample.paragraphs.map((paragraph, index) => (
+                        <p key={index} className="mt-2 text-md leading-relaxed">
+                            {paragraph}
+                        </p>
+                    ))}
+
+                    {sections.workedExample.diagram && (
+                        <figure className="mx-auto mb-6 mt-4 w-full max-w-[720px]">
+                            {sections.workedExample.diagram}
+                            {sections.workedExample.diagramCaption != null && (
+                                <figcaption className="mt-3 text-center text-sm text-gray-600 dark:text-gray-300">
+                                    {sections.workedExample.diagramCaption}
+                                </figcaption>
+                            )}
+                        </figure>
+                    )}
+
+                    {sections.workedExample.note != null && (
+                        <OutlinedCard
+                            icon={sections.workedExample.noteIcon ?? '👷‍♀️'}
+                            bgColor="bg-orange-50"
+                        >
+                            <p className="text-md leading-relaxed">
+                                {sections.workedExample.note}
+                            </p>
+                        </OutlinedCard>
+                    )}
+                </section>
+
+                {/* Common mistakes */}
+                <section>
+                    <h2 className="pt-4 text-xl font-semibold">
+                        {sections.commonMistakes.title}
+                    </h2>
+                    {sections.commonMistakes.description != null && (
+                        <p className="mt-2 text-md leading-relaxed">
+                            {sections.commonMistakes.description}
+                        </p>
+                    )}
+                    <OutlinedCard icon="💁" bgColor="bg-orange-50">
+                        <ul className="list-disc space-y-2 pl-4 text-md leading-relaxed">
+                            {sections.commonMistakes.items.map((item, index) => (
+                                <li key={index}>{item}</li>
+                            ))}
+                        </ul>
+                    </OutlinedCard>
+                </section>
+
+                {/* Share and practice */}
+                <div className="mt-8 w-full text-center">
+                    <ShareBoxes isGameCompleted={false} />
+                </div>
+
+                <div className="mx-auto mt-8 flex max-w-xs justify-center">
+                    <a
+                        href={practiceHref}
+                        className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+                    >
+                        {practiceLabel}
+                    </a>
+                </div>
+            </div>
+        </div>
+    );
+}
