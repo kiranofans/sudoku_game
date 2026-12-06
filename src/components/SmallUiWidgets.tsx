@@ -603,8 +603,10 @@ interface InPageTagProps {
 }
 export function LabelBadge({ title, subText, icon }: InPageTagProps) {
     return (
-        <div className="pt-3.5">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300">
+        <div className="pt-4">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 
+            bg-blue-50 px-3 py-1 text-xs font-semibold tracking-wide text-blue-700 dark:border-blue-900/60 
+            dark:bg-blue-950/40 dark:text-blue-300">
                 <span aria-hidden="true">{icon}</span>
                 {title}
             </span>
@@ -618,10 +620,10 @@ export function LabelBadge({ title, subText, icon }: InPageTagProps) {
 }
 
 /* outlined card*/
-export default function OutlinedCard({ icon, title, href, children, bgColor, maxWidthVar = 'max-w-[240px]' }:
+export default function OutlinedCard({ icon, title, href, children, bgColor, hasMaxWidth, maxWidthVar = 'max-w-[240px]' }:
     {
         icon?: string; title?: string; href?: string, children: React.ReactNode,
-        bgColor?: string, maxWidthVar?: string
+        bgColor?: string, hasMaxWidth?: boolean, maxWidthVar?: string
     }) {
     const childArray = React.Children.toArray(children);
     const body = childArray[0];
@@ -629,7 +631,7 @@ export default function OutlinedCard({ icon, title, href, children, bgColor, max
     return (
         <div className={`${bgColor} group rounded-lg border dark:border-[#2d3748] dark:bg-[#161b22] p-4 
         dark:hover:border-[#3b82f6] transition-all duration-200 dark:hover:bg-[rgba(59,130,246,0.04)]
-         ${maxWidthVar} ? ""`}>
+         ${hasMaxWidth ? maxWidthVar : ''}`}>
             <div className="flex items-start gap-1">
                 <div className="shrink-0 w-8 h-8 rounded-lg dark:bg-[rgba(59,130,246,0.12)] flex 
                 items-center justify-center dark:text-[#60a5fa] text-md font-bold">
