@@ -1,6 +1,6 @@
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
-import OutlinedCard, { Breadcrumb, OutlinedButton } from '@/components/SmallUiWidgets';
+import OutlinedCard, { Breadcrumb, LabelBadge, OutlinedButton } from '@/components/SmallUiWidgets';
 import "../styles.css";
 import ShareBoxes from '@/components/ShareBoxes';
 
@@ -18,14 +18,15 @@ export default function Counting() {
                                 { label: 'Counting' },
                             ]}
                         />
-                        <p className="m-0 mt-4 text-sm font-semibold">
-                            Beginner technique
-                        </p>
+                        <LabelBadge
+                            icon="✨"
+                            title="Beginner technique"
+                        />
                     </div>
 
                     <header className="mb-6 text-center">
 
-                        <h1 className="mt-6 mb-6 text-3xl font-bold leading-[1.2] dark:text-white">
+                        <h1 className="mb-6 text-3xl font-bold dark:text-white">
                             Counting
                         </h1>
                         <p className="mx-auto max-w-[650px] leading-[1.6] text-ink-muted">
