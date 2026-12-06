@@ -23,6 +23,16 @@ function ChangeLog({ }) {
                             items={issues} />
                         <Timeline>
                             <ChangelogEntry
+                                date={'2026-12-05'}
+                                version={'v1.0.1'}
+                                title={'Improvements & Features'}
+                                items={[
+                                    <>Added <a href="/crossHatching">Cross-Hatching</a> and <a href='/counting'>Counting</a> technique pages for beginners.</>,
+                                    <>Modified <a href='/sudokuTips'>Tips</a> page UI layout.</>
+
+                                ]}
+                            />
+                            <ChangelogEntry
                                 date={'2026-12-02'}
                                 version={'v1.0.1'}
                                 title={'Improvements & Bug Fixes'}
