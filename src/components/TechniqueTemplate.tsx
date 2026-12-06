@@ -33,6 +33,7 @@ export interface TechniquePageProps {
         whatIs: {
             title: string;
             paragraphs: ReactNode[];
+            list?: string[];
         };
         howToApply: {
             title: string;
@@ -71,9 +72,9 @@ export default function TechniquePage({
     practiceLabel = 'Practice this Technique',
 }: TechniquePageProps) {
     return (
-        <div>
+        <>
             {/* Breadcrumb and category badge */}
-            <div className="mb-6 w-full text-left">
+            <div className="w-full text-left">
                 <Breadcrumb items={breadcrumbs} />
                 <LabelBadge icon={badgeIcon} title={badgeTitle} />
             </div>
@@ -111,6 +112,18 @@ export default function TechniquePage({
                             {paragraph}
                         </p>
                     ))}
+                    {
+                        sections.whatIs.list && sections.whatIs.list.length > 0 && (
+                            <OutlinedCard>
+                                <ul className="mt-2 list-disc pl-4 text-md leading-relaxed">
+                                    {sections.whatIs.list.map((item, index) => (
+                                        <li key={index}>{item}</li>
+                                    ))}
+                                </ul>
+                            </OutlinedCard>
+                        )
+                    }
+
                 </section>
 
                 {/* How to apply the technique */}
@@ -119,7 +132,7 @@ export default function TechniquePage({
                         {sections.howToApply.title}
                     </h2>
                     {sections.howToApply.description != null && (
-                        <p className="mt-2 text-md leading-relaxed">
+                        <p className="mt-2 mb-3 text-md leading-relaxed">
                             {sections.howToApply.description}
                         </p>
                     )}
@@ -172,7 +185,7 @@ export default function TechniquePage({
                         {sections.commonMistakes.title}
                     </h2>
                     {sections.commonMistakes.description != null && (
-                        <p className="mt-2 text-md leading-relaxed">
+                        <p className="mt-2 mb-3 text-md leading-relaxed">
                             {sections.commonMistakes.description}
                         </p>
                     )}
@@ -186,19 +199,22 @@ export default function TechniquePage({
                 </section>
 
                 {/* Share and practice */}
-                <div className="mt-8 w-full text-center">
-                    <ShareBoxes isGameCompleted={false} />
+                <div className="mt-6 flex text-center">
+                    <ShareBoxes />
                 </div>
-
-                <div className="mx-auto mt-8 flex max-w-xs justify-center">
-                    <a
-                        href={practiceHref}
-                        className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
-                    >
+                <div className="max-w-[200px] justify-center mt-[2rem] mx-auto">
+                    <a href={practiceHref} className="new-game-btn"
+                        style={{
+                            textDecoration: 'none',
+                            display: 'inline-block',
+                            padding: '10px 20px',
+                            fontSize: '14px',
+                            lineHeight: '1.4',
+                        }}>
                         {practiceLabel}
                     </a>
                 </div>
             </div>
-        </div>
+        </>
     );
 }

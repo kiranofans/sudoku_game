@@ -247,7 +247,7 @@ export default function CrossHatching() {
                             icon="💁"
                             bgColor="bg-orange-50"
                         >
-                            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                            <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed">
                                 <li>
                                     {crossHatchingData.sections.commonMistakes.items[0]}
 

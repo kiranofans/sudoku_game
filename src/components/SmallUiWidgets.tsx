@@ -620,10 +620,11 @@ export function LabelBadge({ title, subText, icon }: InPageTagProps) {
 }
 
 /* outlined card*/
-export default function OutlinedCard({ icon, title, href, children, bgColor, hasMaxWidth, maxWidthVar = 'max-w-[240px]' }:
+export default function OutlinedCard({ icon, title, href, children,
+    bgColor, hasMaxWidth, maxWidthVar = 'max-w-[240px]' }:
     {
         icon?: string; title?: string; href?: string, children: React.ReactNode,
-        bgColor?: string, hasMaxWidth?: boolean, maxWidthVar?: string
+        bgColor?: string, hasMaxWidth?: boolean, maxWidthVar?: string, useCustomFontSize?: boolean,
     }) {
     const childArray = React.Children.toArray(children);
     const body = childArray[0];
