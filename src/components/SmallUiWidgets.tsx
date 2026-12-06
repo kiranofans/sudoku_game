@@ -618,22 +618,29 @@ export function LabelBadge({ title, subText, icon }: InPageTagProps) {
 }
 
 /* outlined card*/
-export default function OutlinedCard({ icon, title, href, children, bgColor }:
-    { icon?: string; title?: string; href?: string, children: React.ReactNode, bgColor?: string }) {
+export default function OutlinedCard({ icon, title, href, children, bgColor, maxWidthVar = 'max-w-[240px]' }:
+    {
+        icon?: string; title?: string; href?: string, children: React.ReactNode,
+        bgColor?: string, maxWidthVar?: string
+    }) {
     const childArray = React.Children.toArray(children);
     const body = childArray[0];
     const callout = childArray.slice(1);
     return (
-        <div className={`${bgColor} group rounded-md border dark:border-[#2d3748] dark:bg-[#161b22] p-5 dark:hover:border-[#3b82f6] transition-all duration-200  dark:hover:bg-[rgba(59,130,246,0.04)]`}>
-            <div className="flex items-start gap-3">
-                <div className="shrink-0 w-8 h-8 rounded-lg dark:bg-[rgba(59,130,246,0.12)] flex items-center justify-center dark:text-[#60a5fa] text-md font-bold">
+        <div className={`${bgColor} group rounded-lg border dark:border-[#2d3748] dark:bg-[#161b22] p-4 
+        dark:hover:border-[#3b82f6] transition-all duration-200 dark:hover:bg-[rgba(59,130,246,0.04)]
+         ${maxWidthVar} ? ""`}>
+            <div className="flex items-start gap-1">
+                <div className="shrink-0 w-8 h-8 rounded-lg dark:bg-[rgba(59,130,246,0.12)] flex 
+                items-center justify-center dark:text-[#60a5fa] text-md font-bold">
                     {icon}
                 </div>
                 <div>
                     {href ? (
                         <a
                             href={href}
-                            className="font-semibold dark:text-[#e2e8f0] hover:text-blue-600 dark:hover:text-[#60a5fa] text-sm mb-1 block transition-colors"
+                            className="font-semibold dark:text-[#e2e8f0] hover:text-blue-600 dark:hover:text-[#60a5fa] 
+                            text-sm mb-1 block transition-colors"
                             style={{ fontFamily: "Outfit, sans-serif" }}
                         >
                             {title}
@@ -648,9 +655,11 @@ export default function OutlinedCard({ icon, title, href, children, bgColor }:
                     )}
                     <p className="dark:text-[#8b97a8] text-sm leading-relaxed">{body}</p>
 
-                    {/* Optional callout(s) */}
+                    {/* Optional callout(s), the small nested gray card */}
                     {callout.length > 0 && (
-                        <div className="mt-4 rounded-md border border-blue-100 bg-blue-50/60 px-3 py-2.5 text-xs leading-relaxed text-gray-600 dark:border-blue-900/40 dark:bg-blue-950/20 dark:text-[#9aa6b8]">
+                        <div className="mt-4 rounded-md border border-blue-100 bg-blue-50/60 
+                        px-1.5 py-2.5 text-xs leading-relaxed text-gray-600 dark:border-blue-900/40 
+                        dark:bg-blue-950/20 dark:text-[#9aa6b8]">
                             {callout}
                         </div>
                     )}
@@ -670,7 +679,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ label, heading, subtext }: SectionHeaderProps) {
     return (
-        <div className="mb-9">
+        <div className="mb-6">
             <p className=" text-[11px] font-semibold m-0 mb-[10px]">
                 {label}
             </p>
