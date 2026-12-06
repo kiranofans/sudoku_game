@@ -595,6 +595,28 @@ export function TipLinkCard({
     );
 }
 
+/* In Page Blue Tag UI for Guide*/
+interface InPageTagProps {
+    title: string;
+    subText?: string;
+    icon?: string;
+}
+export function LabelBadge({ title, subText, icon }: InPageTagProps) {
+    return (
+        <div className="pt-3.5">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300">
+                <span aria-hidden="true">{icon}</span>
+                {title}
+            </span>
+            {subText && (
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                    {subText}
+                </p>
+            )}
+        </div>
+    );
+}
+
 /* outlined card*/
 export default function OutlinedCard({ icon, title, href, children, bgColor }:
     { icon?: string; title?: string; href?: string, children: React.ReactNode, bgColor?: string }) {

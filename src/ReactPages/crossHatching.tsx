@@ -8,7 +8,7 @@ export default function CrossHatching() {
             <Layout>
 
                 <main
-                    className="sudoku-app" style={{ width: '100%', padding: '4rem 2rem 6rem', maxWidth: '900px', textAlign: 'left', flex: '1 0 auto' }}
+                    className="sudoku-app" style={{ width: '100%', padding: '6rem 2rem 6rem', maxWidth: '900px', textAlign: 'left', flex: '1 0 auto' }}
 
                 >
                     <div className="mb-6 w-full text-left">
@@ -21,18 +21,18 @@ export default function CrossHatching() {
                         />
                     </div>
 
-                    <div className="text-center">
+                    <header className="mb-12 text-center">
                         <p className="m-0 mb-[10px] text-[11px] font-semibold">
                             Beginner technique
                         </p>
-                        <h1 className="m-0 text-3xl font-bold leading-[1.2] dark:text-white">
+                        <h1 className="mt-6 mb-6 text-3xl font-bold leading-[1.2] dark:text-white">
                             Cross-hatching
                         </h1>
-                        <p className="mx-auto mt-2.5 max-w-[650px] leading-[1.6] text-ink-muted">
+                        <p className="mx-auto max-w-[650px] leading-[1.6] text-ink-muted">
                             Use the rows and columns crossing a 3×3 box to eliminate impossible
                             positions and find where a missing digit must go.
                         </p>
-                    </div>
+                    </header>
 
                     <div className="space-y-4">
                         <OutlinedCard

@@ -172,7 +172,7 @@ function SudokuTips() {
                             </div>
                             <div id="beginner-techniques" className="mt-8">
                                 <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
-                                    Beginner Techniques
+                                    Here Comes the Beginner Techniques
                                 </h3>
                                 <div className="grid w-full max-w-[576px] grid-cols-1 justify-items-center gap-3 sm:grid-cols-2">
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
