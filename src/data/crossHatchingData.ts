@@ -4,7 +4,7 @@
  * and replace its text while keeping the same structure.
  */
 
-export interface techniqueTemplate {
+export interface crossHatchingData {
     /** Main page heading, e.g. the technique name. */
     technique: string;
 

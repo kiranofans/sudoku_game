@@ -9,7 +9,7 @@ export interface TechniqueBreadcrumbItem {
     href?: string;
 }
 
-export interface TechniquePageProps {
+export interface TechniqueTemplateProps {
     /** Main page heading */
     title: string;
 
@@ -60,7 +60,7 @@ export interface TechniquePageProps {
     practiceLabel?: string;
 }
 
-export default function TechniquePage({
+export default function TechniqueTemplate({
     title,
     badgeTitle,
     badgeIcon = '✨',
@@ -70,7 +70,7 @@ export default function TechniquePage({
     sections,
     practiceHref = '/',
     practiceLabel = 'Practice this Technique',
-}: TechniquePageProps) {
+}: TechniqueTemplateProps) {
     return (
         <>
             {/* Breadcrumb and category badge */}

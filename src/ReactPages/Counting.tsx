@@ -1,7 +1,7 @@
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
+import TechniquePage from '@/components/TechniqueTemplate';
 import "../styles.css";
-import TechniquePage from '@/components/techniqueTemplate';
 
 export default function Counting() {
     return (

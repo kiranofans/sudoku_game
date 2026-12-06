@@ -1,10 +1,10 @@
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
 import OutlinedCard, { Breadcrumb, LabelBadge } from '@/components/SmallUiWidgets';
-import { techniqueTemplate as template } from '@/data/crossHatchingData';
+import { crossHatchingData as content } from '@/data/crossHatchingData';
 import ShareBoxes from '@/components/ShareBoxes';
 
-const crossHatchingData: template = {
+const crossHatchingData: content = {
     technique: "Cross-Hatching",
     badge: "Beginner technique",
     intro: "Use the rows and columns crossing a 3×3 box to eliminate impossible positions and find where a missing digit must go.",
