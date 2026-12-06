@@ -1,10 +1,10 @@
 import { shareLinks } from "@/hooks/useShareUtils";
 
 interface ShareBoxesProps {
-    score: number,
-    difficulty: string,
-    timeUsed: string,
-    isGameCompleted: boolean,
+    score?: number,
+    difficulty?: string,
+    timeUsed?: string,
+    isGameCompleted?: boolean,
     //If the sharing action buttons are shown in the GameCompletedModal and after the user won a round, show shareResultText.
 }
 
@@ -15,7 +15,7 @@ export default function ShareBoxes({ score, difficulty, timeUsed, isGameComplete
         "Challenge yourself with multiple modes, variations, & difficulties! Fully responsive design for phones, tablets, & desktops." +
         "#PuzzleGame #onlinegame #games #puzzle #BrainTeaser #cozygames #cozy #fun";
     const shareResultText = `🧩 I completed a ${difficulty} Sudoku puzzle on SudokuPlays! ` +
-        `Score: ${score.toLocaleString()} | Time: ${timeUsed}. ` +
+        `Score: ${score?.toLocaleString()} | Time: ${timeUsed}. ` +
         `Come play and try beat my score!`;
 
     const shareTitle = isGameCompleted ? "Share Result Via" : "If you like the content, help it grow by sharing SudokuPlays with friends"

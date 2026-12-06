@@ -597,14 +597,14 @@ export function TipLinkCard({
 
 /* outlined card*/
 export default function OutlinedCard({ icon, title, href, children, bgColor }:
-    { icon?: string; title: string; href?: string, children: React.ReactNode, bgColor?: string }) {
+    { icon?: string; title?: string; href?: string, children: React.ReactNode, bgColor?: string }) {
     const childArray = React.Children.toArray(children);
     const body = childArray[0];
     const callout = childArray.slice(1);
     return (
         <div className={`${bgColor} group rounded-md border dark:border-[#2d3748] dark:bg-[#161b22] p-5 dark:hover:border-[#3b82f6] transition-all duration-200  dark:hover:bg-[rgba(59,130,246,0.04)]`}>
             <div className="flex items-start gap-3">
-                <div className="shrink-0 w-8 h-8 rounded-lg dark:bg-[rgba(59,130,246,0.12)] flex items-center justify-center dark:text-[#60a5fa] text-sm font-bold">
+                <div className="shrink-0 w-8 h-8 rounded-lg dark:bg-[rgba(59,130,246,0.12)] flex items-center justify-center dark:text-[#60a5fa] text-md font-bold">
                     {icon}
                 </div>
                 <div>
