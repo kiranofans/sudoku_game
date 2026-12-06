@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import Layout from '@/components/Layout';
 import ShareBoxes from '@/components/ShareBoxes';
 import OutlinedCard, {
+    LabelBadge,
     ListUi,
     PageLevelNavMenu,
     type PageSection,
@@ -48,10 +49,8 @@ function GuideSection({
             }}
         >
             <header className="mb-8 text-center">
-                <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300">
-                    <span aria-hidden="true">✦</span>
-                    Sudoku variant guide
-                </span>
+                <LabelBadge
+                    title="Sudoku Variant Guide" icon="✦" />
                 <h1 className="mb-4 text-3xl font-bold leading-tight text-gray-900 dark:text-gray-100 md:text-4xl">
                     {guide.guideTitle}
                 </h1>
