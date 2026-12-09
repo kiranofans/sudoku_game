@@ -564,7 +564,10 @@ export function TipLinkCard({
         <a
             href={href}
             aria-label={`${label}: ${title}`}
-            className="group block h-full rounded-xl border border-gray-200 bg-white/70 p-4 text-gray-700 transition-colors hover:border-teal-500 hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-200 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:outline-teal-400"
+            className="group block h-fit max-w-[640px] rounded-xl border border-gray-200 bg-white/70 p-3
+            text-gray-700 transition-colors hover:border-teal-500 hover:text-teal-700 focus-visible:outline 
+            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:border-gray-700 
+            dark:bg-gray-800/70 dark:text-gray-200 dark:hover:border-teal-400 dark:hover:text-teal-300 dark:focus-visible:outline-teal-400"
         >
             {imageSrc ? (
                 <img
@@ -573,12 +576,12 @@ export function TipLinkCard({
                     width="640"
                     height="360"
                     loading="lazy"
-                    className="mb-4 aspect-[16/9] w-full rounded-lg object-cover"
+                    className="mb-4 aspect-[16/9] w-full max-w-[620px] rounded-lg object-cover"
                 />
             ) : (
                 <span
                     aria-hidden="true"
-                    className="mb-4 flex aspect-[16/9] w-full items-center justify-center rounded-lg bg-teal-50 text-4xl font-bold text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
+                    className="mb-3 flex aspect-[2/1] w-full items-center justify-center rounded-lg bg-teal-50 text-2xl font-bold text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
                 >
                     {iconText}
                 </span>
@@ -588,7 +591,7 @@ export function TipLinkCard({
                 {title}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </span>
-            <span className="mt-2 block text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+            <span className="mt-2 line-clamp-4 block text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                 {description}
             </span>
         </a>

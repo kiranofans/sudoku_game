@@ -175,7 +175,7 @@ function SudokuTips() {
                                 <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
                                     Here Comes the Beginner Techniques
                                 </h3>
-                                <div className="grid w-full max-w-[576px] grid-cols-1 justify-items-center gap-3 sm:grid-cols-2">
+                                <div className="flex w-full max-w-[576px] justify-items-center gap-3 sm:grid-cols-2">
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
                                         <TipLinkCard
                                             label="Beginner technique"
@@ -193,6 +193,15 @@ function SudokuTips() {
                                             description="Use the rows and columns crossing a 3×3 box to eliminate impossible positions and find where a missing digit must go."
                                             href="/counting"
                                             iconText="Counting #"
+                                        />
+                                    </div>
+                                    <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                        <TipLinkCard
+                                            label="Beginner technique"
+                                            title="Hidden Single"
+                                            description="Look at a row, column, or box and ask where a specific number must go, even if the cell itself could hold other candidates."
+                                            href="/hiddenSingle"
+                                            iconText="Hidden Single 🔍"
                                         />
                                     </div>
                                 </div>
