@@ -1,0 +1,9 @@
+---
+import AstroLayout from "../layouts/Layout.astro";
+import HiddenSinglePage from "../ReactPages/HiddenSingle";
+import "../styles.css";
+---
+
+<AstroLayout>
+    <HiddenSinglePage client:only="react" />
+</AstroLayout>
