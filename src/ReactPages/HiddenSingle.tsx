@@ -14,7 +14,7 @@ export default function HiddenSingle() {
                         intro="A hidden single is a digit that has only one possible cell left in a row, column, or 3×3 box. The cell may still hold other candidates, but that digit has nowhere else to go, so it must be placed there."
                         breadcrumbs={[
                             { label: "Home", href: '/' },
-                            { label: "Sudoku Tips", href: '/sudokuTilps#beginner' },
+                            { label: "Sudoku Tips", href: '/sudokuTips#beginner' },
                             { label: "Hidden Single", href: '/hiddenSingle' },
                         ]
                         }
