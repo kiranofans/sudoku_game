@@ -27,6 +27,16 @@ function ChangeLog({ }) {
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}
                                 items={[
+                                    <>Added <a href="/hiddenSingle">Hidden Single</a> and <a href='/nakedSingle'>Naked Single</a> technique pages for beginners.</>,
+                                    <>Changed <a href="/counting">Counting</a> page title to "Counting / Full House".</>,
+                                    <>Modified <a href='/sudokuTips'>Tips</a> page and relavant widgets' UI layout.</>
+                                ]}
+                            />
+                            <ChangelogEntry
+                                date={'2026-12-05'}
+                                version={'v1.0.1'}
+                                title={'Improvements & Features'}
+                                items={[
                                     <>Added <a href="/crossHatching">Cross-Hatching</a> and <a href='/counting'>Counting</a> technique pages for beginners.</>,
                                     <>Modified <a href='/sudokuTips'>Tips</a> page UI layout.</>
 

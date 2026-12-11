@@ -9,7 +9,7 @@ export default function Counting() {
             <Layout>
                 <main className="sudoku-app" style={{ width: '100%', padding: '4rem 2rem 6rem', maxWidth: '900px', textAlign: 'left', flex: '1 0 auto' }}>
                     <TechniquePage
-                        title={'Counting'}
+                        title={'Counting / Full House'}
                         badgeTitle={'Beginner Technique'}
                         hero={{
                             diagram: (
