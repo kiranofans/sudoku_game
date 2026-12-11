@@ -108,14 +108,14 @@ export default function TechniqueTemplate({
                         {sections.whatIs.title}
                     </h2>
                     {sections.whatIs.paragraphs.map((paragraph, index) => (
-                        <p key={index} className="mt-2 text-md leading-relaxed">
+                        <p key={index} className="mt-2 mb-3 text-md leading-relaxed">
                             {paragraph}
                         </p>
                     ))}
                     {
                         sections.whatIs.list && sections.whatIs.list.length > 0 && (
                             <OutlinedCard>
-                                <ul className="mt-2 list-disc pl-4 text-md leading-relaxed">
+                                <ul className=" list-disc text-md leading-relaxed">
                                     {sections.whatIs.list.map((item, index) => (
                                         <li key={index}>{item}</li>
                                     ))}
@@ -190,7 +190,7 @@ export default function TechniqueTemplate({
                         </p>
                     )}
                     <OutlinedCard icon="💁" bgColor="bg-orange-50">
-                        <ul className="list-disc space-y-2 pl-4 text-md leading-relaxed">
+                        <ul className=" list-disc space-y-2 pl-4 text-md leading-relaxed">
                             {sections.commonMistakes.items.map((item, index) => (
                                 <li key={index}>{item}</li>
                             ))}
@@ -199,7 +199,7 @@ export default function TechniqueTemplate({
                 </section>
 
                 {/* Share and practice */}
-                <div className="mt-6 flex text-center">
+                <div className="mt-8 flex text-center">
                     <ShareBoxes />
                 </div>
                 <div className="max-w-[200px] justify-center mt-[2rem] mx-auto">

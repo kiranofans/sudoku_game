@@ -581,7 +581,8 @@ export function TipLinkCard({
             ) : (
                 <span
                     aria-hidden="true"
-                    className="mb-3 flex aspect-[2/1] w-full items-center justify-center rounded-lg bg-teal-50 text-2xl font-bold text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
+                    className="mb-3 flex aspect-[2/1] w-full items-center justify-center rounded-lg 
+                    bg-teal-50 text-xl font-bold text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
                 >
                     {iconText}
                 </span>
@@ -806,5 +807,93 @@ export function ArrowLinkButtonUI({ label, href, }: ArrowLinkButtonUIProps) {
                 </svg>
             </a>
         </div>
+    );
+}
+
+/*
+ 3x3 candidate Box for sudoku techniques' hero
+*/
+export type BoxCell = { given?: number; candidates?: number[] };
+
+const S = 100; // cell size in SVG units
+interface CandidateBoxProps {
+    cells: BoxCell[]; // 9 cells, left to right, top to bottom
+    target: number; // 0–8: the highlighted cell
+    digit: number; // the hidden single
+    idPrefix: string; // must be unique on the page
+    title: string;
+    desc: string;
+}
+export function CandidateBox({ cells, target, digit, idPrefix, title, desc }: CandidateBoxProps) {
+    const lines = [0, 1, 2, 3];
+
+    return (
+        <svg
+            viewBox="-2 -2 304 304"
+            className="mx-auto h-auto w-full max-w-[280px] text-gray-700 dark:text-gray-200"
+            role="img"
+            aria-labelledby={`${idPrefix}-title ${idPrefix}-desc`}
+        >
+            <title id={`${idPrefix}-title`}>{title}</title>
+            <desc id={`${idPrefix}-desc`}>{desc}</desc>
+
+            <rect
+                x={(target % 3) * S}
+                y={Math.floor(target / 3) * S}
+                width={S}
+                height={S}
+                className="fill-amber-100 dark:fill-amber-900/60"
+            />
+
+            {lines.map((i) => (
+                <g key={`line-${i}`}>
+                    <line x1={i * S} y1="0" x2={i * S} y2={3 * S} stroke="currentColor" strokeWidth={i === 0 || i === 3 ? 3 : 1} />
+                    <line x1="0" y1={i * S} x2={3 * S} y2={i * S} stroke="currentColor" strokeWidth={i === 0 || i === 3 ? 3 : 1} />
+                </g>
+            ))}
+
+            {cells.map((cell, i) => {
+                const x = (i % 3) * S;
+                const y = Math.floor(i / 3) * S;
+
+                return (
+                    <g key={`cell-${i}`}>
+                        {cell.given !== undefined && (
+                            <text
+                                x={x + S / 2}
+                                y={y + S / 2 + 1}
+                                textAnchor="middle"
+                                dominantBaseline="central"
+                                className="fill-current text-3xl font-semibold"
+                            >
+                                {cell.given}
+                            </text>
+                        )}
+                        {cell.candidates?.map((d) => {
+                            const col = (d - 1) % 3;
+                            const row = Math.floor((d - 1) / 3);
+                            const isKey = i === target && d === digit;
+
+                            return (
+                                <text
+                                    key={`cand-${i}-${d}`}
+                                    x={x + 24 + col * 26}
+                                    y={y + 24 + row * 26}
+                                    textAnchor="middle"
+                                    dominantBaseline="central"
+                                    className={
+                                        isKey
+                                            ? 'fill-sky-700 text-xl font-bold dark:fill-sky-300'
+                                            : 'fill-current text-sm opacity-70'
+                                    }
+                                >
+                                    {d}
+                                </text>
+                            );
+                        })}
+                    </g>
+                );
+            })}
+        </svg>
     );
 }

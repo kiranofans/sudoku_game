@@ -175,10 +175,10 @@ function SudokuTips() {
                                 <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
                                     Here Comes the Beginner Techniques
                                 </h3>
-                                <div className="flex w-full max-w-[576px] justify-items-center gap-3 sm:grid-cols-2">
+                                <div className="flex w-full max-w-[720px] justify-items-center gap-3 sm:grid-cols-2">
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
                                         <TipLinkCard
-                                            label="Beginner technique"
+                                            label="Beginner Technique"
                                             title="Cross-hatching"
                                             description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
                                             href="/crossHatching"
@@ -188,7 +188,7 @@ function SudokuTips() {
                                     </div>
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
                                         <TipLinkCard
-                                            label="Beginner technique"
+                                            label="Beginner Technique"
                                             title="Counting"
                                             description="Use the rows and columns crossing a 3×3 box to eliminate impossible positions and find where a missing digit must go."
                                             href="/counting"
@@ -197,11 +197,20 @@ function SudokuTips() {
                                     </div>
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
                                         <TipLinkCard
-                                            label="Beginner technique"
+                                            label="Beginner Technique"
                                             title="Hidden Single"
-                                            description="Look at a row, column, or box and ask where a specific number must go, even if the cell itself could hold other candidates."
+                                            description="Look at a row, column, or box & ask where a specific number must go, even if the cell itself could hold other candidates."
                                             href="/hiddenSingle"
                                             iconText="Hidden Single 🔍"
+                                        />
+                                    </div>
+                                    <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                        <TipLinkCard
+                                            label="Beginner Technique"
+                                            title="Naked Single"
+                                            description="A naked single is a cell that has only one possible digit left, after you rule out every digit already in its row, column & box."
+                                            href="/nakedSingle"
+                                            iconText="Naked Single 🧩"
                                         />
                                     </div>
                                 </div>
