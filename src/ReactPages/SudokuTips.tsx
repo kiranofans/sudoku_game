@@ -149,8 +149,8 @@ function SudokuTips() {
                             </div>
                         </section>
 
-                        {/* Section 2 */}
-                        <section id="beginner" ref={(el) => { sectionRefs.current['beginner'] = el; }} className="">
+                        {/* Section 2 - added mb-0 to reduce the space between section 1 and 2 */}
+                        <section id="beginner" ref={(el) => { sectionRefs.current['beginner'] = el; }} className="mb-0">
 
                             <SectionHeader
                                 label="Section 01 · Beginner"
@@ -175,7 +175,7 @@ function SudokuTips() {
                                 <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
                                     Here Comes the Beginner Techniques
                                 </h3>
-                                <div className="flex w-full max-w-[720px] justify-items-center gap-3 sm:grid-cols-2">
+                                <div className="flex w-full max-w-[730px] justify-items-center gap-3 sm:grid-cols-2">
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
                                         <TipLinkCard
                                             label="Beginner Technique"
