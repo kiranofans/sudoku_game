@@ -94,9 +94,9 @@ export default function NakedSingle() {
                                         ]}
                                     />
                                 ),
-                                diagramCaption: undefined,
-                                note: undefined,
-                                noteIcon: undefined
+                                diagramCaption: "The row (1, 2), the column (3, 4), and the outlined box (5, 6, 7, 8) rule out every digit from 1 to 8. Only 9 is left for the highlighted cell.",
+                                note: "After you place a digit, check the empty cells in its row, column, and box. Each one has one candidate fewer, so another naked single may be waiting there.",
+                                noteIcon: "✏️"
                             },
                             commonMistakes: {
                                 title: "Common Mistakes to Avoid",
