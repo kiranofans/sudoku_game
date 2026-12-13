@@ -238,8 +238,8 @@ function SudokuTips() {
                                 <div className="flex min-h-[360px] w-full max-w-[280px]">
                                     <TipLinkCard label="Intermediate Technique"
                                         title="Hidden Subsets"
-                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
-                                        href="/"
+                                        description="A hidden subset is a group of digits that can go in only that many cells of a row, column, or box."
+                                        href="/hiddenSubsets"
                                         imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />
@@ -248,7 +248,7 @@ function SudokuTips() {
                                     <TipLinkCard label="Intermediate Technique"
                                         title="Pointing & Claiming"
                                         description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
-                                        href="/"
+                                        href="/pointingClaiming"
                                         imageSrc="/images/svg/beginner-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />

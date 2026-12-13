@@ -23,6 +23,15 @@ function ChangeLog({ }) {
                             items={issues} />
                         <Timeline>
                             <ChangelogEntry
+                                date={'2026-12-12'}
+                                version={'v1.0.1'}
+                                title={'Improvements & Features'}
+                                items={[
+                                    <>Added <a href="/NakedSubsets">Naked Subsets</a>, <a href='/hiddenSubsets'>Hidden Subsets</a>, and <a href='/pointingClaiming'>Poiting & Claiming</a> technique pages for intermediate level.</>,
+                                    <>Modified <a href='/sudokuTips'>Tips</a> page and relavant widgets' UI layout.</>
+                                ]}
+                            />
+                            <ChangelogEntry
                                 date={'2026-12-05'}
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}
