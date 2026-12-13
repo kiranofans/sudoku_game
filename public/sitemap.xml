@@ -88,6 +88,26 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://sudokuplays.com/nakedSubsets/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sudokuplays.com/hiddenSubsets/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sudokuplays.com/pointingClaiming/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sudokuplays.com/xwing/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://sudokuplays.com/detailedGuide/</loc>
     <lastmod>2026-09-01</lastmod>
     <priority>0.8</priority>
