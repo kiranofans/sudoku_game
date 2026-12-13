@@ -194,7 +194,7 @@ function SudokuTips() {
                                     <TipLinkCard label="Intermediate Technique"
                                         title="X-Wing (Basic Fish)"
                                         description="The classic bridge between intermediate & hard puzzles."
-                                        href="/"
+                                        href="/xWing"
                                         imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />

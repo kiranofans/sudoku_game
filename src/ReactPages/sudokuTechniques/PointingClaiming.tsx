@@ -1,6 +1,7 @@
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
 import TechniquePage from '@/components/TechniqueTemplate';
+import { DigitMap } from '@/components/SmallUiWidgets';
 
 export default function PointingClaiming() {
     return (
@@ -102,125 +103,125 @@ export default function PointingClaiming() {
     );
 }
 
-export type MapCell = [row: number, col: number]; // 1-based
+// export type MapCell = [row: number, col: number]; // 1-based
 
-const CELL = 40;
+// const CELL = 40;
 
-interface DigitMapProps {
-    digit: number; // the digit whose candidates are drawn
-    focus: MapCell[]; // the pointing/claiming cells (highlighted)
-    others?: MapCell[]; // other candidates, drawn faded for context
-    eliminated?: MapCell[]; // candidates removed by the pattern (struck out)
-    box?: number; // 0–8, left to right, top to bottom: outlined 3×3 box
-    line?: { axis: 'row' | 'col'; index: number }; // tinted row or column (1-based)
-    idPrefix: string; // must be unique on the page
-    title: string;
-    desc: string;
-}
+// interface DigitMapProps {
+//     digit: number; // the digit whose candidates are drawn
+//     focus: MapCell[]; // the pointing/claiming cells (highlighted)
+//     others?: MapCell[]; // other candidates, drawn faded for context
+//     eliminated?: MapCell[]; // candidates removed by the pattern (struck out)
+//     box?: number; // 0–8, left to right, top to bottom: outlined 3×3 box
+//     line?: { axis: 'row' | 'col'; index: number }; // tinted row or column (1-based)
+//     idPrefix: string; // must be unique on the page
+//     title: string;
+//     desc: string;
+// }
 
-/** A 9×9 grid that shows only the cells where one digit is still a candidate. */
-export function DigitMap({ digit, focus, others = [], eliminated = [], box, line, idPrefix, title, desc }: DigitMapProps) {
-    const lines = Array.from({ length: 10 }, (_, i) => i);
-    const cx = (c: number) => (c - 1) * CELL + CELL / 2;
-    const cy = (r: number) => (r - 1) * CELL + CELL / 2 + 1;
+// /** A 9×9 grid that shows only the cells where one digit is still a candidate. */
+// export function DigitMap({ digit, focus, others = [], eliminated = [], box, line, idPrefix, title, desc }: DigitMapProps) {
+//     const lines = Array.from({ length: 10 }, (_, i) => i);
+//     const cx = (c: number) => (c - 1) * CELL + CELL / 2;
+//     const cy = (r: number) => (r - 1) * CELL + CELL / 2 + 1;
 
-    return (
-        <svg
-            viewBox="-2 -2 364 364"
-            className="mx-auto h-auto w-full max-w-[280px] text-gray-700 dark:text-gray-200"
-            role="img"
-            aria-labelledby={`${idPrefix}-title ${idPrefix}-desc`}
-        >
-            <title id={`${idPrefix}-title`}>{title}</title>
-            <desc id={`${idPrefix}-desc`}>{desc}</desc>
+//     return (
+//         <svg
+//             viewBox="-2 -2 364 364"
+//             className="mx-auto h-auto w-full max-w-[280px] text-gray-700 dark:text-gray-200"
+//             role="img"
+//             aria-labelledby={`${idPrefix}-title ${idPrefix}-desc`}
+//         >
+//             <title id={`${idPrefix}-title`}>{title}</title>
+//             <desc id={`${idPrefix}-desc`}>{desc}</desc>
 
-            {line && (
-                <rect
-                    x={line.axis === 'col' ? (line.index - 1) * CELL : 0}
-                    y={line.axis === 'row' ? (line.index - 1) * CELL : 0}
-                    width={line.axis === 'col' ? CELL : 360}
-                    height={line.axis === 'row' ? CELL : 360}
-                    className="fill-sky-100 dark:fill-sky-900/40"
-                />
-            )}
+//             {line && (
+//                 <rect
+//                     x={line.axis === 'col' ? (line.index - 1) * CELL : 0}
+//                     y={line.axis === 'row' ? (line.index - 1) * CELL : 0}
+//                     width={line.axis === 'col' ? CELL : 360}
+//                     height={line.axis === 'row' ? CELL : 360}
+//                     className="fill-sky-100 dark:fill-sky-900/40"
+//                 />
+//             )}
 
-            {focus.map(([r, c]) => (
-                <rect
-                    key={`focus-${r}-${c}`}
-                    x={(c - 1) * CELL}
-                    y={(r - 1) * CELL}
-                    width={CELL}
-                    height={CELL}
-                    className="fill-amber-100 dark:fill-amber-900/60"
-                />
-            ))}
+//             {focus.map(([r, c]) => (
+//                 <rect
+//                     key={`focus-${r}-${c}`}
+//                     x={(c - 1) * CELL}
+//                     y={(r - 1) * CELL}
+//                     width={CELL}
+//                     height={CELL}
+//                     className="fill-amber-100 dark:fill-amber-900/60"
+//                 />
+//             ))}
 
-            {lines.map((i) => (
-                <g key={`line-${i}`}>
-                    <line x1={i * CELL} y1="0" x2={i * CELL} y2="360" stroke="currentColor" strokeWidth={i % 3 === 0 ? 3 : 1} />
-                    <line x1="0" y1={i * CELL} x2="360" y2={i * CELL} stroke="currentColor" strokeWidth={i % 3 === 0 ? 3 : 1} />
-                </g>
-            ))}
+//             {lines.map((i) => (
+//                 <g key={`line-${i}`}>
+//                     <line x1={i * CELL} y1="0" x2={i * CELL} y2="360" stroke="currentColor" strokeWidth={i % 3 === 0 ? 3 : 1} />
+//                     <line x1="0" y1={i * CELL} x2="360" y2={i * CELL} stroke="currentColor" strokeWidth={i % 3 === 0 ? 3 : 1} />
+//                 </g>
+//             ))}
 
-            {box !== undefined && (
-                <rect
-                    x={(box % 3) * 3 * CELL}
-                    y={Math.floor(box / 3) * 3 * CELL}
-                    width={3 * CELL}
-                    height={3 * CELL}
-                    fill="none"
-                    strokeWidth="4"
-                    className="stroke-amber-500"
-                />
-            )}
+//             {box !== undefined && (
+//                 <rect
+//                     x={(box % 3) * 3 * CELL}
+//                     y={Math.floor(box / 3) * 3 * CELL}
+//                     width={3 * CELL}
+//                     height={3 * CELL}
+//                     fill="none"
+//                     strokeWidth="4"
+//                     className="stroke-amber-500"
+//                 />
+//             )}
 
-            {others.map(([r, c]) => (
-                <text
-                    key={`other-${r}-${c}`}
-                    x={cx(c)}
-                    y={cy(r)}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    className="fill-current text-base opacity-50"
-                >
-                    {digit}
-                </text>
-            ))}
+//             {others.map(([r, c]) => (
+//                 <text
+//                     key={`other-${r}-${c}`}
+//                     x={cx(c)}
+//                     y={cy(r)}
+//                     textAnchor="middle"
+//                     dominantBaseline="central"
+//                     className="fill-current text-base opacity-50"
+//                 >
+//                     {digit}
+//                 </text>
+//             ))}
 
-            {eliminated.map(([r, c]) => (
-                <g key={`out-${r}-${c}`}>
-                    <text
-                        x={cx(c)}
-                        y={cy(r)}
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        className="fill-rose-600 text-base font-semibold dark:fill-rose-400"
-                    >
-                        {digit}
-                    </text>
-                    <line
-                        x1={cx(c) - 10}
-                        y1={cy(r)}
-                        x2={cx(c) + 10}
-                        y2={cy(r)}
-                        strokeWidth="2"
-                        className="stroke-rose-600 dark:stroke-rose-400"
-                    />
-                </g>
-            ))}
+//             {eliminated.map(([r, c]) => (
+//                 <g key={`out-${r}-${c}`}>
+//                     <text
+//                         x={cx(c)}
+//                         y={cy(r)}
+//                         textAnchor="middle"
+//                         dominantBaseline="central"
+//                         className="fill-rose-600 text-base font-semibold dark:fill-rose-400"
+//                     >
+//                         {digit}
+//                     </text>
+//                     <line
+//                         x1={cx(c) - 10}
+//                         y1={cy(r)}
+//                         x2={cx(c) + 10}
+//                         y2={cy(r)}
+//                         strokeWidth="2"
+//                         className="stroke-rose-600 dark:stroke-rose-400"
+//                     />
+//                 </g>
+//             ))}
 
-            {focus.map(([r, c]) => (
-                <text
-                    key={`focus-digit-${r}-${c}`}
-                    x={cx(c)}
-                    y={cy(r)}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    className="fill-sky-700 text-xl font-bold dark:fill-sky-300"
-                >
-                    {digit}
-                </text>
-            ))}
-        </svg>
-    );
-}
+//             {focus.map(([r, c]) => (
+//                 <text
+//                     key={`focus-digit-${r}-${c}`}
+//                     x={cx(c)}
+//                     y={cy(r)}
+//                     textAnchor="middle"
+//                     dominantBaseline="central"
+//                     className="fill-sky-700 text-xl font-bold dark:fill-sky-300"
+//                 >
+//                     {digit}
+//                 </text>
+//             ))}
+//         </svg>
+//     );
+// }
