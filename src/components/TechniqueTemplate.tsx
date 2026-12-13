@@ -63,7 +63,7 @@ export interface TechniqueTemplateProps {
 export default function TechniqueTemplate({
     title,
     badgeTitle,
-    badgeIcon = '✨',
+    badgeIcon = '✦',
     intro,
     breadcrumbs,
     hero,
