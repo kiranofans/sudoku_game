@@ -26,6 +26,30 @@ export default function ShareBoxes({ score, difficulty, timeUsed, isGameComplete
 
     const showShareText = isGameCompleted ? shareResultText : shareText;
 
+    const handleFbShare = async () => {
+        // Strip query parameters/hashes that trigger Facebook's share_channel error page
+        const cleanUrl = url.split('?')[0].split('#')[0] || 'https://sudokuplays.com';
+
+        // Mobile devices often fail on https://facebook.com when the FB app is installed
+        const isMobile = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+        // Use native mobile share sheet when supported (avoids iOS/Facebook app redirect bugs)
+        if (isMobile && typeof navigator !== 'undefined' && navigator.share) {
+            try {
+                await navigator.share({
+                    title: 'Sudoku Plays',
+                    text: showShareText,
+                    url: cleanUrl,
+                });
+                return;
+            } catch (e) {
+                // Fall back to desktop popup if user cancels or share fails
+                console.log("Error sharing to Facebook", e,);
+            }
+        }
+        // 2. Fallback for desktop browsers that don't support navigator.share
+        openShare(shareLinks.facebook(showShareText, ''));
+    }
     return (
         <div className='space-y-4 w-full overflow-x-auto text-gray-500'>
             <div className='justify-start left-0 w-full dark:text-gray-300'><span>{shareTitle}</span></div>
@@ -41,7 +65,7 @@ export default function ShareBoxes({ score, difficulty, timeUsed, isGameComplete
                         <path d="M13.0354 11.7172L18.0622 6H16.8704L12.505 10.9632L9.02011 6H5L10.2708 13.505L5 19.5H6.19089L10.7992 14.2581L14.4789 19.5H18.5L13.0354 11.7172ZM11.4038 13.5716L10.8696 12.8233L6.62 6.87846H8.45021L11.8802 11.6777L12.4125 12.426L16.8704 18.6649H15.0411L11.4038 13.5716Z" fill="white" />
                     </g>
                 </svg>
-                <svg onClick={() => openShare(shareLinks.facebook(showShareText, url))}
+                <svg onClick={() => handleFbShare()}
                     className="cursor-pointer hover:opacity-[0.9]"
                     width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clipPath="url(#clip0_1471_10084)">
@@ -111,7 +135,6 @@ export default function ShareBoxes({ score, difficulty, timeUsed, isGameComplete
             </div>
         </div>
     );
-
 
 }
 

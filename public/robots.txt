@@ -21,6 +21,12 @@ Disallow: /
 User-agent: Meta-ExternalAgent
 Disallow: /
 
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
 # Anthropic (Claude AI)
 User-agent: ClaudeBot
 Disallow: /

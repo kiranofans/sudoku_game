@@ -3,7 +3,7 @@ export const shareLinks = {
         `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
 
     facebook: (text: string, url: string) =>
-        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}}`,
+        `https://www.facebook.com/sharer/sharer.php?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}}`,
 
     whatsapp: (text: string, url: string) =>
         `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`,
