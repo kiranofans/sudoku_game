@@ -204,7 +204,7 @@ function SudokuTips() {
                                         title="Pointing & Claiming"
                                         description="This Sudoku technique work on a digit that is stuck in the overlap between a box and a row or column."
                                         href="/pointingClaiming"
-                                        imageSrc="/images/svg/beginner-tips.svg"
+                                        imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />
                                 </div>
@@ -213,7 +213,7 @@ function SudokuTips() {
                                         title="X-Wing (Basic Fish)(In progress)"
                                         description="The classic bridge between intermediate & hard puzzles."
                                         href="/"
-                                        imageSrc="/images/svg/beginner-tips.svg"
+                                        imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />
                                 </div>
