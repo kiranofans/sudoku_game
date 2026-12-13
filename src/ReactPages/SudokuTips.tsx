@@ -53,24 +53,6 @@ const BEGINNER_TIPS = [
     },
 ];
 
-const INTERMEDIATE_TIPS = [
-    {
-        n: '04',
-        title: 'Naked Singles',
-        body: "When a cell's only remaining candidate is a single digit, fill it and remove that digit from candidates in its row, column, and box.",
-    },
-    {
-        n: '05',
-        title: 'Hidden Singles',
-        body: 'A digit is a hidden single when it can appear in only one cell within a row, column, or box—even if that cell has other candidates.',
-    },
-    {
-        n: '06',
-        title: 'Naked Pairs',
-        body: 'When two cells in a unit share the same two candidates exclusively, those digits are locked to those cells and can be removed from other cells in the unit.',
-    },
-];
-
 const ADVANCED_TIPS = [
     {
         n: '07',
@@ -229,7 +211,7 @@ function SudokuTips() {
                                 <div className="flex min-h-[360px] w-full max-w-[280px]">
                                     <TipLinkCard label="Intermediate Technique"
                                         title="Naked Subsets"
-                                        description="Naked pairs, triples, & quads are three closely related techniques that help you spot & eliminate candidates in rows, columns, & boxes。"
+                                        description="Naked pairs, triples, & quads are three closely related techniques that help you spot & eliminate candidates in rows, columns, & boxes."
                                         href="/nakedSubsets"
                                         imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for Naked=subsets"
@@ -247,7 +229,7 @@ function SudokuTips() {
                                 <div className="flex min-h-[360px] w-full max-w-[280px]">
                                     <TipLinkCard label="Intermediate Technique"
                                         title="Pointing & Claiming"
-                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
+                                        description="This Sudoku technique work on a digit that is stuck in the overlap between a box and a row or column."
                                         href="/pointingClaiming"
                                         imageSrc="/images/svg/beginner-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
@@ -255,27 +237,15 @@ function SudokuTips() {
                                 </div>
                                 <div className="flex min-h-[360px] w-full max-w-[280px]">
                                     <TipLinkCard label="Intermediate Technique"
-                                        title="Naked Pairs"
-                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
+                                        title="X-Wing (Basic Fish)(In progress)"
+                                        description="The classic bridge between intermediate & hard puzzles."
                                         href="/"
                                         imageSrc="/images/svg/beginner-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />
                                 </div>
                             </div>
-                            <div id="intermediate-techniques" className='flex grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 w-full'>
-                                {INTERMEDIATE_TIPS.map((tip) => (
-                                    <OutlinedCard
-                                        key={tip.n}
-                                        icon={tip.n}
-                                        title={tip.title}
-                                        bgColor='bg-green-50'
-                                        maxWidthVar='max-w-[260px]'
-                                    >
-                                        {tip.body}
-                                    </OutlinedCard>
-                                ))}
-                            </div>
+
                             <div className="mt-2 border-yellow-300 dark:border-[rgba(245,158,11,0.3)] 
                             bg-yellow-100 dark:bg-[rgba(245,158,11,0.06)] 
                             py-5 px-7 border border-border rounded-lg md:rounded-md transition-colors
