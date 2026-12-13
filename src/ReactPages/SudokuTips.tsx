@@ -231,7 +231,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Wings (XY & XYZ)"
                                         description="Upgrades the Y-Wing by giving the pivot cell three candidates instead of two, narrowing the elimination zone to cells that see all three cells."
-                                        href="/"
+                                        href="/xyzWing"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>
