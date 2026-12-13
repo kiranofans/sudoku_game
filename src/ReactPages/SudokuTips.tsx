@@ -26,24 +26,6 @@ const BEGINNER_TIPS = [
     },
 ];
 
-// const ADVANCED_TIPS = [
-//     // {
-//     //     n: '07',
-//     //     title: 'Pointing Pairs',
-//     //     body: 'If a candidate in a 3×3 box is restricted to one row or column, remove it from the rest of that line outside the box.',
-//     // },
-//     {
-//         n: '01',
-//         title: 'Box/Line Reduction',
-//         body: 'If a candidate in a row or column is restricted to one box, remove it from the other cells in that box outside the line.',
-//     },
-//     {
-//         n: '02',
-//         title: 'X-Wing',
-//         body: 'When a candidate appears in exactly two cells in each of two rows, aligned in the same columns, remove it from those columns in other rows.',
-//     },
-// ];
-
 // Define the sections for the page nav
 const PAGE_SECTIONS = [
     { id: 'solving-mindset', title: 'Solving Mindset' },
@@ -210,7 +192,7 @@ function SudokuTips() {
                                 </div>
                                 <div className="flex min-h-[360px] w-full max-w-[280px]">
                                     <TipLinkCard label="Intermediate Technique"
-                                        title="X-Wing (Basic Fish)(In progress)"
+                                        title="X-Wing (Basic Fish)"
                                         description="The classic bridge between intermediate & hard puzzles."
                                         href="/"
                                         imageSrc="/images/svg/intermediate-tips.svg"
@@ -239,19 +221,7 @@ function SudokuTips() {
                                 heading="Pattern Recognition"
                                 subtext="These techniques require fully marked candidate grids and systematic pattern search. Master them and no expert puzzle will stop you."
                             />
-                            {/* <div id="advanced-techniques" className='flex mb-3 grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
-                                {ADVANCED_TIPS.map((tip) => (
-                                    <OutlinedCard
-                                        key={tip.n}
-                                        icon={tip.n}
-                                        title={tip.title}
-                                        bgColor='bg-pink-50'
-                                        maxWidthVar='max-w-[280px]'
-                                    >
-                                        {tip.body}
-                                    </OutlinedCard>
-                                ))}
-                            </div> */}
+
                             <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
                                 Advanced Techniques (Update in Progress)
                             </h3>
