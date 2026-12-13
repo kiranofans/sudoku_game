@@ -653,12 +653,12 @@ export default function OutlinedCard({ icon, title, href, children,
                             {title}
                         </a>
                     ) : (
-                        <p
+                        <span
                             className="font-semibold dark:text-[#e2e8f0] text-sm mb-1"
                             style={{ fontFamily: "Outfit, sans-serif" }}
                         >
                             {title}
-                        </p>
+                        </span>
                     )}
                     <p className="dark:text-[#8b97a8] text-sm leading-relaxed">{body}</p>
 
