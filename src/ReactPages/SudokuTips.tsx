@@ -5,33 +5,6 @@ import OutlinedCard, { SectionHeader, PageLevelNavMenu, TipLinkCard } from '@/co
 import { useSectionNavigation } from '@/hooks/useGeneralUtils';
 import ShareBoxes from '@/components/ShareBoxes';
 
-const TIP_CATEGORIES = {
-    beginner: {
-        label: 'Section 01 · Beginner',
-        title: 'Building the Foundation',
-        description: 'Build reliable scanning, candidate elimination, and constraint habits.',
-        href: '#beginner-techniques',
-        imageSrc: '/images/svg/beginner-tips.svg',
-        imageAlt: 'Sudoku grid with a row highlighted for scanning',
-    },
-    intermediate: {
-        label: 'Section 02 · Intermediate',
-        title: 'Named Techniques',
-        description: 'Use singles and pairs to solve puzzles through precise candidate elimination.',
-        href: '#intermediate-techniques',
-        imageSrc: '/images/svg/intermediate-tips.svg',
-        imageAlt: 'Sudoku grid showing candidate notes and a highlighted pair',
-    },
-    advanced: {
-        label: 'Section 03 · Advanced',
-        title: 'Pattern Recognition',
-        description: 'Recognize advanced patterns such as pointing pairs and X-Wing.',
-        href: '#advanced-techniques',
-        imageSrc: '/images/svg/advanced-tips.svg',
-        imageAlt: 'Sudoku grid with an X-Wing pattern marked across two rows',
-    },
-};
-
 const BEGINNER_TIPS = [
     {
         n: '01',
@@ -53,23 +26,23 @@ const BEGINNER_TIPS = [
     },
 ];
 
-const ADVANCED_TIPS = [
-    {
-        n: '07',
-        title: 'Pointing Pairs',
-        body: 'If a candidate in a 3×3 box is restricted to one row or column, remove it from the rest of that line outside the box.',
-    },
-    {
-        n: '08',
-        title: 'Box/Line Reduction',
-        body: 'If a candidate in a row or column is restricted to one box, remove it from the other cells in that box outside the line.',
-    },
-    {
-        n: '09',
-        title: 'X-Wing',
-        body: 'When a candidate appears in exactly two cells in each of two rows, aligned in the same columns, remove it from those columns in other rows.',
-    },
-];
+// const ADVANCED_TIPS = [
+//     // {
+//     //     n: '07',
+//     //     title: 'Pointing Pairs',
+//     //     body: 'If a candidate in a 3×3 box is restricted to one row or column, remove it from the rest of that line outside the box.',
+//     // },
+//     {
+//         n: '01',
+//         title: 'Box/Line Reduction',
+//         body: 'If a candidate in a row or column is restricted to one box, remove it from the other cells in that box outside the line.',
+//     },
+//     {
+//         n: '02',
+//         title: 'X-Wing',
+//         body: 'When a candidate appears in exactly two cells in each of two rows, aligned in the same columns, remove it from those columns in other rows.',
+//     },
+// ];
 
 // Define the sections for the page nav
 const PAGE_SECTIONS = [
@@ -133,7 +106,6 @@ function SudokuTips() {
 
                         {/* Section 2 - added mb-0 to reduce the space between section 1 and 2 */}
                         <section id="beginner" ref={(el) => { sectionRefs.current['beginner'] = el; }} className="mb-0">
-
                             <SectionHeader
                                 label="Section 01 · Beginner"
                                 heading="Building the Foundation"
@@ -218,7 +190,8 @@ function SudokuTips() {
                                     />
                                 </div>
                                 <div className="flex min-h-[360px] w-full max-w-[280px]">
-                                    <TipLinkCard label="Intermediate Technique"
+                                    <TipLinkCard
+                                        label="Intermediate Technique"
                                         title="Hidden Subsets"
                                         description="A hidden subset is a group of digits that can go in only that many cells of a row, column, or box."
                                         href="/hiddenSubsets"
@@ -266,10 +239,7 @@ function SudokuTips() {
                                 heading="Pattern Recognition"
                                 subtext="These techniques require fully marked candidate grids and systematic pattern search. Master them and no expert puzzle will stop you."
                             />
-                            <div className="mb-6 max-w-xs">
-                                <TipLinkCard {...TIP_CATEGORIES.advanced} />
-                            </div>
-                            <div id="advanced-techniques" className='flex grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
+                            {/* <div id="advanced-techniques" className='flex mb-3 grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3'>
                                 {ADVANCED_TIPS.map((tip) => (
                                     <OutlinedCard
                                         key={tip.n}
@@ -281,7 +251,49 @@ function SudokuTips() {
                                         {tip.body}
                                     </OutlinedCard>
                                 ))}
+                            </div> */}
+                            <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
+                                Advanced Techniques (Update in Progress)
+                            </h3>
+                            <div id='advanced-techniques' className="flex w-full max-w-[730px]justify-items-center gap-3 sm:grid-cols-2">
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard
+                                        label="Advanced Technique"
+                                        title="Wings (XY & XYZ)"
+                                        description="Upgrades the Y-Wing by giving the pivot cell three candidates instead of two, narrowing the elimination zone to cells that see all three cells."
+                                        href="/"
+                                        imageSrc="/images/svg/advanced-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
+                                </div>
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard
+                                        label="Advanced Technique"
+                                        title="Skyscraper"
+                                        description="Connects two parallel strong links (like two columns where a digit only appears twice) to eliminate candidates at the 'roof' of the pattern."
+                                        href="/"
+                                        imageSrc="/images/svg/advanced-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
+                                </div>
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard
+                                        label="Advanced Technique"
+                                        title="Two-String Kite"
+                                        description="Links a row and a column through a shared 3x3 box to force a candidate elimination where their ends meet."
+                                        href="/"
+                                        imageSrc="/images/svg/advanced-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
+                                </div>
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard
+                                        label="Advanced Technique"
+                                        title="Simple Coloring"
+                                        description="Tracks a single candidate across a network of conjugate pairs (either/or links) to spot contradictions or shared eliminations."
+                                        href="/"
+                                        imageSrc="/images/svg/advanced-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
+                                </div>
                             </div>
+
                         </section>
 
                     </div>
