@@ -1,7 +1,6 @@
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
 import TechniquePage from '@/components/TechniqueTemplate';
-import "../styles.css";
 
 export default function XWing() {
     return (

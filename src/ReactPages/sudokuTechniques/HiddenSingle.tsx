@@ -1,7 +1,6 @@
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
 import TechniquePage from '@/components/TechniqueTemplate';
-import "../styles.css";
 import { CandidateBox } from '@/components/SmallUiWidgets';
 
 export default function HiddenSingle() {
