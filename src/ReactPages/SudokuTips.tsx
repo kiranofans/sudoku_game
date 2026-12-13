@@ -224,8 +224,44 @@ function SudokuTips() {
                                 heading="Named Techniques"
                                 subtext="Once you can scan and eliminate reliably, these named patterns will let you solve any medium-difficulty puzzle without guessing."
                             />
-                            <div className="mb-6 max-w-xs">
-                                <TipLinkCard {...TIP_CATEGORIES.intermediate} />
+
+                            <div id='intermediate-techniques' className="flex w-full max-w-[730px]justify-items-center gap-3 sm:grid-cols-2">
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard label="Intermediate Technique"
+                                        title="Naked Subsets"
+                                        description="Naked pairs, triples, & quads are three closely related techniques that help you spot & eliminate candidates in rows, columns, & boxes。"
+                                        href="/nakedSubsets"
+                                        imageSrc="/images/svg/intermediate-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for Naked=subsets"
+                                    />
+                                </div>
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard label="Intermediate Technique"
+                                        title="Hidden Subsets"
+                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
+                                        href="/"
+                                        imageSrc="/images/svg/intermediate-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
+                                    />
+                                </div>
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard label="Intermediate Technique"
+                                        title="Pointing & Claiming"
+                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
+                                        href="/"
+                                        imageSrc="/images/svg/beginner-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
+                                    />
+                                </div>
+                                <div className="flex min-h-[360px] w-full max-w-[280px]">
+                                    <TipLinkCard label="Intermediate Technique"
+                                        title="Naked Pairs"
+                                        description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
+                                        href="/"
+                                        imageSrc="/images/svg/beginner-tips.svg"
+                                        imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
+                                    />
+                                </div>
                             </div>
                             <div id="intermediate-techniques" className='flex grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 w-full'>
                                 {INTERMEDIATE_TIPS.map((tip) => (

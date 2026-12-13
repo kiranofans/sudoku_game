@@ -84,7 +84,7 @@ export default function TechniqueTemplate({
                 <h1 className="mb-6 text-3xl font-bold dark:text-white">
                     {title}
                 </h1>
-                <p className="mx-auto max-w-[650px] leading-[1.6] text-ink-muted">
+                <p className="mx-auto max-w-[700px] leading-[1.6] text-ink-muted">
                     {intro}
                 </p>
             </header>

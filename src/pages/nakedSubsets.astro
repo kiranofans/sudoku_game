@@ -1,0 +1,9 @@
+---
+import AstroLayout from "@/layouts/Layout.astro";
+import NakedSubsetsPage from "@/ReactPages/NakedSubsets";
+import "../styles.css";
+---
+
+<AstroLayout>
+    <NakedSubsetsPage client:only="react" />
+</AstroLayout>

@@ -816,16 +816,40 @@ export function ArrowLinkButtonUI({ label, href, }: ArrowLinkButtonUIProps) {
 export type BoxCell = { given?: number; candidates?: number[] };
 
 const S = 100; // cell size in SVG units
+
 interface CandidateBoxProps {
     cells: BoxCell[]; // 9 cells, left to right, top to bottom
-    target: number; // 0–8: the highlighted cell
-    digit: number; // the hidden single
     idPrefix: string; // must be unique on the page
     title: string;
     desc: string;
+
+    /** Single technique (hidden/naked single): one highlighted cell and one digit */
+    target?: number; // 0–8
+    digit?: number;
+
+    /** Subset technique (pairs/triples): several highlighted cells and their digits */
+    highlight?: number[]; // 0–8
+    keyDigits?: number[];
+
+    /** Candidates to strike out: cell index -> digits */
+    eliminate?: Record<number, number[]>;
 }
-export function CandidateBox({ cells, target, digit, idPrefix, title, desc }: CandidateBoxProps) {
+
+/** A 3×3 box with pencil marks. Highlighted cells are tinted; eliminated candidates are struck through. */
+export function CandidateBox({
+    cells,
+    idPrefix,
+    title,
+    desc,
+    target,
+    digit,
+    highlight,
+    keyDigits,
+    eliminate = {},
+}: CandidateBoxProps) {
     const lines = [0, 1, 2, 3];
+    const tinted = highlight ?? (target !== undefined ? [target] : []);
+    const boldDigits = keyDigits ?? (digit !== undefined ? [digit] : []);
 
     return (
         <svg
@@ -837,13 +861,16 @@ export function CandidateBox({ cells, target, digit, idPrefix, title, desc }: Ca
             <title id={`${idPrefix}-title`}>{title}</title>
             <desc id={`${idPrefix}-desc`}>{desc}</desc>
 
-            <rect
-                x={(target % 3) * S}
-                y={Math.floor(target / 3) * S}
-                width={S}
-                height={S}
-                className="fill-amber-100 dark:fill-amber-900/60"
-            />
+            {tinted.map((i) => (
+                <rect
+                    key={`hl-${i}`}
+                    x={(i % 3) * S}
+                    y={Math.floor(i / 3) * S}
+                    width={S}
+                    height={S}
+                    className="fill-amber-100 dark:fill-amber-900/60"
+                />
+            ))}
 
             {lines.map((i) => (
                 <g key={`line-${i}`}>
@@ -870,25 +897,40 @@ export function CandidateBox({ cells, target, digit, idPrefix, title, desc }: Ca
                             </text>
                         )}
                         {cell.candidates?.map((d) => {
-                            const col = (d - 1) % 3;
-                            const row = Math.floor((d - 1) / 3);
-                            const isKey = i === target && d === digit;
+                            const cx = x + 24 + ((d - 1) % 3) * 26;
+                            const cy = y + 24 + Math.floor((d - 1) / 3) * 26;
+                            const isKey = tinted.includes(i) && boldDigits.includes(d);
+                            const isStruck = eliminate[i]?.includes(d) ?? false;
 
                             return (
-                                <text
-                                    key={`cand-${i}-${d}`}
-                                    x={x + 24 + col * 26}
-                                    y={y + 24 + row * 26}
-                                    textAnchor="middle"
-                                    dominantBaseline="central"
-                                    className={
-                                        isKey
-                                            ? 'fill-sky-700 text-xl font-bold dark:fill-sky-300'
-                                            : 'fill-current text-sm opacity-70'
-                                    }
-                                >
-                                    {d}
-                                </text>
+                                <g key={`cand-${i}-${d}`}>
+                                    <text
+                                        x={cx}
+                                        y={cy}
+                                        textAnchor="middle"
+                                        dominantBaseline="central"
+                                        className={
+                                            isKey
+                                                ? 'fill-sky-700 text-xl font-bold dark:fill-sky-300'
+                                                : isStruck
+                                                    ? 'fill-current text-sm opacity-60'
+                                                    : 'fill-current text-sm opacity-70'
+                                        }
+                                    >
+                                        {d}
+                                    </text>
+                                    {isStruck && (
+                                        <line
+                                            x1={cx - 7}
+                                            y1={cy}
+                                            x2={cx + 7}
+                                            y2={cy}
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            className="stroke-rose-600 dark:stroke-rose-400"
+                                        />
+                                    )}
+                                </g>
                             );
                         })}
                     </g>
