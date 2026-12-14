@@ -15,7 +15,6 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, isPaused }) => {
-  const { t } = useTranslation();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false); // Add this
   const [currentPath, setCurrentPath] = useState('');
@@ -45,6 +44,8 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
     window.addEventListener('resize', checkMobilePortrait);
     return () => window.removeEventListener('resize', checkMobilePortrait);
   }, []);
+
+  const { t } = useTranslation();
 
   return (
     <>
@@ -80,7 +81,7 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
                     <a
                       href='/changeLog'
                       className="touch-tooltip p-0 m-0 border-0 cursor-pointer w-fit bg-transparent"
-                      aria-label="What's New?" data-tooltip="What's New?"
+                      aria-label={t('nav.whatsNew')} data-tooltip={t('nav.whatsNew')}
                     >
                       <svg className="w-4 h-4" width="24" height="24" viewBox="0 0 24 24" fill="none"
 
@@ -102,7 +103,7 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
                     </a>
                     :
                     <OutlinedButton
-                      text="What's New?"
+                      text={t('nav.whatsNew')}
                       href='/changeLog'
                       borderColor=""
                       bgColor=""

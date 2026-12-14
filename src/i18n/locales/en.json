@@ -1,10 +1,12 @@
 {
   "nav": {
     "title": "Sudoku",
+    "siteTitle": "SudokuPlays",
     "whatsNew": "What's New?",
     "tips": "Tips",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "quickGuide": "Quick Play Guide"
   },
   "theme": {
     "changeTheme": "Change theme",

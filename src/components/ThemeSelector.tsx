@@ -2,18 +2,21 @@ import React from 'react';
 import { useTheme } from './ThemeContext';
 import Dropdown from './Dropdown';
 import Tooltip from './Tooltip';
+import '@/i18n';
+import { useTranslation } from 'react-i18next';
 
 const ThemeSelector: React.FC = () => {
     const { theme, setTheme, resolvedTheme } = useTheme();
+    const { t } = useTranslation();
 
     return (
         <Dropdown
             trigger={
-                <Tooltip text="Change theme">
+                <Tooltip text={t("theme.changeTheme")}>
                     <button
                         className="theme-icon-button"
-                        aria-label="Change theme"
-                        title="Change theme"
+                        aria-label={t("theme.changeTheme")}
+                        title={t("theme.changeTheme")}
                     >
                         {resolvedTheme === 'dark' ? (
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -38,9 +41,9 @@ const ThemeSelector: React.FC = () => {
                 </Tooltip>
             }
         >
-            <button className={`theme-menu-item ${theme === 'light' ? 'active' : ''}`} onClick={() => setTheme('light')}>Light</button>
-            <button className={`theme-menu-item ${theme === 'dark' ? 'active' : ''}`} onClick={() => setTheme('dark')}>Dark</button>
-            <button className={`theme-menu-item ${theme === 'system' ? 'active' : ''}`} onClick={() => setTheme('system')}>System</button>
+            <button className={`theme-menu-item ${theme === 'light' ? 'active' : ''}`} onClick={() => setTheme('light')}>{t('theme.light')}</button>
+            <button className={`theme-menu-item ${theme === 'dark' ? 'active' : ''}`} onClick={() => setTheme('dark')}>{t('theme.dark')}</button>
+            <button className={`theme-menu-item ${theme === 'system' ? 'active' : ''}`} onClick={() => setTheme('system')}>{t('theme.system')}</button>
         </Dropdown>
     );
 };

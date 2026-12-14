@@ -4,10 +4,12 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 import en from './locales/en.json';
 import zh from './locales/zh.json';
+import zhtw from './locales/zh-TW.json';
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English' },
-  { code: 'zh', label: '中文' },
+  { code: 'zh', label: '简体中文' },
+  { code: 'zh-TW', label: '繁體中文' }
 ] as const;
 
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]['code'];
@@ -15,6 +17,7 @@ export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]['code'];
 const resources = {
   en: { translation: en },
   zh: { translation: zh },
+  zhtw: { translation: zhtw }
 } as const;
 
 const isBrowser = typeof window !== 'undefined';

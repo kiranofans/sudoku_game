@@ -30,6 +30,9 @@ import {
     type GameHistoryEntry,
 } from '@/lib/persistenceStorage.ts';
 
+import { useTranslation } from "react-i18next";
+import "@/i18n"
+
 type GameMode = 'sudoku' | 'x-sudoku' | 'jigsaw-sudoku' | string;
 
 type CellNotes = Set<number>;
@@ -51,6 +54,7 @@ function Homepage({
 }: HomepageProps) {
     const { KnownIssuesBox } = SmallUiWidgets;
     const issues = getLatestKnownIssues();
+    const { t } = useTranslation();
 
     const gameMode = initialGameMode;
 
@@ -438,7 +442,7 @@ function Homepage({
                             }}
                         />
                         <div className="relative">
-                            <Tooltip text="Quick Play Guide">
+                            <Tooltip text={t("nav.quickGuide")}>
                                 <button
                                     onMouseDown={(e) => e.nativeEvent.stopImmediatePropagation()}
                                     onClick={() => {
