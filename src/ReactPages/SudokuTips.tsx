@@ -258,7 +258,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Simple Coloring"
                                         description="Tracks a single candidate across a network of conjugate pairs (either/or links) to spot contradictions or shared eliminations."
-                                        href="/"
+                                        href="/sampleColoring"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>

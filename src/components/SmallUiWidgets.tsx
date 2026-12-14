@@ -960,10 +960,14 @@ interface DigitMapProps {
     idPrefix: string; // must be unique on the page
     title: string;
     desc: string;
+    colorA?: MapCell[];
+    colorB?: MapCell[];
 }
 
 /** A 9×9 grid that shows only the cells where one digit is still a candidate. */
-export function DigitMap({ digit, focus, others = [], eliminated = [], box, line, bands = [], connect = false, links = [], idPrefix, title, desc }: DigitMapProps) {
+export function DigitMap({ digit, focus, others = [], eliminated = [], box, line,
+    bands = [], connect = false, links = [], idPrefix, title,
+    desc, colorA = [], colorB = [] }: DigitMapProps) {
     const lines = Array.from({ length: 10 }, (_, i) => i);
     const cx = (c: number) => (c - 1) * CELL + CELL / 2;
     const cy = (r: number) => (r - 1) * CELL + CELL / 2 + 1;
@@ -1000,6 +1004,28 @@ export function DigitMap({ digit, focus, others = [], eliminated = [], box, line
                     width={CELL}
                     height={CELL}
                     className="fill-amber-100 dark:fill-amber-900/60"
+                />
+            ))}
+
+            {colorA.map(([r, c]) => (
+                <rect
+                    key={`color-a-${r}-${c}`}
+                    x={(c - 1) * CELL}
+                    y={(r - 1) * CELL}
+                    width={CELL}
+                    height={CELL}
+                    className="fill-sky-200 dark:fill-sky-800/70"
+                />
+            ))}
+
+            {colorB.map(([r, c]) => (
+                <rect
+                    key={`color-b-${r}-${c}`}
+                    x={(c - 1) * CELL}
+                    y={(r - 1) * CELL}
+                    width={CELL}
+                    height={CELL}
+                    className="fill-orange-200 dark:fill-orange-800/70"
                 />
             ))}
 
@@ -1070,6 +1096,28 @@ export function DigitMap({ digit, focus, others = [], eliminated = [], box, line
                 >
                     {digit}
                 </text>
+            ))}
+
+            {colorA.map(([r, c]) => (
+                <rect
+                    key={`color-a-${r}-${c}`}
+                    x={(c - 1) * CELL}
+                    y={(r - 1) * CELL}
+                    width={CELL}
+                    height={CELL}
+                    className="fill-sky-200 dark:fill-sky-800/70"
+                />
+            ))}
+
+            {colorB.map(([r, c]) => (
+                <rect
+                    key={`color-b-${r}-${c}`}
+                    x={(c - 1) * CELL}
+                    y={(r - 1) * CELL}
+                    width={CELL}
+                    height={CELL}
+                    className="fill-orange-200 dark:fill-orange-800/70"
+                />
             ))}
 
             {eliminated.map(([r, c]) => (
