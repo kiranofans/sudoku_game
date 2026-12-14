@@ -86,7 +86,7 @@ export default function SimpleColoring() {
                                             { from: [2, 3], to: [8, 3], kind: 'strong' },
                                             { from: [8, 3], to: [8, 1], kind: 'strong' },
                                             { from: [8, 1], to: [3, 1], kind: 'strong' },
-                                            { from: [2, 2], to: [3, 1], kind: 'strong' },
+                                            { from: [2, 2], to: [3, 1], kind: 'conflict' },//Two same-color candidates see each other
                                         ]}
                                         eliminated={[[2, 2], [8, 3], [3, 1]]}
                                         others={[[1, 4], [1, 6], [3, 7], [3, 8], [4, 2], [4, 6], [5, 2], [5, 4], [5, 8], [6, 2], [6, 7]]}

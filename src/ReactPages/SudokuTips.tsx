@@ -223,7 +223,7 @@ function SudokuTips() {
                             />
 
                             <h3 className="mb-3 text-xl font-bold text-gray-700 dark:text-gray-200">
-                                Advanced Techniques (Update in Progress)
+                                Advanced Techniques
                             </h3>
                             <div id='advanced-techniques' className="flex w-full max-w-[730px]justify-items-center gap-3 sm:grid-cols-2">
                                 <div className="flex min-h-[360px] w-full max-w-[280px]">
@@ -258,7 +258,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Simple Coloring"
                                         description="Tracks a single candidate across a network of conjugate pairs (either/or links) to spot contradictions or shared eliminations."
-                                        href="/sampleColoring"
+                                        href="/simpleColoring"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>

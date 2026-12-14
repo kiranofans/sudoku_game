@@ -941,7 +941,7 @@ export function CandidateBox({
 }
 
 /*
-    Digit map for x-wing and pointing & claiming
+    Digit map for x-wing, pointing & claiming, Skyscraper, two-string kite and simple coloring techniques
 */
 export type MapCell = [row: number, col: number]; // 1-based
 
@@ -956,7 +956,7 @@ interface DigitMapProps {
     line?: { axis: 'row' | 'col'; index: number }; // tinted row or column (1-based)
     bands?: Array<{ axis: 'row' | 'col'; index: number }>; // extra tinted rows/columns (e.g. both base lines of an X-Wing)
     connect?: boolean; // draw a dashed rectangle through the focus cells
-    links?: Array<{ from: MapCell; to: MapCell; kind?: 'strong' | 'weak' }>; // lines between cells (strong = solid, weak = dashed)
+    links?: Array<{ from: MapCell; to: MapCell; kind?: 'strong' | 'weak' | 'conflict' }>; // lines between cells (strong = solid, weak = dashed)
     idPrefix: string; // must be unique on the page
     title: string;
     desc: string;
@@ -1066,8 +1066,17 @@ export function DigitMap({ digit, focus, others = [], eliminated = [], box, line
                         x2={x2 - ux * gap}
                         y2={y2 - uy * gap}
                         strokeWidth={kind === 'strong' ? 3 : 2}
-                        strokeDasharray={kind === 'weak' ? '6 4' : undefined}
-                        className="stroke-sky-700 dark:stroke-sky-300"
+                        strokeDasharray={
+                            kind === 'weak'
+                                ? '6 4'
+                                : kind === 'conflict'
+                                    ? '2 4'
+                                    : undefined
+                        }
+                        className={kind === 'conflict'
+                            ? 'stroke-rose-600 dark:stroke-rose-400'
+                            : 'stroke-sky-700 dark:stroke-sky-300'
+                        }
                     />
                 );
             })}
