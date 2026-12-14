@@ -23,11 +23,21 @@ function ChangeLog({ }) {
                             items={issues} />
                         <Timeline>
                             <ChangelogEntry
+                                date={'2026-12-13'}
+                                version={'v1.0.1'}
+                                title={'Improvements & Features'}
+                                items={[
+                                    <>Added Intermediate technique <a href="/xWing">X Wing</a>, and advanced technique <a href='/xyzWing'>Wings (XY & XYZ)</a>, <a href='/skyscraper'>Skyscraper</a>, <a href='/twoStringKite'>Two-String Kite</a>, and <a href='/simpleColoring'>Simple Coloring</a> pages.</>,
+                                    <>Modified <a href='/sudokuTips'>Tips</a> page and relavant widgets' UI layout.</>,
+                                    <>Fixed <a href="/nakedSubsets">Naked Subsets</a> page path issue on this What's new page.</>
+                                ]}
+                            />
+                            <ChangelogEntry
                                 date={'2026-12-12'}
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}
                                 items={[
-                                    <>Added <a href="/NakedSubsets">Naked Subsets</a>, <a href='/hiddenSubsets'>Hidden Subsets</a>, and <a href='/pointingClaiming'>Poiting & Claiming</a> technique pages for intermediate level.</>,
+                                    <>Added <a href="/nakedSubsets">Naked Subsets</a>, <a href='/hiddenSubsets'>Hidden Subsets</a>, and <a href='/pointingClaiming'>Poiting & Claiming</a> technique pages for intermediate level.</>,
                                     <>Modified <a href='/sudokuTips'>Tips</a> page and relavant widgets' UI layout.</>
                                 ]}
                             />
