@@ -103,6 +103,31 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://sudokuplays.com/simpleColoring/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sudokuplays.com/twoStringKite/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sudokuplays.com/skyscraper/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sudokuplays.com/xWing/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sudokuplays.com/xyzWing/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://sudokuplays.com/detailedGuide/</loc>
     <lastmod>2026-09-01</lastmod>
     <priority>0.8</priority>
