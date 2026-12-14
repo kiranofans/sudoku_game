@@ -974,7 +974,7 @@ export function DigitMap({ digit, focus, others = [], eliminated = [], box, line
     return (
         <svg
             viewBox="-2 -2 364 364"
-            className="mx-auto h-auto w-full max-w-[420px] text-gray-700 dark:text-gray-200"
+            className="mx-auto h-auto w-full max-w-[280px] text-gray-700 dark:text-gray-200"
             role="img"
             aria-labelledby={`${idPrefix}-title ${idPrefix}-desc`}
         >
