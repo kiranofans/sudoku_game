@@ -31,7 +31,6 @@ import {
 } from '@/lib/persistenceStorage.ts';
 
 import { useTranslation } from "react-i18next";
-import "@/i18n"
 
 type GameMode = 'sudoku' | 'x-sudoku' | 'jigsaw-sudoku' | string;
 

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import '@/i18n';
 import { useTranslation } from 'react-i18next';
 import packageJson from '../../package.json';
 import ThemeSelector from './ThemeSelector';

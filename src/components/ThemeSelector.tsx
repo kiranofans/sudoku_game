@@ -2,7 +2,6 @@ import React from 'react';
 import { useTheme } from './ThemeContext';
 import Dropdown from './Dropdown';
 import Tooltip from './Tooltip';
-import '@/i18n';
 import { useTranslation } from 'react-i18next';
 
 const ThemeSelector: React.FC = () => {
