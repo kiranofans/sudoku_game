@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import '@/i18n';
+import { useTranslation } from 'react-i18next';
 import packageJson from '../../package.json';
 import ThemeSelector from './ThemeSelector';
+import LanguageSelector from './LanguageSelector';
 import MobileDrawer from './MobileDrawer';
 import { OutlinedButton } from './SmallUiWidgets';
 
@@ -12,6 +15,7 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, isPaused }) => {
+  const { t } = useTranslation();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false); // Add this
   const [currentPath, setCurrentPath] = useState('');
@@ -115,15 +119,16 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
           </div>
 
           <div className='controls-row'>
-            <a href="/sudokuTips" className={`header-nav-item desktop-only-nav${currentPath === '/sudokuTips' ? ' active' : ''}`}>Tips</a>
+            <a href="/sudokuTips" className={`header-nav-item desktop-only-nav${currentPath === '/sudokuTips' ? ' active' : ''}`}>{t('nav.tips')}</a>
             <span className="header-nav-separator desktop-only-nav">|</span>
 
-            <a href="/about" className={`header-nav-item desktop-only-nav${currentPath === '/about' ? ' active' : ''}`}>About</a>
+            <a href="/about" className={`header-nav-item desktop-only-nav${currentPath === '/about' ? ' active' : ''}`}>{t('nav.about')}</a>
             <span className="header-nav-separator desktop-only-nav">|</span>
-            <a href="/contact" className={`header-nav-item desktop-only-nav${currentPath === '/contact' ? ' active' : ''}`}>Contact</a>
+            <a href="/contact" className={`header-nav-item desktop-only-nav${currentPath === '/contact' ? ' active' : ''}`}>{t('nav.contact')}</a>
 
             <div className='flex items-center sx:gap-0.5 md:gap-1 sm:gap-1'>
               {headerContent}
+              <LanguageSelector />
               <ThemeSelector />
             </div>
           </div>

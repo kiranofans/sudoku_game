@@ -43,10 +43,13 @@
     "@astrojs/react": "^5.0.4",
     "@emailjs/browser": "^4.4.1",
     "astro": "^6.2.2",
+    "i18next": "^27.2.12",
+    "i18next-browser-languagedetector": "^8.3.1",
     "lucide-react": "^0.468.0",
     "postcss": "^8.5.12",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.9.1"
   },
   "overrides": {

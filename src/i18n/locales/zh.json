@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "title": "数独",
+    "whatsNew": "更新日志",
+    "tips": "技巧",
+    "about": "关于",
+    "contact": "联系我们"
+  },
+  "theme": {
+    "changeTheme": "切换主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "language": {
+    "changeLanguage": "切换语言",
+    "en": "English",
+    "zh": "中文"
+  },
+  "game": {
+    "newGame": "新游戏",
+    "mistakes": "错误",
+    "score": "分数",
+    "history": "历史记录",
+    "paused": "游戏已暂停",
+    "pausedDescription": "游戏已暂停，准备好继续时请点击“继续游戏”。",
+    "resumeGame": "继续游戏"
+  },
+  "controls": {
+    "pencilMode": "笔记模式",
+    "eraser": "橡皮擦",
+    "hint": "获取提示",
+    "reset": "重置游戏"
+  },
+  "difficulty": {
+    "very-easy": "入门",
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难",
+    "expert": "专家"
+  },
+  "footer": {
+    "rights": "保留所有权利。",
+    "privacyPolicy": "隐私政策",
+    "termsAndConditions": "服务条款",
+    "faq": "常见问题",
+    "howItWorks": "玩法指南",
+    "about": "关于",
+    "contact": "联系我们"
+  }
+}

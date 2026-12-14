@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "title": "Sudoku",
+    "whatsNew": "What's New?",
+    "tips": "Tips",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "theme": {
+    "changeTheme": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "changeLanguage": "Change language",
+    "en": "English",
+    "zh": "中文"
+  },
+  "game": {
+    "newGame": "New Game",
+    "mistakes": "Mistakes",
+    "score": "Score",
+    "history": "History",
+    "paused": "Game Paused",
+    "pausedDescription": "The game is now paused. Click or tap Resume Game whenever you’re ready to continue.",
+    "resumeGame": "Resume Game"
+  },
+  "controls": {
+    "pencilMode": "Pencil Mode",
+    "eraser": "Eraser",
+    "hint": "Get Hint",
+    "reset": "Reset Game"
+  },
+  "difficulty": {
+    "very-easy": "Very Easy",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "expert": "Expert"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsAndConditions": "Terms & conditions",
+    "faq": "FAQ",
+    "howItWorks": "How SudokuPlays Works?",
+    "about": "About",
+    "contact": "Contact"
+  }
+}
