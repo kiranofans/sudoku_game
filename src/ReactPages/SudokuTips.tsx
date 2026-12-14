@@ -249,7 +249,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Two-String Kite"
                                         description="Links a row and a column through a shared 3x3 box to force a candidate elimination where their ends meet."
-                                        href="/"
+                                        href="/twoStringKite"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>
