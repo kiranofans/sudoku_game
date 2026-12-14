@@ -956,13 +956,14 @@ interface DigitMapProps {
     line?: { axis: 'row' | 'col'; index: number }; // tinted row or column (1-based)
     bands?: Array<{ axis: 'row' | 'col'; index: number }>; // extra tinted rows/columns (e.g. both base lines of an X-Wing)
     connect?: boolean; // draw a dashed rectangle through the focus cells
+    links?: Array<{ from: MapCell; to: MapCell; kind?: 'strong' | 'weak' }>; // lines between cells (strong = solid, weak = dashed)
     idPrefix: string; // must be unique on the page
     title: string;
     desc: string;
 }
 
 /** A 9×9 grid that shows only the cells where one digit is still a candidate. */
-export function DigitMap({ digit, focus, others = [], eliminated = [], box, line, bands = [], connect = false, idPrefix, title, desc }: DigitMapProps) {
+export function DigitMap({ digit, focus, others = [], eliminated = [], box, line, bands = [], connect = false, links = [], idPrefix, title, desc }: DigitMapProps) {
     const lines = Array.from({ length: 10 }, (_, i) => i);
     const cx = (c: number) => (c - 1) * CELL + CELL / 2;
     const cy = (r: number) => (r - 1) * CELL + CELL / 2 + 1;
@@ -973,7 +974,7 @@ export function DigitMap({ digit, focus, others = [], eliminated = [], box, line
     return (
         <svg
             viewBox="-2 -2 364 364"
-            className="mx-auto h-auto w-full max-w-[280px] text-gray-700 dark:text-gray-200"
+            className="mx-auto h-auto w-full max-w-[420px] text-gray-700 dark:text-gray-200"
             role="img"
             aria-labelledby={`${idPrefix}-title ${idPrefix}-desc`}
         >
@@ -1020,6 +1021,30 @@ export function DigitMap({ digit, focus, others = [], eliminated = [], box, line
                     className="stroke-amber-500"
                 />
             )}
+
+            {links.map(({ from, to, kind = 'strong' }) => {
+                const x1 = cx(from[1]);
+                const y1 = cy(from[0]);
+                const x2 = cx(to[1]);
+                const y2 = cy(to[0]);
+                const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+                const ux = (x2 - x1) / len;
+                const uy = (y2 - y1) / len;
+                const gap = 14; // keep the line clear of the digits at both ends
+
+                return (
+                    <line
+                        key={`link-${from[0]}-${from[1]}-${to[0]}-${to[1]}`}
+                        x1={x1 + ux * gap}
+                        y1={y1 + uy * gap}
+                        x2={x2 - ux * gap}
+                        y2={y2 - uy * gap}
+                        strokeWidth={kind === 'strong' ? 3 : 2}
+                        strokeDasharray={kind === 'weak' ? '6 4' : undefined}
+                        className="stroke-sky-700 dark:stroke-sky-300"
+                    />
+                );
+            })}
 
             {connect && focus.length > 1 && (
                 <rect

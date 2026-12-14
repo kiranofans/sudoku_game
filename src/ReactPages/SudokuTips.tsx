@@ -240,7 +240,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Skyscraper"
                                         description="Connects two parallel strong links (like two columns where a digit only appears twice) to eliminate candidates at the 'roof' of the pattern."
-                                        href="/"
+                                        href="/skyscraper"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>
