@@ -2,8 +2,121 @@
 import ALayout from "../layouts/Layout.astro";
 import "../styles.css";
 import SkyscraperPage from "@/ReactPages/sudokuTechniques/Skyscraper";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/skyscraper/#webpage",
+            url: "https://sudokuplays.com/skyscraper/",
+            name: "Skyscraper Sudoku Technique | Sudoku Plays",
+            description:
+                "Learn the Skyscraper technique in Sudoku: how to connect two parallel strong links with a shared base and eliminate candidates that see both roof cells.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/skyscraper/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/skyscraper/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#advanced",
+                        url: "https://sudokuplays.com/sudokuTips/#advanced",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/skyscraper/",
+                        name: "Skyscraper",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/skyscraper/#howto",
+            name: "How to Find a Skyscraper in Sudoku",
+            description:
+                "Skyscrapers need complete pencil marks. They are easiest to find by looking for digits that appear only twice in a row or column.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Mark candidates for a digit",
+                    text: "Pick a digit and mark every cell where it is still a candidate. Update the marks after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Find strong links",
+                    text: "Find the rows (or columns) where the digit has exactly two candidates. Each one is a strong link.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Identify the base and roof",
+                    text: "Look for two parallel strong links where one candidate from each sits in the same column (for rows) or the same row (for columns). Those two cells are the base, and the other two cells are the roof.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Confirm the roof cells do not align",
+                    text: "Check that the roof cells do not line up. If they also share a row or column, you have an X-Wing instead.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Find cells seeing both roof cells",
+                    text: "List the cells that see both roof cells, through a row, a column, or a box. Pay attention to where the roofs’ boxes and lines cross.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Eliminate the candidate",
+                    text: "Remove the digit from those cells. The four skyscraper cells keep their candidates.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 7,
+                    name: "Look for new singles",
+                    text: "Look for new results. The eliminations often leave a single you can place.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<ALayout>
+<ALayout
+    title="Skyscraper Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Skyscraper Technique in Sudoku</h1>
     <SkyscraperPage client:load />
 </ALayout>

@@ -2,8 +2,121 @@
 import XYZWing from "@/ReactPages/sudokuTechniques/XyzWing";
 import "../styles.css";
 import AstroLayout from "../layouts/Layout.astro";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/xyzWing/#webpage",
+            url: "https://sudokuplays.com/xyzWing/",
+            name: "XY-Wing and XYZ-Wing Sudoku Techniques | Sudoku Plays",
+            description:
+                "Learn XY-Wing and XYZ-Wing in Sudoku: how to chain a pivot cell and two pincers to force candidate Z into the wing and eliminate it from seeing cells.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/xyzWing/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/xyzWing/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#advanced",
+                        url: "https://sudokuplays.com/sudokuTips/#advanced",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/xyzWing/",
+                        name: "XY-Wing and XYZ-Wing",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/xyzWing/#howto",
+            name: "How to Find XY-Wing and XYZ-Wing in Sudoku",
+            description:
+                "Wings need complete pencil marks. Start by looking for cells with only two candidates, since they are the easiest to chain.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Fill in pencil marks",
+                    text: "Fill in pencil marks for every empty cell, and update them after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Pick an XY-Wing pivot",
+                    text: "XY-Wing: pick a cell with exactly two candidates, X and Y, as the pivot.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Find the two pincers",
+                    text: "Find two cells that see the pivot (in its row, column, or box) and have exactly two candidates each: one holds X and Z, the other holds Y and Z. The digit Z must be the same in both.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Eliminate Z for XY-Wing",
+                    text: "Find the cells that see both pincers, and remove Z from every one of them that has it.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Find and resolve an XYZ-Wing",
+                    text: "XYZ-Wing: pick a cell with exactly three candidates, X, Y, and Z, as the pivot. Look for pincers that see the pivot and hold X and Z, and Y and Z. Remove Z only from cells that see the pivot and both pincers.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Verify the chain",
+                    text: "Test the chain by hand. Set the pivot to each of its candidates in turn, and check that Z ends up in a wing cell every time. If one case fails, it is not a wing.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 7,
+                    name: "Look for new singles",
+                    text: "Look for new results. The cell you clear often becomes a single.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<AstroLayout>
+<AstroLayout
+    title="XY-Wing and XYZ-Wing Sudoku Techniques | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">XY-Wing and XYZ-Wing Techniques in Sudoku</h1>
     <XYZWing client:load />
 </AstroLayout>

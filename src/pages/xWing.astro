@@ -2,8 +2,121 @@
 import XWing from "../ReactPages/sudokuTechniques/XWing";
 import "../styles.css";
 import AstroLayout from "../layouts/Layout.astro";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/xWing/#webpage",
+            url: "https://sudokuplays.com/xWing/",
+            name: "X-Wing Sudoku Technique | Sudoku Plays",
+            description:
+                "Learn the X-Wing technique in Sudoku: how to spot a rectangle of four candidates across two rows or columns and eliminate candidates from intersecting lines.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/xWing/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/xWing/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#intermediate",
+                        url: "https://sudokuplays.com/sudokuTips/#intermediate",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/xWing/",
+                        name: "X-Wing",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/xWing/#howto",
+            name: "How to Find an X-Wing in Sudoku",
+            description:
+                "X-Wing needs complete pencil marks, and you check one digit at a time. It is easier to spot when you look at where the digit’s candidates sit, not at the other numbers.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Mark candidates for a digit",
+                    text: "Pick a digit and mark every cell where it is still a candidate. Update the marks after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Find rows with two candidates",
+                    text: "Scan the rows for ones where the digit has exactly two candidates. A row with three or more candidates can’t be part of an X-Wing.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Match two rows in the same columns",
+                    text: "Look for two of those rows whose two candidates sit in the same two columns. The four cells form a rectangle.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Verify exact candidate count",
+                    text: "Check that the digit has no other candidates in those two rows. Each row must have exactly two.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Eliminate candidates in those columns",
+                    text: "Remove the digit from every other cell in those two columns. The four corner cells keep their candidates.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Repeat the search with columns",
+                    text: "Repeat the search with columns. Two columns with exactly two candidates each in the same two rows let you remove the digit from the other cells in those rows.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 7,
+                    name: "Look for new singles",
+                    text: "Look for new results. The eliminations often leave a single you can place.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<AstroLayout>
+<AstroLayout
+    title="X-Wing Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">X-Wing Technique in Sudoku</h1>
     <XWing client:load />
 </AstroLayout>

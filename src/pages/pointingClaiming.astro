@@ -2,8 +2,115 @@
 import PointingClaiming from "@/ReactPages/sudokuTechniques/PointingClaiming";
 import "../styles.css";
 import AstroLayout from "@/layouts/Layout.astro";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/pointingClaiming/#webpage",
+            url: "https://sudokuplays.com/pointingClaiming/",
+            name: "Pointing and Claiming (Locked Candidates) | Sudoku Plays",
+            description:
+                "Learn Pointing and Claiming (Locked Candidates) in Sudoku: how to spot digits locked in the overlap between a 3×3 box and a row or column to eliminate candidates.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/pointingClaiming/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/pointingClaiming/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#intermediate",
+                        url: "https://sudokuplays.com/sudokuTips/#intermediate",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/pointingClaiming/",
+                        name: "Pointing and Claiming",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/pointingClaiming/#howto",
+            name: "How to Find Pointing and Claiming in Sudoku",
+            description:
+                "Both techniques need pencil marks for the digit you are checking. Take one digit at a time and look at where its candidates sit.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Mark candidates for a digit",
+                    text: "Pick a digit and mark every cell where it is still a candidate. Update the marks after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Check for Pointing in a box",
+                    text: "Pointing: look at one box. If all of the digit’s candidates in that box sit in a single row or column, they point along that line.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Check for Claiming in a line",
+                    text: "Claiming: look at one row or column. If all of the digit’s candidates in that line sit inside a single box, the line claims the digit for that box.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Verify the whole unit",
+                    text: "Check the whole unit. Every candidate of the digit in the box (for pointing) or in the line (for claiming) must be in the overlap. One stray candidate breaks the pattern.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Eliminate candidates outside the overlap",
+                    text: "Remove the digit from the other cells: along the line outside the box for pointing, or inside the box outside the line for claiming. The pattern cells keep their candidates.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Look for new singles or locked candidates",
+                    text: "Look for new results. The eliminations often leave a naked or hidden single, and they can reveal more locked candidates for other digits.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<AstroLayout>
+<AstroLayout
+    title="Pointing and Claiming (Locked Candidates) | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Pointing and Claiming (Locked Candidates) in Sudoku</h1>
     <PointingClaiming client:load />
 </AstroLayout>

@@ -2,8 +2,121 @@
 import TwoStringKite from "../ReactPages/sudokuTechniques/TwoStringKite";
 import "../styles.css";
 import ALayout from "../layouts/Layout.astro";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/twoStringKite/#webpage",
+            url: "https://sudokuplays.com/twoStringKite/",
+            name: "Two-String Kite Sudoku Technique | Sudoku Plays",
+            description:
+                "Learn the Two-String Kite technique in Sudoku: how to link a row and column strong link through a shared 3×3 box head and eliminate candidates seeing both tails.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/twoStringKite/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/twoStringKite/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#advanced",
+                        url: "https://sudokuplays.com/sudokuTips/#advanced",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/twoStringKite/",
+                        name: "Two-String Kite",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/twoStringKite/#howto",
+            name: "How to Find a Two-String Kite in Sudoku",
+            description:
+                "A Two-String Kite needs complete pencil marks. It is easiest to find by looking for a digit that appears only twice in a row and only twice in a column.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Mark candidates for a digit",
+                    text: "Pick a digit and mark every cell where it is still a candidate. Update the marks after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Find row and column strings",
+                    text: "List the rows with exactly two candidates for the digit, and the columns with exactly two. Each one is a string.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Locate the head in a shared box",
+                    text: "Look for a row string and a column string that each have one candidate in the same box. Those two cells are the head. They must be two different cells, in different rows and different columns.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Identify the tails",
+                    text: "Identify the tails: the other end of each string, outside the box.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Find the cell seeing both tails",
+                    text: "Find the cells that share a row with one tail and a column with the other. There are two. One is where the strings cross, inside the box, and it is not a candidate. The other is the cell to clear.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Eliminate the candidate",
+                    text: "Remove the digit from that cell.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 7,
+                    name: "Look for new singles",
+                    text: "Look for new results. The elimination often leaves a single you can place.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<ALayout>
+<ALayout
+    title="Two-String Kite Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Two-String Kite Technique in Sudoku</h1>
     <TwoStringKite client:load />
 </ALayout>

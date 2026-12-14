@@ -2,8 +2,115 @@
 import AstroLayout from "@/layouts/Layout.astro";
 import NakedSubsetsPage from "@/ReactPages/sudokuTechniques/NakedSubsets";
 import "../styles.css";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/nakedSubsets/#webpage",
+            url: "https://sudokuplays.com/nakedSubsets/",
+            name: "Naked Subsets Sudoku Technique | Sudoku Plays",
+            description:
+                "Learn Naked Subsets (Naked Pairs, Triples, and Quads) in Sudoku: how to find N cells sharing N candidates in a unit and eliminate those digits from other cells.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/nakedSubsets/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/nakedSubsets/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips#beginner",
+                        url: "https://sudokuplays.com/sudokuTips#beginner",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/nakedSubsets/",
+                        name: "Naked Subsets",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/nakedSubsets/#howto",
+            name: "How to Apply Naked Subsets in Sudoku",
+            description:
+                "Naked subsets depend on complete, accurate pencil marks, so work through one row, column, or box at a time.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Fill in pencil marks",
+                    text: "Fill in pencil marks for every empty cell in the unit, and update them after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Find cells with few candidates",
+                    text: "Look for cells with only two or three candidates. Those are the cells that can belong to a pair or a triple.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Group matching subset cells",
+                    text: "For a pair, find two cells in the same unit that hold the same two digits. For a triple, find three cells whose candidates, taken together, use only three digits.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Verify the candidate count",
+                    text: "Check the count. A subset of N cells must use exactly N digits. If the cells together use more digits, they are not a naked subset.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Eliminate subset digits from other cells",
+                    text: "Remove those digits from the candidates of every other cell in the same unit. The subset cells keep their own candidates. If the cells also share a row or column, clear that line too.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Look for new singles",
+                    text: "Look for new singles. The eliminations often leave a cell with one candidate, or a digit with one possible cell. Place it, then repeat in the other units.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<AstroLayout>
+<AstroLayout
+    title="Naked Subsets Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Naked Subsets in Sudoku</h1>
     <NakedSubsetsPage client:load />
 </AstroLayout>

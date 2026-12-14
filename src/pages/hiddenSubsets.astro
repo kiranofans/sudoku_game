@@ -2,8 +2,121 @@
 import AstroLayout from "../layouts/Layout.astro";
 import "../styles.css";
 import HiddenSubsets from "@/ReactPages/sudokuTechniques/HiddenSubsets";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/hiddenSubsets/#webpage",
+            url: "https://sudokuplays.com/hiddenSubsets/",
+            name: "Hidden Subsets: Pairs and Triples | Sudoku Plays",
+            description:
+                "Learn Hidden Subsets (Hidden Pairs and Hidden Triples) in Sudoku: how to spot digits restricted to N cells in a unit and eliminate every other candidate from them.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/hiddenSubsets/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/hiddenSubsets/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#intermediate",
+                        url: "https://sudokuplays.com/sudokuTips/#intermediate",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/hiddenSubsets/",
+                        name: "Hidden Subsets",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/hiddenSubsets/#howto",
+            name: "How to Find and Use Hidden Subsets in Sudoku",
+            description:
+                "Hidden subsets are easiest to find in a unit with many empty cells and complete pencil marks. Work through one row, column, or box at a time.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Fill in pencil marks",
+                    text: "Fill in pencil marks for every empty cell in the unit, and update them after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Track where each digit can go",
+                    text: "List where each missing digit can go in the unit: which cells still hold a 1, which hold a 2, and so on.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Spot digits limited to two or three cells",
+                    text: "Look for digits that fit in only two or three cells. A digit that fits in a single cell is a hidden single, so deal with those first.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Match the digits to the same cells",
+                    text: "For a pair, find two digits that share exactly the same two cells. For a triple, find three digits whose possible cells, taken together, add up to only three cells.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Verify the count",
+                    text: "Check the count. The cells must number exactly as many as the digits. If any of the digits also appears in another cell of the unit, there is no hidden subset.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Eliminate other candidates",
+                    text: "Remove every other candidate from those cells. They keep only the hidden digits.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 7,
+                    name: "Check for new singles or subsets",
+                    text: "Look for new results. The reduced cells often form a naked pair or triple, and the eliminations may leave a single you can place.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<AstroLayout>
+<AstroLayout
+    title="Hidden Subsets: Pairs and Triples | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Hidden Subsets: Pairs and Triples in Sudoku</h1>
     <HiddenSubsets client:load />
 </AstroLayout>

@@ -2,8 +2,121 @@
 import SimpleColoring from "../ReactPages/sudokuTechniques/SimpleColoring";
 import ALayout from "../layouts/Layout.astro";
 import "../styles.css";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/simpleColoring/#webpage",
+            url: "https://sudokuplays.com/simpleColoring/",
+            name: "Simple Coloring Sudoku Technique | Sudoku Plays",
+            description:
+                "Learn Simple Coloring in Sudoku: how to alternate two colors along a chain of conjugate pairs to spot Color Wraps and Color Traps and eliminate candidates.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/simpleColoring/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/simpleColoring/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#advanced",
+                        url: "https://sudokuplays.com/sudokuTips/#advanced",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/simpleColoring/",
+                        name: "Simple Coloring",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/simpleColoring/#howto",
+            name: "How to Use Simple Coloring in Sudoku",
+            description:
+                "Simple Coloring needs complete pencil marks. Work with one digit at a time, using colored pencils, a highlighter, or just the letters A and B.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Mark candidates for a digit",
+                    text: "Pick a digit and mark every cell where it is still a candidate. Update the marks after each placement.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Find conjugate pairs",
+                    text: "Find the conjugate pairs: the rows, columns, and boxes where the digit appears in exactly two cells. Skip any unit with three or more candidates.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Start coloring a pair",
+                    text: "Start with one pair. Color one cell A and its partner B.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Follow the chain",
+                    text: "Follow the chain. For each colored cell, look for another conjugate pair that includes it, and give the new cell the opposite color. Keep going until the chain stops.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Check for a color wrap",
+                    text: "Check for a color wrap. If two cells of the same color see each other, remove the digit from every cell of that color.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Check for a color trap",
+                    text: "Check for a color trap. If an uncolored cell sees both an A cell and a B cell, remove the digit from it.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 7,
+                    name: "Look for new singles and repeat",
+                    text: "Look for new results. The eliminations often leave a single you can place. Then repeat with other chains and other digits.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<ALayout>
+<ALayout
+    title="Simple Coloring Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Simple Coloring Technique in Sudoku</h1>
     <SimpleColoring client:load />
 </ALayout>

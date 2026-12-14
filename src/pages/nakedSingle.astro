@@ -2,8 +2,115 @@
 import NakedSinglePage from "../ReactPages/sudokuTechniques/NakedSingle";
 import "../styles.css";
 import AstroLayout from "../layouts/Layout.astro";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/nakedSingle/#webpage",
+            url: "https://sudokuplays.com/nakedSingle/",
+            name: "Naked Single Sudoku Technique | Sudoku Plays",
+            description:
+                "Learn the Naked Single technique in Sudoku: how to spot cells with only one possible candidate left by checking their row, column, and 3×3 box.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/nakedSingle/#breadcrumb",
+            },
+            inLanguage: "en",
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": "https://sudokuplays.com/#website",
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/nakedSingle/#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/",
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    item: {
+                        "@type": "WebPage",
+                        "@id": "https://sudokuplays.com/sudokuTips/#beginner",
+                        url: "https://sudokuplays.com/sudokuTips/#beginner",
+                        name: "Sudoku Tips",
+                    },
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    item: {
+                        "@id": "https://sudokuplays.com/nakedSingle/",
+                        name: "Naked Singles",
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "HowTo",
+            "@id": "https://sudokuplays.com/nakedSingle/#howto",
+            name: "How to Apply Naked Single in Sudoku",
+            description:
+                "Check one empty cell at a time, or fill in pencil marks and look for a cell that has just one number.",
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Pick an empty cell",
+                    text: "Pick an empty cell. Cells in crowded rows, columns, or boxes are good places to start.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Check the row",
+                    text: "Note the digits already in the cell’s row.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Check the column and 3×3 box",
+                    text: "Add the digits in the cell’s column and in its 3×3 box.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 4,
+                    name: "Eliminate digits 1 to 9",
+                    text: "Cross those digits out of 1 to 9. If exactly one digit is left, you have a naked single.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 5,
+                    name: "Place the remaining digit",
+                    text: "Write that digit in the cell. If two or more digits remain, leave the cell and try another one.",
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 6,
+                    name: "Update pencil marks",
+                    text: "With pencil marks, scan for cells that contain a single number. After each placement, remove that digit from the candidates in the same row, column, and box. This often creates the next naked single.",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<AstroLayout>
+<AstroLayout
+    title="Naked Single Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <h1 class="sr-only">Naked Single Technique in Sudoku</h1>
     <NakedSinglePage client:load />
 </AstroLayout>

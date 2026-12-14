@@ -2,8 +2,104 @@
 import AstroLayout from "../layouts/Layout.astro";
 import HiddenSinglePage from "../ReactPages/sudokuTechniques/HiddenSingle";
 import "../styles.css";
+
+const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://sudokuplays.com/#organization",
+            name: "SudokuPlays",
+            url: "https://sudokuplays.com/",
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://sudokuplays.com/#website",
+            name: "SudokuPlays",
+            url: "https://sudokuplays.com/",
+            publisher: {
+                "@id": "https://sudokuplays.com/#organization",
+            },
+            inLanguage: "en-CA",
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://sudokuplays.com/techniques/hidden-single#webpage",
+            url: "https://sudokuplays.com/techniques/hidden-single",
+            name: "Hidden Single Sudoku Technique",
+            description:
+                "Learn how to solve Sudoku puzzles using the Hidden Single technique. Discover how to identify a number that can only fit in one cell within a row, column, or 3x3 box.",
+            isPartOf: {
+                "@id": "https://sudokuplays.com/#website",
+            },
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/techniques/hidden-single#breadcrumb",
+            },
+            mainEntity: {
+                "@id": "https://sudokuplays.com/techniques/hidden-single#article",
+            },
+            inLanguage: "en-CA",
+        },
+        {
+            "@type": "Article",
+            "@id": "https://sudokuplays.com/techniques/hidden-single#article",
+            mainEntityOfPage: {
+                "@id": "https://sudokuplays.com/techniques/hidden-single#webpage",
+            },
+            headline:
+                "Hidden Single Sudoku Technique: How to Find and Solve It",
+            description:
+                "Learn the Hidden Single Sudoku solving technique, how to identify hidden singles in rows, columns, and 3x3 boxes, and how to use this strategy to solve Sudoku puzzles.",
+            articleSection: "Sudoku Techniques",
+            keywords: [
+                "hidden single sudoku",
+                "hidden single technique",
+                "sudoku solving techniques",
+                "sudoku strategies",
+                "how to solve sudoku",
+            ],
+            about: {
+                "@type": "Thing",
+                name: "Hidden Single Sudoku technique",
+            },
+            author: {
+                "@id": "https://sudokuplays.com/#organization",
+            },
+            publisher: {
+                "@id": "https://sudokuplays.com/#organization",
+            },
+            inLanguage: "en-CA",
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://sudokuplays.com/techniques/hidden-single#breadcrumb",
+            itemListElement: [
+                {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: "https://sudokuplays.com/",
+                },
+                {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Sudoku Techniques",
+                    item: "https://sudokuplays.com/techniques/",
+                },
+                {
+                    "@type": "ListItem",
+                    position: 3,
+                    name: "Hidden Single",
+                },
+            ],
+        },
+    ],
+};
 ---
 
-<AstroLayout>
-    <HiddenSinglePage client:only="react" />
+<AstroLayout
+    title="Hidden Single Sudoku Technique | Sudoku Plays"
+    schema={schema}
+>
+    <HiddenSinglePage client:load />
 </AstroLayout>
