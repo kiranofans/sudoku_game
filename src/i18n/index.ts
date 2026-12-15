@@ -17,9 +17,12 @@ export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]['code'];
 const resources = {
   en: { translation: en },
   zh: { translation: zh },
-  zhtw: { translation: zhtw }
+  'zh-TW': { translation: zhtw }
 } as const;
 
+console.log("EN", en.nav.changeLevel);
+console.log("ZH", zh.nav.changeLevel);
+console.log("zh-TW", zhtw.nav.changeLevel);
 const isBrowser = typeof window !== 'undefined';
 
 if (!i18n.isInitialized) {
@@ -53,3 +56,4 @@ if (!i18n.isInitialized) {
 }
 
 export default i18n;
+export { useTranslation } from 'react-i18next';
