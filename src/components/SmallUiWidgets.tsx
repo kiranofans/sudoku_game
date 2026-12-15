@@ -1,8 +1,8 @@
+
 import { changelog } from "@/hooks/useChangeLog";
 import React, { useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { getLocalDateKey, type CompletedDailyPuzzle } from "@/lib/persistenceStorage";
-
 import ExpandableBox from "./ExpandableBox";
 
 export type SudokuVariantId = 'classic' | 'x-sudoku';

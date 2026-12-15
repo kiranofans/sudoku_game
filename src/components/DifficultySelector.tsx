@@ -1,3 +1,4 @@
+import { useTranslation } from '../i18n';
 import React from 'react';
 import Dropdown from './Dropdown';
 import Tooltip from './Tooltip';
@@ -10,18 +11,27 @@ interface DifficultySelectorProps {
 }
 
 const DifficultySelector: React.FC<DifficultySelectorProps> = ({ difficulty, onDifficultyChange }) => {
-    const formatDifficulty = (s: string) => {
-        return s.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+
+    const { t } = useTranslation();
+
+    const difficultyLabels: Record<Difficulty, string> = {
+        'very-easy': t('difficulty.very-easy'),
+        'easy': t('difficulty.easy'),
+        'medium': t('difficulty.medium'),
+        'hard': t('difficulty.hard'),
+        'expert': t('difficulty.expert'),
     };
+
 
     return (
         <Dropdown
             trigger={
-                <Tooltip text="Change difficulty">
+                <Tooltip text={t('nav.changeLevel')}>
+
                     <button
                         className="theme-icon-button"
-                        aria-label="Change difficulty"
-                        title="Change difficulty"
+                        aria-label={t("nav.changeLevel")}
+                        title={t("nav.changeLevel")}
                     >
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
                             className="theme-icon-img" aria-labelledby='svg-title svg-description'>
@@ -40,7 +50,7 @@ const DifficultySelector: React.FC<DifficultySelectorProps> = ({ difficulty, onD
                     className={`theme-menu-item ${difficulty === level ? 'active' : ''}`}
                     onClick={() => onDifficultyChange(level)}
                 >
-                    {formatDifficulty(level)}
+                    {difficultyLabels[level]}
                 </button>
             ))}
         </Dropdown>
