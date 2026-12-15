@@ -60,27 +60,7 @@
   },
   "calendar": {
     "dailyPlay": "Daily Play",
-    "choosePuzzle": "Choose a daily puzzle",
-    "monday": "MON",
-    "tuesday": "TUE",
-    "wednesday": "WED",
-    "thursday": "THU",
-    "friday": "FRI",
-    "saturday": "SAT",
-    "sunday": "SUN",
-    "today": "Today",
-    "january": "January",
-    "february": "February",
-    "march": "March",
-    "april": "April",
-    "may": "May",
-    "june": "June",
-    "july": "July",
-    "august": "August",
-    "september": "September",
-    "october": "October",
-    "november": "November",
-    "december": "December"
+    "choosePuzzle": "Choose a daily puzzle"
   },
   "tipsPage": {
     "title": "Tips & Strategies",
