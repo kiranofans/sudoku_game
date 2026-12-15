@@ -73,7 +73,7 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
 
             <div className="title-score-wrapper">
               <div className="title-tagline-container flex">
-                <h2 className='game-title'>SudokuPlays</h2>
+                <h2 className='game-title'>{t("nav.siteTitle")}</h2>
                 <div className='m-0.5 text-sm'>
                   {/* What's New icon when screen is in portrait mode on mobile */}
                   {isMobilePortrait ?
@@ -141,26 +141,23 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
         <footer className={`site-footer bg-white border-t border-gray-200 [transform:translateZ(0)] ${isPaused ? 'relative' : ''}`}
           style={{ zIndex: isPaused ? 10010 : 100 }}>
           <div className="footer-copyright">
-            <span>&copy; {currentYear} sudokuplays.com v{packageJson.version} | All rights reserved.</span>
+            <span>&copy; {currentYear} sudokuplays.com v{packageJson.version} | {t("footer.rights")}</span>
           </div>
           <div className="footer-links">
-            <a href="/privacyPolicy" className="footer-btn">Privacy Policy</a>
-            <a href="/termsAndConditions" className="footer-btn">Terms & conditions</a>
-            <a href="/faq" className="footer-btn" style={{ textDecoration: 'none' }}>FAQ</a>
-            <a href="/detailedGuide" className="footer-btn" style={{ textDecoration: "none" }}>How SudokuPlays Works?</a>
-            <a href='/about' className='footer-btn' style={{ textDecoration: "none" }}>About</a>
-            <a href='/contact' className='footer-btn' style={{ textDecoration: "none" }}>Contact</a>
-
-            {/* <a href="/changeLog" className="footer-btn hidden md:inline-flex"
-              style={{ textDecoration: 'none' }}>What's New?</a> */}
+            <a href="/privacyPolicy" className="footer-btn">{t('footer.privacyPolicy')}</a>
+            <a href="/termsAndConditions" className="footer-btn">{t('footer.termsAndConditions')}</a>
+            <a href="/faq" className="footer-btn" style={{ textDecoration: 'none' }}>{t('footer.faq')}</a>
+            <a href="/detailedGuide" className="footer-btn" style={{ textDecoration: "none" }}>{t("footer.howItWorks")}</a>
+            <a href='/about' className='footer-btn' style={{ textDecoration: "none" }}>{t('footer.about')}</a>
+            <a href='/contact' className='footer-btn' style={{ textDecoration: "none" }}>{t('footer.contact')}</a>
 
           </div>
           <div className="social-links">
             <a href="https://github.com/kiranofans" target="_blank" rel="noopener noreferrer"
-              className="social-icon" aria-label="GitHub" >
+              className="social-icon" aria-label="GitHub" title={t("footer.githubAvatarTooltip")}>
 
               <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-describedby="svg-title svg-description">
-                <title className='sr-only' id="svg-title">Check out my other projects!</title>
+                <title className='sr-only' id="svg-title">{t("footer.githubAvatarTooltip")}</title>
                 <desc id="svg-description">Clickable Github social meida handle</desc>
                 <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
               </svg>
