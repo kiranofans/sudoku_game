@@ -31,115 +31,115 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, closeab
 };
 
 
-export const InstructionsModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
-    const { t } = useTranslation();
-    return (
-        <Modal isOpen={isOpen} onClose={onClose} title={<b className="text-2xl">{t("nav.quickGuide")}</b>}>
-            <div className="w-full space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed mt-4 mb-4">
-                <div className="rounded-lg border border-blue-200 bg-blue-50 p-2 dark:border-blue-900/50 dark:bg-blue-950/30">
-                    <h3 className="text-center mb-1 font-semibold text-blue-900 dark:text-blue-200 mx-w-500">
-                        {t("quickGuideDropdown.regSudokuObj")}
-                    </h3>
-                    <p className='text-center'>
-                        To win, fill every <a href="">domain</a> (row, column, and 3×3 box) with the numbers
-                        <strong>1–9</strong>, using each number only once.
-                    </p>
-                </div>
-            </div>
+// export const InstructionsModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
+//     const { t } = useTranslation();
+//     return (
+//         <Modal isOpen={isOpen} onClose={onClose} title={<b className="text-2xl">{t("nav.quickGuide")}</b>}>
+//             <div className="w-full space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed mt-4 mb-4">
+//                 <div className="rounded-lg border border-blue-200 bg-blue-50 p-2 dark:border-blue-900/50 dark:bg-blue-950/30">
+//                     <h3 className="text-center mb-1 font-semibold text-blue-900 dark:text-blue-200 mx-w-500">
+//                         {t("quickGuideDropdown.regSudokuObj")}
+//                     </h3>
+//                     <p className='text-center'>
+//                         To win, fill every <a href="">domain</a> (row, column, and 3×3 box) with the numbers
+//                         <strong>1–9</strong>, using each number only once.
+//                     </p>
+//                 </div>
+//             </div>
 
-            <ol className="space-y-3 ml-6 mr-6 text-left list-decimal">
-                <li>
-                    <p className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        {t("quickGuideDropdown.selectCell")}
-                    </p>
-                    <p>
-                        {t("quickGuideDropdown.selectCellDesc")}
-                    </p>
-                </li>
+//             <ol className="space-y-3 ml-6 mr-6 text-left list-decimal">
+//                 <li>
+//                     <p className="mb-1 font-semibold text-gray-900 dark:text-white">
+//                         {t("quickGuideDropdown.selectCell")}
+//                     </p>
+//                     <p>
+//                         {t("quickGuideDropdown.selectCellDesc")}
+//                     </p>
+//                 </li>
 
-                <li>
-                    <p className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        Enter a number
-                    </p>
-                    <p>
-                        Use the keyboard or the on-screen number pad to enter a number from
-                        <strong>1–9</strong>.
-                    </p>
-                </li>
+//                 <li>
+//                     <p className="mb-1 font-semibold text-gray-900 dark:text-white">
+//                         Enter a number
+//                     </p>
+//                     <p>
+//                         Use the keyboard or the on-screen number pad to enter a number from
+//                         <strong>1–9</strong>.
+//                     </p>
+//                 </li>
 
-                <li>
-                    <p className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        Use Pencil Mode
-                    </p>
-                    <p>
-                        Not sure which number fits? Turn on
-                        <strong>Pencil Mode</strong> to add possible numbers to a cell.
-                    </p>
-                </li>
+//                 <li>
+//                     <p className="mb-1 font-semibold text-gray-900 dark:text-white">
+//                         Use Pencil Mode
+//                     </p>
+//                     <p>
+//                         Not sure which number fits? Turn on
+//                         <strong>Pencil Mode</strong> to add possible numbers to a cell.
+//                     </p>
+//                 </li>
 
-                <li>
-                    <p className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        Made a mistake?
-                    </p>
-                    <p>
-                        Use the <strong>Eraser</strong> to remove an entered number or
-                        pencil note.
-                    </p>
-                </li>
+//                 <li>
+//                     <p className="mb-1 font-semibold text-gray-900 dark:text-white">
+//                         Made a mistake?
+//                     </p>
+//                     <p>
+//                         Use the <strong>Eraser</strong> to remove an entered number or
+//                         pencil note.
+//                     </p>
+//                 </li>
 
-                <li>
-                    <p className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        Stuck?
-                    </p>
-                    <p>
-                        You can use up to <strong>3 hints</strong> per game to help solve
-                        tricky cells.
-                    </p>
-                </li>
+//                 <li>
+//                     <p className="mb-1 font-semibold text-gray-900 dark:text-white">
+//                         Stuck?
+//                     </p>
+//                     <p>
+//                         You can use up to <strong>3 hints</strong> per game to help solve
+//                         tricky cells.
+//                     </p>
+//                 </li>
 
-                <li>
-                    <p className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        Watch your mistakes
-                    </p>
-                    <p>
-                        The game ends after <strong>10 mistakes</strong>.
-                    </p>
-                </li>
+//                 <li>
+//                     <p className="mb-1 font-semibold text-gray-900 dark:text-white">
+//                         Watch your mistakes
+//                     </p>
+//                     <p>
+//                         The game ends after <strong>10 mistakes</strong>.
+//                     </p>
+//                 </li>
 
-                <li>
-                    <p className="mb-1 font-semibold text-gray-900 dark:text-white">
-                        Win the game
-                    </p>
-                    <p>
-                        Fill all empty cells correctly and complete the puzzle without any
-                        red numbers showing.
-                    </p>
-                </li>
-            </ol>
+//                 <li>
+//                     <p className="mb-1 font-semibold text-gray-900 dark:text-white">
+//                         Win the game
+//                     </p>
+//                     <p>
+//                         Fill all empty cells correctly and complete the puzzle without any
+//                         red numbers showing.
+//                     </p>
+//                 </li>
+//             </ol>
 
-            <div className="mt-6 border-t border-gray-200 pt-4 dark:border-gray-700">
-                <a
-                    href="/detailedGudie"
-                    className="inline-flex items-center font-medium text-blue-600 transition hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-                >
-                    Learn how SudokuPlays works
-                    <svg
-                        className="ml-1 h-4 w-4"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                    >
-                        <path
-                            fillRule="evenodd"
-                            d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.24 4.24a.75.75 0 0 1 0 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0Z"
-                            clipRule="evenodd"
-                        />
-                    </svg>
-                </a>
-            </div>
-        </Modal >
-    );
-}
+//             <div className="mt-6 border-t border-gray-200 pt-4 dark:border-gray-700">
+//                 <a
+//                     href="/detailedGudie"
+//                     className="inline-flex items-center font-medium text-blue-600 transition hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+//                 >
+//                     Learn how SudokuPlays works
+//                     <svg
+//                         className="ml-1 h-4 w-4"
+//                         viewBox="0 0 20 20"
+//                         fill="currentColor"
+//                         aria-hidden="true"
+//                     >
+//                         <path
+//                             fillRule="evenodd"
+//                             d="M7.21 14.77a.75.75 0 0 1 .02-1.06L10.94 10 7.23 6.29a.75.75 0 1 1 1.06-1.06l4.24 4.24a.75.75 0 0 1 0 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0Z"
+//                             clipRule="evenodd"
+//                         />
+//                     </svg>
+//                 </a>
+//             </div>
+//         </Modal >
+//     );
+// }
 
 export const InstructionsDropdown: React.FC<{
     isOpen: boolean;
@@ -350,6 +350,7 @@ export const AdModal: React.FC<{ isOpen: boolean; onClose: () => void; onAdCompl
     );
 };
 export const PauseModal: React.FC<{ isOpen: boolean; onResume: () => void }> = ({ isOpen, onResume }) => {
+    const { t } = useTranslation();
     return (
         <div
             className={`absolute inset-0 bg-black/50 backdrop-blur-sm z-30 flex justify-center items-center p-4 rounded-2xl transition-all duration-300 ease-out ${isOpen
@@ -359,7 +360,7 @@ export const PauseModal: React.FC<{ isOpen: boolean; onResume: () => void }> = (
             onClick={onResume}
             role="dialog"
             aria-modal="true"
-            aria-label="Game Paused"
+            aria-label={t("game.paused")}
         >
             <div
                 className={`bg-white/95 dark:bg-[#1a1a1a]/95 w-[90%] max-w-[340px] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex flex-col items-center overflow-hidden backdrop-blur-2xl border border-white/30 dark:border-white/10 p-6 sm:p-8 text-center transition-all duration-300 ease-out ${isOpen
@@ -369,16 +370,16 @@ export const PauseModal: React.FC<{ isOpen: boolean; onResume: () => void }> = (
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="text-4xl mb-3 animate-pulse">⏸️</div>
-                <h3 className="text-xl font-black mb-2 text-black dark:text-white">Game Paused</h3>
+                <h3 className="text-xl font-black mb-2 text-black dark:text-white">{t("game.paused")}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
-                    The game is now paused. Click or tap Resume Game whenever you’re ready to continue.
+                    {t('game.pausedDescription')}
                 </p>
                 <button
                     onClick={onResume}
                     className="new-game-btn cursor-pointer"
                     style={{ padding: '12px 28px', fontSize: '1.05rem' }}
                 >
-                    Resume Game
+                    {t("game.resumeGame")}
                 </button>
             </div>
         </div>
