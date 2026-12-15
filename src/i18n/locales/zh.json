@@ -28,6 +28,10 @@
     "tipsLink": "查看全部数独技巧与策略",
     "howItWorksLink": "查看 SudokuPlays 运作方式（用户指南）"
   },
+  "knownIssueBox": {
+    "boxTitle": "已知问题",
+    "forMore": "如要了解网站Bug修复与功能更新，请去:"
+  },
   "calendar": {
     "dailyPlay": "每日挑战",
     "choosePuzzle": "选择每日谜题"

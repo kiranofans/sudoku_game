@@ -64,6 +64,10 @@
         "bold10Miss": "10次",
         "winGameDesc": "正確填滿所有空白單元格，完成謎題，並確保盤面上沒有紅色數字。"
     },
+    "knownIssueBox": {
+        "boxTitle": "已知問題",
+        "forMore": "如要了解網站Bug修復與功能更新，請去:"
+    },
     "calendar": {
         "dailyPlay": "每日挑戰",
         "choosePuzzle": "選擇每日謎題"

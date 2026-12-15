@@ -1,3 +1,4 @@
+import "../i18n";
 import { useTranslation } from "react-i18next";
 
 interface MobileDrawerProps {
@@ -23,7 +24,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-3">
             <img src="/images/png/ic_logo.png" alt="Logo" className="w-8 h-8 rounded-lg" />
-            <span className="font-bold text-xl dark:text-white">{t("nav.title")}</span>
+            <span className="font-bold text-xl dark:text-white">{t("nav.siteTitle")}</span>
           </div>
           <button
             onClick={onClose}

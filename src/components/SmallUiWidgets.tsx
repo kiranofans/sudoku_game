@@ -480,6 +480,7 @@ function KnownIssuesBox({
     defaultOpen = false,
     bgColor = "bg-yellow-50 dark:bg-[rgba(245,158,11,0.06)]"
 }: KnownIssuesBoxProps) {
+    const { t } = useTranslation();
     const [isOnHomePage, setIsOnHomePage] = React.useState(initialIsOnHomePage);
     const [isOpen, setIsOpen] = React.useState(defaultOpen);
 
@@ -500,7 +501,7 @@ function KnownIssuesBox({
                     title={
                         <span className="flex items-center space-around font-bold text-yellow-900 dark:text-[#fbbf24]">
                             <span className="mr-1">⚠️</span>
-                            <span className="line-clamp-1">Known Issues</span>
+                            <span className="line-clamp-1">{t("knownIssueBox.boxTitle")}</span>
                         </span>
                     }
                     isOpen={isOpen}
@@ -516,8 +517,8 @@ function KnownIssuesBox({
                                 {/* <span className="mx-2">|</span> */}
 
                                 <span className="my-2 text-xs line-clamp-1">
-                                    For more website updates, please go to:{' '}
-                                    <a href="/changeLog">What's New?</a>
+                                    {t("knownIssueBox.forMore")}{' '}
+                                    <a href="/changeLog">{t('nav.whatsNew')}</a>
                                 </span>
                             </>
                         )}

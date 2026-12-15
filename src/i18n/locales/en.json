@@ -58,6 +58,10 @@
     "tipsLink": "Explore all Sudoku tips & strategies",
     "howItWorksLink": "Explore How SudokuPlays Works (the user guide)"
   },
+  "knownIssueBox": {
+    "boxTitle": "Known Issues",
+    "forMore": "For more website updates, please go to:"
+  },
   "calendar": {
     "dailyPlay": "Daily Play",
     "choosePuzzle": "Choose a daily puzzle"
