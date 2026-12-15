@@ -1,4 +1,4 @@
-
+import i18n, { useTranslation } from "../i18n";
 import { changelog } from "@/hooks/useChangeLog";
 import React, { useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
@@ -186,6 +186,7 @@ export function DailyPuzzleWidget({
     completedPuzzles = [],
     onDateSelect,
 }: DailyPuzzleWidgetProps) {
+    const { t } = useTranslation();
     const [selectedDate, setSelectedDate] = useState(() => new Date());
     const today = new Date();
     const todayKey = getLocalDateKey(today);
@@ -203,11 +204,19 @@ export function DailyPuzzleWidget({
             .map((puzzle) => [puzzle.date, puzzle] as const)
     );
     const weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-    const monthLabel = selectedDate.toLocaleDateString('en-US', {
+
+    //Use the browsers system timezoneand date time translation; no need to specific timezone unless needed
+    const weekdayLabels = Array.from({ length: 7 }, (_, i) =>
+        new Intl.DateTimeFormat(i18n.language, { weekday: 'short', })
+            .format(new Date(Date.UTC(2024, 0, 1 + i))).toLocaleUpperCase(i18n.language) // Jan 1, 2024 is a Monday
+    );
+
+    //
+    const monthLabel = selectedDate.toLocaleDateString(i18n.language, {
         month: 'long',
         year: 'numeric',
     });
-    const shortMonthLabel = selectedDate.toLocaleDateString('en-US', {
+    const shortMonthLabel = selectedDate.toLocaleDateString(i18n.language, {
         month: 'short',
         year: 'numeric',
     });
@@ -231,9 +240,9 @@ export function DailyPuzzleWidget({
         >
             <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h2 className="text-start text-xl font-semibold">Daily Play</h2>
+                    <h2 className="text-start text-xl font-semibold">{t('calendar.dailyPlay')}</h2>
                     <p className="mt-1 text-base text-gray-600 dark:text-gray-300">
-                        Choose a daily puzzle
+                        {t('calendar.choosePuzzle')}
                     </p>
                 </div>
                 <div className="flex items-center gap-1">
@@ -299,7 +308,7 @@ export function DailyPuzzleWidget({
                                 ? 'text-white'
                                 : 'text-[#64748b] dark:text-gray-300'
                                 }`}>
-                                {weekdays[index]}
+                                {weekdayLabels[index]}
                             </span>
                             <span className={`mt-1 text-2xl font-semibold leading-8 ${isHighlighted ? 'text-white' : 'text-[#26364d] dark:text-gray-100'
                                 }`}>
