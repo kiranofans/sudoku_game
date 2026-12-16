@@ -274,10 +274,7 @@ function SudokuTips() {
                     <div className="mt-12 text-center text-md text-gray-500 dark:text-gray-400">
                         Still feeling lost? Check out our <a href="/detailedGuide">
                             How SudokuPlays Works</a> guide for more help using the site and playing Sudoku.
-                        <br />
-                        For more deep explanations and other professional Sudoku strategies,
-                        checkout
-                        <a href="https://www.sudokuwiki.org/"> Sudoku Wiki</a>.
+
                     </div>
                     <div className='mt-4 justify-center items-center'>
                         <ShareBoxes score={0} difficulty={''} timeUsed={''} isGameCompleted={false} />
