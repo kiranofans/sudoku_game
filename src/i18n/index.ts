@@ -20,9 +20,6 @@ const resources = {
   'zh-TW': { translation: zhtw }
 } as const;
 
-console.log("EN", en.nav.changeLevel);
-console.log("ZH", zh.nav.changeLevel);
-console.log("zh-TW", zhtw.nav.changeLevel);
 const isBrowser = typeof window !== 'undefined';
 
 if (!i18n.isInitialized) {
