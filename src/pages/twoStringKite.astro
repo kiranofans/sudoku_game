@@ -2,6 +2,7 @@
 import TwoStringKite from "../ReactPages/sudokuTechniques/TwoStringKite";
 import "../styles.css";
 import ALayout from "../layouts/Layout.astro";
+import { techniqueMeta } from "@/data/techniquesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -114,9 +115,10 @@ const schema = {
 ---
 
 <ALayout
-    title="Two-String Kite Sudoku Technique | Sudoku Plays"
-    metaDescription="Learn the Two-String Kite technique: link a row and a column through a box to eliminate a digit. Diagrams, steps, and worked examples."
-    metaTitle="Two-String Kite Technique | Sudoku Plays"
+    title={techniqueMeta.twoStringKite.title}
+    metaDescription={techniqueMeta.twoStringKite.description}
+    metaTitle={techniqueMeta.twoStringKite.title}
+    canonicalURL={techniqueMeta.twoStringKite.path}
     schema={schema}
 >
     <h1 class="sr-only">Two-String Kite Technique in Sudoku</h1>

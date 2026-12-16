@@ -2,6 +2,7 @@
 import NakedSinglePage from "../ReactPages/sudokuTechniques/NakedSingle";
 import "../styles.css";
 import AstroLayout from "../layouts/Layout.astro";
+import { techniqueMeta } from "@/data/techniquesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -108,9 +109,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title="Naked Single Sudoku Technique | Sudoku Plays"
-    metaDescription="Learn the naked single technique: spot a cell that has only one possible digit left. Step-by-step guide with diagrams and common mistakes."
-    metaTitle="Naked Single Technique | Sudoku Plays"
+    title={techniqueMeta.nakedSingle.title}
+    metaDescription={techniqueMeta.nakedSingle.description}
+    metaTitle={techniqueMeta.nakedSingle.title}
+    canonicalURL={techniqueMeta.nakedSingle.path}
     schema={schema}
 >
     <h1 class="sr-only">Naked Single Technique in Sudoku</h1>

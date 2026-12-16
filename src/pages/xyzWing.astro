@@ -2,6 +2,7 @@
 import XYZWing from "@/ReactPages/sudokuTechniques/XyzWing";
 import "../styles.css";
 import AstroLayout from "../layouts/Layout.astro";
+import { techniqueMeta } from "@/data/techniquesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -114,9 +115,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title="XY-Wing and XYZ-Wing Sudoku Techniques | Sudoku Plays"
-    metaDescription="Learn XY-Wing and XYZ-Wing: chain cells with two or three candidates to eliminate a digit. Step-by-step guide with diagrams and examples."
-    metaTitle="Wing Techniques | Sudoku Plays"
+    title={techniqueMeta.xyzWing.title}
+    metaDescription={techniqueMeta.xyzWing.description}
+    metaTitle={techniqueMeta.xyzWing.title}
+    canonicalURL={techniqueMeta.xyzWing.path}
     schema={schema}
 >
     <h1 class="sr-only">XY-Wing and XYZ-Wing Techniques in Sudoku</h1>

@@ -1,6 +1,7 @@
 ---
 import AstroLayout from "../layouts/Layout.astro";
 import SudokuTipsPage from "../ReactPages/SudokuTips.tsx";
+import { techniqueMeta } from "@/data/techniquesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -90,8 +91,10 @@ const schema = {
 ---
 
 <AstroLayout
-    metaDescription="Sudoku tips from beginner to advanced: scanning, singles, subsets, wings, and coloring, with diagrams and worked examples for every technique."
-    metaTitle="Sudoku Tips | Sudoku Plays"
+    title={techniqueMeta.tips.title}
+    metaDescription={techniqueMeta.tips.description}
+    metaTitle={techniqueMeta.tips.title}
+    canonicalURL={techniqueMeta.tips.path}
     schema={schema}
 >
     <SudokuTipsPage client:load />

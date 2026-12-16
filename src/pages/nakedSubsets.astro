@@ -2,6 +2,7 @@
 import AstroLayout from "@/layouts/Layout.astro";
 import NakedSubsetsPage from "@/ReactPages/sudokuTechniques/NakedSubsets";
 import "../styles.css";
+import { techniqueMeta } from "@/data/techniquesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -108,9 +109,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title="Naked Subsets Sudoku Technique | Sudoku Plays"
-    metaDescription="Learn naked pairs and triples: spot them with pencil marks and remove candidates from the rest of the unit. Diagrams and worked examples."
-    metaTitle="Naked Subsets Technique | Sudoku Plays"
+    title={techniqueMeta.nakedSubsets.title}
+    metaDescription={techniqueMeta.nakedSubsets.description}
+    metaTitle={techniqueMeta.nakedSubsets.title}
+    canonicalURL={techniqueMeta.nakedSubsets.path}
     schema={schema}
 >
     <h1 class="sr-only">Naked Subsets in Sudoku</h1>

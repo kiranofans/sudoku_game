@@ -2,6 +2,7 @@
 import ALayout from "../layouts/Layout.astro";
 import "../styles.css";
 import SkyscraperPage from "@/ReactPages/sudokuTechniques/Skyscraper";
+import { techniqueMeta } from "@/data/techniquesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -114,9 +115,10 @@ const schema = {
 ---
 
 <ALayout
-    title="Skyscraper Sudoku Technique | Sudoku Plays"
-    metaDescription="Learn the Skyscraper technique: link two strong links of one digit to eliminate candidates at the roof. Diagrams, steps, and common mistakes."
-    metaTitle="Skyscraper Technique | Sudoku Plays"
+    title={techniqueMeta.skyscraper.title}
+    metaDescription={techniqueMeta.skyscraper.description}
+    metaTitle={techniqueMeta.skyscraper.title}
+    canonicalURL={techniqueMeta.skyscraper.path}
     schema={schema}
 >
     <h1 class="sr-only">Skyscraper Technique in Sudoku</h1>

@@ -2,6 +2,8 @@
 import CrossHatching from "../ReactPages/sudokuTechniques/CrossHatching.tsx";
 import AstroLayout from "../layouts/Layout.astro";
 import "../styles.css";
+import { techniqueMeta } from "@/data/techniquesMeta";
+
 const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -28,9 +30,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title="Cross-hatching Sudoku Technique | Sudoku Plays"
-    metaDescription="Learn cross-hatching, the beginner scanning technique that finds where a digit must go in a 3×3 box. Includes a worked example and common mistakes."
-    metaTitle="Cross-hatching Technique | Sudoku Plays"
+    title={techniqueMeta.crossHatching.title}
+    metaDescription={techniqueMeta.crossHatching.description}
+    metaTitle={techniqueMeta.crossHatching.title}
+    canonicalURL={techniqueMeta.crossHatching.path}
     schema={schema}
 >
     <h1 class="sr-only">Cross-Hatching in Sudoku</h1>

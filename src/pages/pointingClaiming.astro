@@ -2,6 +2,7 @@
 import PointingClaiming from "@/ReactPages/sudokuTechniques/PointingClaiming";
 import "../styles.css";
 import AstroLayout from "@/layouts/Layout.astro";
+import { techniqueMeta } from "@/data/techniquesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -108,9 +109,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title="Pointing and Claiming (Locked Candidates) | Sudoku Plays"
-    metaDescription="Learn pointing and claiming (locked candidates): use box and line overlaps to eliminate candidates. Diagrams, steps, and common mistakes."
-    metaTitle="Pointing & Claiming Technique | Sudoku Plays"
+    title={techniqueMeta.pointingClaiming.title}
+    metaDescription={techniqueMeta.pointingClaiming.description}
+    metaTitle={techniqueMeta.pointingClaiming.title}
+    canonicalURL={techniqueMeta.pointingClaiming.path}
     schema={schema}
 >
     <h1 class="sr-only">Pointing and Claiming (Locked Candidates) in Sudoku</h1>
