@@ -31,10 +31,15 @@
     "newGame": "New Game",
     "mistakes": "Mistakes",
     "score": "Score",
+    "scoreResets": "Score resets every 24 hours",
     "history": "History",
     "paused": "Game Paused",
     "pausedDescription": "The game is now paused. Click or tap Resume Game whenever you’re ready to continue.",
-    "resumeGame": "Resume Game"
+    "resumeGame": "Resume Game",
+    "pencilTooltip": "Pencil Mode",
+    "eraserTooltip": "Eraser",
+    "resetTooltip": "Reset Game",
+    "getHintTooltip": "Get Hint"
   },
   "homePageRightColumn": {
     "aboutSite": "About this Site",
@@ -43,10 +48,6 @@
     "sudokuVariantsTitle": "Choose Sudoku Variation & Modes",
     "sudokuVariantsDepict": "SudokuPlays offers different variations and game modes. Each introduces its own puzzle rules, challenges, or constraints. Check the following ",
     "boldSudokuVariations": "Sudoku Variations",
-    "xSudoku": "Diagonal Sudoku (X Sudoku)",
-    "xSudokuBriefDepict": "Both diagonals must also contain nunmbers 1-9",
-    "classicSudoku": "Classic Sudoku",
-    "playNowBtn": "Play Now",
     "firstTimePlay": "First Time Playing Sudoku?",
     "firstTimePlayDepict1": "New to SudokuPlays? Open the ",
     "boldQuickGuide": "Quick Guide",
@@ -57,6 +58,33 @@
     "sudokuTipsDepict": "Improve your Sudoku skills with practical tips and proven techniques, from beginner basics to more advanced strategies.",
     "tipsLink": "Explore all Sudoku tips & strategies",
     "howItWorksLink": "Explore How SudokuPlays Works (the user guide)"
+  },
+  "sudokuVariants": {
+    "otherSudokuVariants": "Other Sudoku Variants",
+    "xSudoku": "Diagonal Sudoku (X Sudoku)",
+    "xSudokuBriefDepict": "Both diagonals must also contain nunmbers 1-9",
+    "classicSudoku": "Classic Sudoku",
+    "playNowBtn": "Play Now",
+    "variantsSuodkuGuideDepict1": "Follow the standard Sudoku rules, and make sure both long diagonals contain 1–9 exactly once.",
+    "variantsSuodkuGuideDepict2": "You can also check the ",
+    "variantsSuodkuGuideDepict3": " dropdown on the top right. For more details, check the ",
+    "variantsSuodkuGuideDepict4": "Play Guide: ",
+    "variantsSudokuGuide": "Guide",
+    "xSudokuGuideLinkBtn": " Play Guide "
+  },
+  "variations": {
+    "xSudoku": {
+      "title": "Diagonal Sudoku (X Sudoku)",
+      "description": "Both diagonals must also contain nunmbers 1-9。",
+      "guideTitle": "Diagonal Sudoku (X Sudoku)",
+      "guideDescription": "遵循標準數獨規則，同時確保兩條主對角線中的數字 1–9 均恰好出現一次。"
+    },
+    "classic": {
+      "title": "Classic Sudoku",
+      "description": "在每一行、每一列和每個 3×3 宮中填入數字 1–9。",
+      "guideTitle": "經典數獨指南",
+      "guideDescription": "在每一行、每一列和每個 3×3 宮中填入數字 1–9，且每個數字只能出現一次。"
+    }
   },
   "knownIssueBox": {
     "boxTitle": "Known Issues",

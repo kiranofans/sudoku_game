@@ -1,3 +1,4 @@
+import { useTranslation } from '../i18n';
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GameHistoryEntry } from '../lib/persistenceStorage.ts';
@@ -9,6 +10,7 @@ interface ScoreSystemProps {
 }
 
 export const ScoreSystem: React.FC<ScoreSystemProps> = ({ score, history = [], isMobile }) => {
+  const { t } = useTranslation();
   const [showHistory, setShowHistory] = useState(false);
 
   const historyIcon = (
@@ -135,14 +137,14 @@ export const ScoreSystem: React.FC<ScoreSystemProps> = ({ score, history = [], i
       <div className="score-widget desktop-only-score">
         <div className="score-main">
           <span className="score-label">
-            <b className='text-sm'>Score:</b>
+            <b className='text-sm'>{t("game.score")}</b>
           </span>
           <span className="score-value">
             {score !== null ? score.toLocaleString() : "- - - -"}
           </span>
         </div>
         <div className="score-refresh-notice">
-          <span className='font-bold text-[0.55rem]'>Score resets every 24 hours</span>
+          <span className='font-bold text-[0.55rem]'>{t("game.scoreResets")}</span>
         </div>
       </div>
 
@@ -159,7 +161,7 @@ export const ScoreSystem: React.FC<ScoreSystemProps> = ({ score, history = [], i
           <desc id='svg-description'>Score/game play history icon button for web/desktop</desc>
           <polyline points="12 6 12 12 16 14" />
         </svg>
-        <span className="text-sm font-bold uppercase tracking-wider">History</span>
+        <span className="text-sm font-bold uppercase tracking-wider">{t("game.history")}</span>
       </button>
 
       {historyOverlay}

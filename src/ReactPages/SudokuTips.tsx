@@ -1,3 +1,4 @@
+import { useTranslation } from '../i18n';
 import { useRef, useState } from 'react';
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext';
@@ -39,6 +40,8 @@ function SudokuTips() {
     const [activeSlug, setActiveSlug] = useState('solving-mindset');
     const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
+    const { t } = useTranslation();
+
     const { handleNavClick } = useSectionNavigation(
         PAGE_SECTIONS, sectionRefs, activeSlug, setActiveSlug
     );
@@ -50,7 +53,7 @@ function SudokuTips() {
 
                     <div className='mb-6'>
                         <h1 className="text-3xl font-bold text-center mt-6 mb-6 dark:text-white">
-                            Tips & Strategies
+                            {t("tipsPage.title")}
                         </h1>
                         <p className='text-center md:text-md lg:text-lg'>
                             From the right solving mindset to advanced elimination techniques — a structured guide for players at every level.
@@ -69,7 +72,7 @@ function SudokuTips() {
                         <section className="border border-gray-600 rounded-lg md:rounded-md sm:rounded-sm pt-4 p-2 py-2 px-3 bg-yellow-50 
                         dark:bg-gray-800" id="solving-mindset"
                             ref={(el) => { sectionRefs.current['solving-mindset'] = el; }} >
-                            <h2 className="text-2xl font-bold mb-4 text-gray-600 dark:text-gray-300">Think Broadly, Not Quickly</h2>
+                            <h2 className="text-2xl font-bold mb-4 text-gray-600 dark:text-gray-300">{t("tipsPage.solvingMindsetTitle")}</h2>
                             <p className="text-gray-600 dark:text-gray-300">
                                 The most common mistake in Sudoku is fixating on one cell and forcing an answer.
                                 The game rewards a wider lens.

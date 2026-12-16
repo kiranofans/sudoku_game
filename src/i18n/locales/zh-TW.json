@@ -10,19 +10,19 @@
         "aboutSite": "關於這個網站",
         "aboutSiteDescript1": "歡迎來到SudokuPlays，這是一個免費、簡潔的線上數獨平台，適合休閒玩家與每天挑戰邏輯謎題的愛好者。",
         "aboutSiteDescript2": "無需註冊即可流暢遊玩，內建計時器與錯誤記錄，提供智慧提示，並針對桌面與行動裝置優化了響應式操作。",
-        "sudokuVariantsTitle": "選擇數獨變體與模式",
-        "sudokuVariantsDepict": "SudokuPlays 提供多種數獨變體與遊戲模式，每種都有各自的謎題規則、挑戰或限制。查看以下",
-        "boldSudokuVariations": "數獨變體",
+        "sudokuVariantsTitle": "其他數獨遊戲與玩法供您選擇",
+        "sudokuVariantsDepict": "SudokuPlays提供多種數獨變體與遊戲模式，每種都有各自的謎題規則、挑戰或限制。查看以下",
+        "boldSudokuVariations": "另類數獨遊戲",
         "xSudoku": "對角線數獨（X 數獨）",
         "xSudokuBriefDepict": "兩條對角線也必須包含數字1-9",
         "classicSudoku": "經典數獨",
         "playNowBtn": "立即遊玩",
         "firstTimePlay": "第一次玩數獨？",
-        "firstTimePlayDepict1": "初次使用 SudokuPlays？點擊右上角的",
+        "firstTimePlayDepict1": "第一次来SudokuPlays？點擊右上角的",
         "boldQuickGuide": "快速指南",
-        "firstTimePlayDepict2": "下拉選單，快速了解每種數獨變體；或查看",
-        "boldHowSuodkuplaysWorksTitle": "SudokuPlays 運作方式",
-        "firstTimePlayDepict3": "，了解更多遊戲規則、操作方式、提示與計分詳情。",
+        "firstTimePlayDepict2": "下拉選單，快速了解每種數獨遊戲；或查看",
+        "boldHowSuodkuplaysWorksTitle": "SudokuPlays詳細指南",
+        "firstTimePlayDepict3": "頁面來了解更多遊戲規則、操作方式、提示與計分詳情。",
         "sudokuTips": "數獨技巧",
         "sudokuTipsDepict": "透過實用技巧與經過驗證的方法提升你的數獨水準，從入門基礎到進階策略一應俱全。",
         "tipsLink": "查看所有數獨技巧與策略",
@@ -63,6 +63,33 @@
         "watchMissDesc": "累計出錯",
         "bold10Miss": "10次",
         "winGameDesc": "正確填滿所有空白單元格，完成謎題，並確保盤面上沒有紅色數字。"
+    },
+    "sudokuVariants": {
+        "otherSudokuVariants": "其他數獨遊戲",
+        "xSudoku": "對角線數獨（X數獨）",
+        "xSudokuBriefDepict": "數獨盤中間的兩條對角線也必須只有不重複的1-9個數字",
+        "classicSudoku": "經典數獨",
+        "playNowBtn": "馬上遊玩",
+        "variantsSuodkuGuideDepict1": "基於標準數獨規則，確保兩條主對角線中的數字1–9均恰好出現一次。.",
+        "variantsSuodkuGuideDepict2": "您也可以查看",
+        "variantsSuodkuGuideDepict3": "右上角的下拉菜單。為了解更多，请查看",
+        "variantsSuodkuGuideDepict4": "遊玩指南：",
+        "variantsSudokuGuide": "指南",
+        "xSudokuGuideLinkBtn": "遊玩指南"
+    },
+    "variations": {
+        "xSudoku": {
+            "title": "對角線數獨（X數獨）",
+            "description": "兩條主對角線也必須各自包含數字1–9。",
+            "guideTitle": "對角線數獨（X數獨）",
+            "guideDescription": "遵循標準數獨規則，同時確保兩條主對角線中的數字1–9均恰好出現一次。"
+        },
+        "classic": {
+            "title": "經典數獨",
+            "description": "在每一行、每一列和每個3×3宮中填入數字1–9。",
+            "guideTitle": "經典數獨指南",
+            "guideDescription": "在每一行、每一列和每個3×3宮中填入數字1–9，且每個數字只能出現一次。"
+        }
     },
     "knownIssueBox": {
         "boxTitle": "已知問題",
@@ -112,10 +139,15 @@
         "newGame": "新遊戲",
         "mistakes": "錯誤",
         "score": "分數",
+        "scoreResets": "分數每24小時重置一次",
         "history": "歷史紀錄",
         "paused": "遊戲已暫停",
         "pausedDescription": "遊戲已暫停，準備好繼續時請點擊“繼續遊戲”。",
-        "resumeGame": "繼續遊戲"
+        "resumeGame": "繼續遊戲",
+        "pencilTooltip": "鉛筆模式",
+        "eraserTooltip": "橡皮擦",
+        "resetTooltip": "重置遊戲",
+        "getHintTooltip": "獲取提示"
     },
     "controls": {
         "pencilMode": "筆記模式",

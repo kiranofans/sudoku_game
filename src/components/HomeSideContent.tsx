@@ -1,7 +1,10 @@
+import { useTranslation } from '../i18n';
 import React from 'react';
 import { ArrowLinkButtonUI, SudokuVariantsWidget } from './SmallUiWidgets';
 
+{/* Homepage right column */ }
 export const HomeSideContent: React.FC = () => {
+    const { t } = useTranslation();
     return (
         <aside
             aria-label="Sudoku game information and guide"
@@ -11,24 +14,23 @@ export const HomeSideContent: React.FC = () => {
                 {/* Block 1: About this Sudoku game */}
                 <section className="pb-4 lg:pt-1">
                     <h2 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight mb-2">
-                        About this Site
+                        {t("homePageRightColumn.aboutSite")}
                     </h2>
                     <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        Welcome to SudokuPlays, a free and clean online Sudoku experience designed for both casual solvers and daily logic puzzle enthusiasts.
+                        {t("homePageRightColumn.aboutSiteDescript1")}
                     </p>
                     <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mt-2">
-                        Enjoy seamless gameplay with no sign-up required, built-in timer and error tracking, intelligent hints, and responsive controls optimized for desktop and mobile play.
+                        {t("homePageRightColumn.aboutSiteDescript2")}
                     </p>
                 </section>
 
                 {/* Block 2: How to play */}
                 <section className="py-4">
                     <h2 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight mb-2">
-                        Choose Sudoku Variation & Modes
+                        {t("homePageRightColumn.sudokuVariantsTitle")}
                     </h2>
                     <p className='text-sm text-gray-600 dark:text-gray-300 leading-relaxed mt-2'>
-                        SudokuPlays offers different variations and game modes. Each introduces its own puzzle rules, challenges, or constraints.
-                        Check the following <b>Sudoku Variations</b>:
+                        {t("homePageRightColumn.sudokuVariantsDepict")}<b>{t("homePageRightColumn.boldSudokuVariations")}</b>:
                         {/* For quick understanding, you can check the <b>Quick Guide</b> dropdown on the top right corner <b>after selecting a Sudoku variation</b>. */}
                     </p>
                     <SudokuVariantsWidget />
@@ -37,14 +39,15 @@ export const HomeSideContent: React.FC = () => {
                 {/* Block 3: How to play */}
                 <section className="py-4">
                     <h2 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight mb-2">
-                        First Time Playing Sudoku?
+                        {t("homePageRightColumn.firstTimePlay")}
                     </h2>
                     <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-2.5">
-                        New to SudokuPlays? Open the <b>Quick Guide</b> dropdown on the top right corner for a quick overview for each Sudoku variant,
-                        or explore <b>How SudokuPlays Works</b> for more details about the game rules, controls, hints, and scoring.                    </p>
+                        {t("homePageRightColumn.firstTimePlayDepict1")}<b>{t("nav.quickGuide")}</b>{t("homePageRightColumn.firstTimePlayDepict2")}
+                        <b>{t("homePageRightColumn.boldHowSuodkuplaysWorksTitle")}</b>{t("homePageRightColumn.firstTimePlayDepict3")}
+                    </p>
 
                     <ArrowLinkButtonUI
-                        label="Explore How SudokuPlays Works (the user guide)"
+                        label={t("homePageRightColumn.howItWorksLink")}
                         href="/detailedGuide"
                     />
                 </section>
@@ -52,13 +55,13 @@ export const HomeSideContent: React.FC = () => {
                 {/* Block 4: Sudoku tips */}
                 <section className="pt-4">
                     <h2 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight mb-2">
-                        Sudoku Tips
+                        {t("homePageRightColumn.sudokuTips")}
                     </h2>
                     <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-2.5">
-                        Improve your Sudoku skills with practical tips and proven techniques, from beginner basics to more advanced strategies.
+                        {t("homePageRightColumn.sudokuTipsDepict")}
                     </p>
                     <ArrowLinkButtonUI
-                        label="Explore all Sudoku tips & strategies"
+                        label={t("homePageRightColumn.tipsLink")}
                         href="/sudokuTips"
                     />
                 </section>

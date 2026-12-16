@@ -9,31 +9,31 @@ export type SudokuVariantId = 'classic' | 'x-sudoku';
 
 type SudokuVariation = {
     id: SudokuVariantId;
-    title: string;
-    description: string;
+    titleKey: string;
+    descriptionKey: string;
     href: string;
-    guideTitle: string;
-    guideDescription: string;
+    guideTitleKey: string;
+    guideDescriptionKey: string;
 };
 
-export const sudokuVariations: Record<SudokuVariantId, SudokuVariation> = {
+export const sudokuVariations = {
     'x-sudoku': {
         id: 'x-sudoku',
-        title: 'Diagonal Sudoku (X Sudoku)',
-        description: 'Both diagonals must also contain numbers 1–9.',
+        titleKey: 'variations.xSudoku.title',
+        descriptionKey: 'variations.xSudoku.description',
         href: '/sudokuVariants',
-        guideTitle: 'Diagonal Sudoku (X Sudoku)',
-        guideDescription: 'Follow the standard Sudoku rules, and make sure both long diagonals contain 1–9 exactly once.',
+        guideTitleKey: 'variations.xSudoku.guideTitle',
+        guideDescriptionKey: 'variations.xSudoku.guideDescription',
     },
     classic: {
         id: 'classic',
-        title: 'Classic Sudoku',
-        description: 'Fill each row, column, and 3×3 box with numbers 1–9.',
+        titleKey: 'variations.classic.title',
+        descriptionKey: 'variations.classic.description',
         href: '/',
-        guideTitle: 'Classic Sudoku Guide',
-        guideDescription: 'Fill every row, column, and 3×3 box with the numbers 1–9 exactly once.',
+        guideTitleKey: 'variations.classic.guideTitle',
+        guideDescriptionKey: 'variations.classic.guideDescription',
     },
-};
+} as const satisfies Record<SudokuVariantId, SudokuVariation>;
 
 export function SudokuVariantsWidget({
     layout = 'horizontal',
@@ -45,6 +45,8 @@ export function SudokuVariantsWidget({
     const isSidebar = layout === 'sidebar';
     const activeVariation = sudokuVariations[currentVariant];
     const availableVariations = Object.values(sudokuVariations).filter((variation) => variation.id !== currentVariant);
+    const { t } = useTranslation();
+
 
     return (
         <>
@@ -57,7 +59,7 @@ export function SudokuVariantsWidget({
                     >
                         {isSidebar && index === 0 && (
                             <h2 className="mb-3 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900 dark:border-gray-700 dark:text-gray-100">
-                                Other Sudoku Variants
+                                {t("sudokuVariants.otherSudokuVariants")}
                             </h2>
                         )}
                         <svg
@@ -84,16 +86,16 @@ export function SudokuVariantsWidget({
                             <text x="229" y="254" fontSize="48" fontWeight="700" fill="#111827">3</text>
                         </svg>
                         <h3 className={`mt-4 font-bold text-gray-900 dark:text-gray-100 ${isSidebar ? 'text-lg' : 'text-xl'}`}>
-                            {variation.title}
+                            {t(activeVariation.titleKey)}
                         </h3>
                         <p className={`mt-3 leading-relaxed text-gray-600 dark:text-gray-300 ${isSidebar ? 'text-sm' : 'text-base'}`}>
-                            {variation.description}
+                            {t(activeVariation.descriptionKey)}
                         </p>
                         <a
                             href={variation.href}
                             className={`mt-3 inline-flex items-center gap-2 font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 ${isSidebar ? 'text-sm' : 'text-base'}`}
                         >
-                            Play now
+                            {t("sudokuVariants.playNowBtn")}
                             <span aria-hidden="true">→</span>
                         </a>
                     </article>
@@ -102,16 +104,16 @@ export function SudokuVariantsWidget({
             {isSidebar && (
                 <section className="mt-4 rounded-xl border border-gray-200 p-3 text-sm text-gray-600 dark:border-gray-700 dark:text-gray-300">
                     <h2 className="mb-3 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900 dark:border-gray-700 dark:text-gray-100">
-                        {activeVariation.guideTitle} Guide
+                        {t(activeVariation.guideTitleKey)}{t("sudokuVariants.variantsSudokuGuide")}
                     </h2>
-                    <p className="leading-relaxed mb-2">{activeVariation.guideDescription}
+                    <p className="leading-relaxed mb-2">{t(activeVariation.guideDescriptionKey)}
                     </p>
-                    <p className="mb-3">You can also check the <b>Quick Play Guide</b> dropdown on the top right.
-                        For more details, check the <strong>{activeVariation.guideTitle}</strong> Play Guide:
+                    <p className="mb-3">{t("sudokuVariants.variantsSuodkuGuideDepict2")}<b>{t("nav.quickGuide")}</b>
+                        {t("sudokuVariants.variantsSuodkuGuideDepict3")}<strong>{t(activeVariation.guideTitleKey)}</strong>{t("sudokuVariants.variantsSuodkuGuideDepict4")}
                     </p>
                     <a href="/sudokuVariantsGuide"
                         className="gap-3">
-                        {activeVariation.guideTitle} Play Guide <span aria-hidden="true">→</span>
+                        {t(activeVariation.guideTitleKey)}{t("sudokuVariants.xSudokuGuideLinkBtn")}<span aria-hidden="true">→</span>
                     </a>
                 </section>
             )}
