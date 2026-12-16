@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import packageJson from '../../package.json';
 import ThemeSelector from './ThemeSelector';
-import LanguageSelector from './LanguageSelector';
+// import LanguageSelector from './LanguageSelector';
 import MobileDrawer from './MobileDrawer';
 import { OutlinedButton } from './SmallUiWidgets';
 
@@ -128,7 +128,7 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
 
             <div className='flex items-center sx:gap-0.5 md:gap-1 sm:gap-1'>
               {headerContent}
-              <LanguageSelector />
+              {/* <LanguageSelector /> */}
               <ThemeSelector />
             </div>
           </div>
