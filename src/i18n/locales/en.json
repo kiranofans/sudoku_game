@@ -51,7 +51,7 @@
     "firstTimePlay": "First Time Playing Sudoku?",
     "firstTimePlayDepict1": "New to SudokuPlays? Open the ",
     "boldQuickGuide": "Quick Guide",
-    "firstTimePlayDepict2": "dropdown on the top right corner for a quick overview for each Sudoku variant, or explore ",
+    "firstTimePlayDepict2": " dropdown on the top right corner for a quick overview for each Sudoku variant, or explore ",
     "boldHowSuodkuplaysWorksTitle": "How SudokuPlays Works ",
     "firstTimePlayDepict3": "for more details about the game rules, controls, hints, and scoring.",
     "sudokuTips": "Sudoku Tips",
@@ -68,22 +68,22 @@
     "variantsSuodkuGuideDepict1": "Follow the standard Sudoku rules, and make sure both long diagonals contain 1–9 exactly once.",
     "variantsSuodkuGuideDepict2": "You can also check the ",
     "variantsSuodkuGuideDepict3": " dropdown on the top right. For more details, check the ",
-    "variantsSuodkuGuideDepict4": "Play Guide: ",
+    "variantsSuodkuGuideDepict4": " Play Guide: ",
     "variantsSudokuGuide": "Guide",
     "xSudokuGuideLinkBtn": " Play Guide "
   },
   "variations": {
     "xSudoku": {
       "title": "Diagonal Sudoku (X Sudoku)",
-      "description": "Both diagonals must also contain nunmbers 1-9。",
+      "description": "Both diagonals must also contain nunmbers 1-9.",
       "guideTitle": "Diagonal Sudoku (X Sudoku)",
-      "guideDescription": "遵循標準數獨規則，同時確保兩條主對角線中的數字 1–9 均恰好出現一次。"
+      "guideDescription": "Follow the standard Sudoku rules, and make sure both long diagonals contain 1–9 exactly once."
     },
     "classic": {
       "title": "Classic Sudoku",
-      "description": "在每一行、每一列和每個 3×3 宮中填入數字 1–9。",
-      "guideTitle": "經典數獨指南",
-      "guideDescription": "在每一行、每一列和每個 3×3 宮中填入數字 1–9，且每個數字只能出現一次。"
+      "description": "Fill each row, column, and 3×3 box with the numbers 1–9.",
+      "guideTitle": "Classic Sudoku Guide",
+      "guideDescription": "Fill each row, column, and 3×3 box with the numbers 1–9, using each number exactly once."
     }
   },
   "knownIssueBox": {
