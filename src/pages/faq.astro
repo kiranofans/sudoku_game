@@ -8,98 +8,103 @@ const schema = {
         {
             "@type": "FAQPage",
             "@id": "https://sudokuplays.com/faq/#webpage",
-            "url": "https://sudokuplays.com/faq/",
-            "name": "Frequently Asked Questions | Sudoku Plays",
-            "description": "Find answers to common questions about Sudoku Plays, how to play, and our features.",
-            "breadcrumb": {
-                "@id": "https://sudokuplays.com/faq/#breadcrumb"
+            url: "https://sudokuplays.com/faq/",
+            name: "Frequently Asked Questions | Sudoku Plays",
+            description:
+                "Find answers to common questions about Sudoku Plays, how to play, and our features.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/faq/#breadcrumb",
             },
-            "inLanguage": "en",
-            "isPartOf": {
+            inLanguage: "en",
+            isPartOf: {
                 "@type": "WebSite",
                 "@id": "https://sudokuplays.com/#website",
-                "name": "Sudoku Plays",
-                "url": "https://sudokuplays.com/"
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
             },
-            "mainEntity": [
+            mainEntity: [
                 {
                     "@type": "Question",
-                    "name": "What is Sudoku?",
-                    "acceptedAnswer": {
+                    name: "What is Sudoku?",
+                    acceptedAnswer: {
                         "@type": "Answer",
-                        "text": "Sudoku is a logic-based, number-placement puzzle. The objective is to fill a 9×9 grid with digits so that each column, each row, and each of the nine 3×3 subgrids contains all of the digits from 1 to 9."
-                    }
+                        text: "Sudoku is a logic-based, number-placement puzzle. The objective is to fill a 9×9 grid with digits so that each column, each row, and each of the nine 3×3 subgrids contains all of the digits from 1 to 9.",
+                    },
                 },
                 {
                     "@type": "Question",
-                    "name": "Is sudokuplays.com free to use?",
-                    "acceptedAnswer": {
+                    name: "Is sudokuplays.com free to use?",
+                    acceptedAnswer: {
                         "@type": "Answer",
-                        "text": "Yes, the site is completely free to use without downloads or accounts."
-                    }
+                        text: "Yes, the site is completely free to use without downloads or accounts.",
+                    },
                 },
                 {
                     "@type": "Question",
-                    "name": "Do I need an account to play?",
-                    "acceptedAnswer": {
+                    name: "Do I need an account to play?",
+                    acceptedAnswer: {
                         "@type": "Answer",
-                        "text": "No sign up or login is required. You can start playing instantly."
-                    }
+                        text: "No sign up or login is required. You can start playing instantly.",
+                    },
                 },
                 {
                     "@type": "Question",
-                    "name": "What difficulty levels are available?",
-                    "acceptedAnswer": {
+                    name: "What difficulty levels are available?",
+                    acceptedAnswer: {
                         "@type": "Answer",
-                        "text": "We offer multiple difficulty levels from easy to hard for all players."
-                    }
+                        text: "We offer multiple difficulty levels from easy to hard for all players.",
+                    },
                 },
                 {
                     "@type": "Question",
-                    "name": "Does this site work on mobile?",
-                    "acceptedAnswer": {
+                    name: "Does this site work on mobile?",
+                    acceptedAnswer: {
                         "@type": "Answer",
-                        "text": "Yes, the site is fully responsive and works on all devices including iOS and Android."
-                    }
+                        text: "Yes, the site is fully responsive and works on all devices including iOS and Android.",
+                    },
                 },
                 {
                     "@type": "Question",
-                    "name": "How do I play Sudoku on this site?",
-                    "acceptedAnswer": {
+                    name: "How do I play Sudoku on this site?",
+                    acceptedAnswer: {
                         "@type": "Answer",
-                        "text": "Navigate to the home page, select a difficulty, and start filling in the grid. You can find a detailed 'How to Play' guide by clicking the question mark icon in the top right corner."
-                    }
-                }
-            ]
+                        text: "Navigate to the home page, select a difficulty, and start filling in the grid. You can find a detailed 'How to Play' guide by clicking the question mark icon in the top right corner.",
+                    },
+                },
+            ],
         },
         {
             "@type": "BreadcrumbList",
             "@id": "https://sudokuplays.com/faq/#breadcrumb",
-            "itemListElement": [
+            itemListElement: [
                 {
                     "@type": "ListItem",
-                    "position": 1,
-                    "item": {
+                    position: 1,
+                    item: {
                         "@type": "WebPage",
                         "@id": "https://sudokuplays.com/",
-                        "url": "https://sudokuplays.com/",
-                        "name": "Home"
-                    }
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
                 },
                 {
                     "@type": "ListItem",
-                    "position": 2,
-                    "item": {
+                    position: 2,
+                    item: {
                         "@id": "https://sudokuplays.com/faq/",
-                        "name": "FAQ"
-                    }
-                }
-            ]
-        }
-    ]
+                        name: "FAQ",
+                    },
+                },
+            ],
+        },
+    ],
 };
 ---
 
-<AstroLayout title="FAQ | Sudoku Plays" schema={schema}>
+<AstroLayout
+    metaDescription="Frequently asked question & answers."
+    metaTitle="fAQ | Sudoku Plays"
+    schema={schema}
+>
     <FaqPage client:load />
 </AstroLayout>

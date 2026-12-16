@@ -6,9 +6,16 @@ import "../styles.css";
 type Props = {
   title?: string;
   schema?: Record<string, unknown>;
+  metaDescription?: string;
+  metaTitle?: string;
 };
 
-const { title = "SudokuPlays", schema }: Props = Astro.props;
+const {
+  title = "SudokuPlays",
+  schema,
+  metaDescription,
+  metaTitle,
+}: Props = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -39,14 +46,23 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       })();
     </script>
     <title>{title}</title>
-    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {schema && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(schema)}
+      />
+    )}
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"
     />
     <meta
-      name="description"
-      content="Play Sudoku online for free~! Features a mobile-friendly design for both Android & iOS. Start your daily challenge today!"
+      name={metaTitle || "description"}
+      content={
+        metaDescription ||
+        "Play Sudoku online for free~! Features a mobile-friendly design for both Android & iOS. Start your daily challenge today!"
+      }
     />
     <meta name="msvalidate.01" content="C82111AE0E298F17FEE4E665BA3D7BD2" />
     <!-- Google Analytics -->
@@ -87,10 +103,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="stylesheet" href="https://unpkg.com/nprogress/nprogress.css" />
     <script is:inline src="https://unpkg.com/nprogress/nprogress.js"></script>
     <!--Sharing Meta-->
-    <meta property="og:title" content="SudokuPlays" />
+    <meta property="og:title" content={metaTitle || "SudokuPlays"} />
     <meta
       property="og:description"
-      content="Play free, fast, and fun Sudoku online! Challenge yourself and beat your high score."
+      content={
+        metaDescription ||
+        "Play free, fast, and fun Sudoku online! Challenge yourself and beat your high score."
+      }
     />
     <meta
       property="og:image"
