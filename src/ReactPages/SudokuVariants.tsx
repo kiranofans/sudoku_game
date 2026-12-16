@@ -23,7 +23,7 @@ export default function SudokuVariants() {
                         <div className="w-full max-w-[720px] text-left">
                             <Breadcrumb items={[
                                 { label: 'Home', href: '/' },
-                                { label: currentVariant.title, href: currentVariant.href },
+                                { label: currentVariant.titleKey, href: currentVariant.href },
                             ]} />
                         </div>
                     </div>
