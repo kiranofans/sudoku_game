@@ -12,9 +12,9 @@ interface ContactFormData {
 function Contact() {
 
     //EmailJS keys and ids
-    const emailJsPubKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY;
-    const emailJsServiceID = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID;
-    const emailJsTemplateID = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID;
+    const emailJsPubKey = (import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY ?? '').trim();
+    const emailJsServiceID = (import.meta.env.PUBLIC_EMAILJS_SERVICE_ID ?? '').trim();
+    const emailJsTemplateID = (import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID ?? '').trim();
 
     const [isSending, setIsSending] = useState(false);
     const [messageStatus, setMessageStatus] = useState('');
@@ -48,6 +48,11 @@ function Contact() {
                 }
 
             );
+            console.log({
+                service: JSON.stringify(emailJsServiceID),
+                template: JSON.stringify(emailJsTemplateID),
+                keyLength: emailJsPubKey.length,
+            });
             setMessageStatus('Your message has been sent successfully. Thank you!');
 
             console.log("SUCESS!" + emailJsPubKey + " " + emailJsServiceID + " " + emailJsTemplateID, response, response);
