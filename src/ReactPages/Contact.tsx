@@ -55,7 +55,7 @@ function Contact() {
             });
             setMessageStatus('Your message has been sent successfully. Thank you!');
 
-            console.log("SUCESS!" + emailJsPubKey + " " + emailJsServiceID + " " + emailJsTemplateID, response, response);
+            console.log("SUCESS!", response, response);
             form.reset();
         } catch (err) {
             console.error('FAILED...', err);
