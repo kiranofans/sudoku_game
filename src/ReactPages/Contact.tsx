@@ -48,20 +48,16 @@ function Contact() {
                 }
 
             );
-            console.log('EmailJS environment check:', {
-                publicKey: !!emailJsPubKey,
-                serviceID: !!emailJsServiceID,
-                templateID: !!emailJsTemplateID,
-                mode: import.meta.env.MODE,
-            });
-            console.log("SUCESS!" + emailJsPubKey + " " + emailJsServiceID + " " + emailJsTemplateID, response, response);
             setMessageStatus('Your message has been sent successfully. Thank you!');
-            alert("Email sent successfully");
+
+            console.log("SUCESS!" + emailJsPubKey + " " + emailJsServiceID + " " + emailJsTemplateID, response, response);
             form.reset();
         } catch (err) {
             console.error('FAILED...', err);
             setMessageStatus('Sorry, something went wrong. Please try again later.');
-            alert('Failed to send email');
+
+        } finally {
+            setIsSending(false);
         };
     }
     return (
