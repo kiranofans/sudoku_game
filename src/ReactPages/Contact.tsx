@@ -13,8 +13,8 @@ function Contact() {
 
     //EmailJS keys and ids
     const emailJsPubKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY;
-    const emailJSServiceID = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID;
-    const emailJSTemplateID = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID;
+    const emailJsServiceID = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID;
+    const emailJsTemplateID = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID;
 
     const [isSending, setIsSending] = useState(false);
     const [messageStatus, setMessageStatus] = useState('');
@@ -36,8 +36,8 @@ function Contact() {
         };
         try {
             const response = emailjs.send(
-                emailJSServiceID,
-                emailJSTemplateID,
+                emailJsServiceID,
+                emailJsTemplateID,
                 {
                     user_email: data.email,
                     subject: data.subject,
@@ -45,6 +45,12 @@ function Contact() {
                 },
                 emailJsPubKey
             );
+            console.log('EmailJS environment check:', {
+                publicKey: !!emailJsPubKey,
+                serviceID: !!emailJsServiceID,
+                templateID: !!emailJsTemplateID,
+                mode: import.meta.env.MODE,
+            });
             console.log("SUCESS!", response, response);
             setMessageStatus('Your message has been sent successfully. Thank you!');
             alert("Email sent successfully");
