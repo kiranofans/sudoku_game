@@ -1,4 +1,5 @@
 ---
+import { pagesMeta } from "@/data/pagesMeta";
 import AstroLayout from "../layouts/Layout.astro";
 import FaqPage from "../ReactPages/faq";
 
@@ -102,8 +103,9 @@ const schema = {
 ---
 
 <AstroLayout
-    metaDescription="Frequently asked question & answers."
-    metaTitle="fAQ | Sudoku Plays"
+    metaDescription={pagesMeta.faqMeta.description}
+    metaTitle={pagesMeta.faqMeta.title}
+    canonicalURL={pagesMeta.faqMeta.path}
     schema={schema}
 >
     <FaqPage client:load />

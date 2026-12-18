@@ -1,6 +1,7 @@
 ---
 import AstroLayout from "../layouts/Layout.astro";
 import ChangeLogPage from "../ReactPages/ChangeLog.tsx";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -8,48 +9,55 @@ const schema = {
         {
             "@type": "WebPage",
             "@id": "https://sudokuplays.com/changeLog/#webpage",
-            "url": "https://sudokuplays.com/changeLog/",
-            "name": "Change Log | Sudoku Plays",
-            "description": "Stay updated with the latest features, improvements, and bug fixes for Sudoku Plays. See what's new in our recent updates.",
-            "breadcrumb": {
-                "@id": "https://sudokuplays.com/changeLog/#breadcrumb"
+            url: "https://sudokuplays.com/changeLog/",
+            name: "Change Log | Sudoku Plays",
+            description:
+                "Stay updated with the latest features, improvements, and bug fixes for Sudoku Plays. See what's new in our recent updates.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/changeLog/#breadcrumb",
             },
-            "inLanguage": "en",
-            "isPartOf": {
+            inLanguage: "en",
+            isPartOf: {
                 "@type": "WebSite",
                 "@id": "https://sudokuplays.com/#website",
-                "name": "Sudoku Plays",
-                "url": "https://sudokuplays.com/"
-            }
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
         },
         {
             "@type": "BreadcrumbList",
             "@id": "https://sudokuplays.com/changeLog/#breadcrumb",
-            "itemListElement": [
+            itemListElement: [
                 {
                     "@type": "ListItem",
-                    "position": 1,
-                    "item": {
+                    position: 1,
+                    item: {
                         "@type": "WebPage",
                         "@id": "https://sudokuplays.com/",
-                        "url": "https://sudokuplays.com/",
-                        "name": "Home"
-                    }
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
                 },
                 {
                     "@type": "ListItem",
-                    "position": 2,
-                    "item": {
+                    position: 2,
+                    item: {
                         "@id": "https://sudokuplays.com/changeLog/",
-                        "name": "Change Log"
-                    }
-                }
-            ]
-        }
-    ]
+                        name: "Change Log",
+                    },
+                },
+            ],
+        },
+    ],
 };
 ---
 
-<AstroLayout title="What's New? | Sudoku Plays" schema={schema}>
+<AstroLayout
+    title={pagesMeta.changeLogMeta.title}
+    schema={schema}
+    metaDescription={pagesMeta.changeLogMeta.description}
+    metaTitle={pagesMeta.changeLogMeta.title}
+    canonicalURL={pagesMeta.changeLogMeta.path}
+>
     <ChangeLogPage client:load />
 </AstroLayout>
