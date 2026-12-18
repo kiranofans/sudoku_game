@@ -1,74 +1,120 @@
 import Layout from '@/components/Layout';
 import { ThemeProvider } from '@/components/ThemeContext.tsx';
 import ShareBoxes from '@/components/ShareBoxes';
+import OutlinedCard, { Breadcrumb } from '@/components/SmallUiWidgets';
 
 function About({ }) {
     return (
         <ThemeProvider>
             <Layout>
-                <main className="sudoku-app" style={{ width: '100%', padding: '6rem 2rem 6rem', maxWidth: '900px', textAlign: 'left', flex: '1 0 auto' }}>
-                    <h1 className="text-3xl font-bold text-center mt-6 mb-8 dark:text-white md:mt-10">About this Site</h1>
-                    <div className="text-left space-y-6 text-lg leading-relaxed max-w-3xl mx-auto">
-                        <p>
-                            sudokuplays.com is a simple, fast, and distraction-free place to enjoy Sudoku anytime.
+                <main className="sudoku-app" style={{ width: '100%', padding: '4rem 2rem 6rem', maxWidth: '900px', textAlign: 'left', flex: '1 0 auto' }}>
+                    <div className="w-full text-left">
+                        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+                    </div>
+
+                    <div className="mb-6 mt-6">
+                        <h1 className="mb-4 text-3xl font-bold dark:text-white">About Sudoku Plays</h1>
+                        <p className="leading-[1.6]">
+                            Sudoku Plays is a free, fast, and distraction-free place to play Sudoku in your browser,
+                            and to learn how to solve harder puzzles. There are no downloads, accounts, or sign-ups.
+                            You open the page and start playing.
                         </p>
+                    </div>
 
-                        <p>
-                            The goal of this site is to provide a clean,
-                            smooth, convenient and accessible puzzle experience without unnecessary complexity.
-                            Whether you're a beginner learning the basics or someone looking for a quick mental challenge,
-                            sudokuplays.com offers a clean interface that lets you focus entirely on solving puzzles.
-                        </p>
+                    <div className="space-y-4">
+                        <section>
+                            <h2 className="text-xl font-semibold">What You Can Do Here</h2>
+                            <p className="mt-2 mb-2 text-md leading-relaxed">
+                                The game is built to stay out of your way, on a phone or on a desktop.
+                            </p>
+                            <OutlinedCard icon="🎮" bgColor="bg-orange-50">
+                                <ul className="list-disc space-y-2 pl-4 text-md leading-relaxed">
+                                    <li>Play <a href="/">Classic Sudoku</a> and other variants, like <a href="/sudokuVariants/">Diagonal Sudoku (X Sudoku)</a>, with more coming soon.</li>                                    <li>Choose from five difficulty levels, from Very Easy to Expert.</li>
+                                    <li>Take on the daily puzzle calendar, and revisit past days at your own pace.</li>
+                                    <li>Use pencil notes, the eraser, and up to three hints per game.</li>
+                                    <li>Play with touch, mouse, or keyboard. The game pauses automatically when you step away.</li>
+                                    <li>Pick up where you left off: your progress is saved in your browser.</li>
+                                </ul>
+                            </OutlinedCard>
+                        </section>
 
-                        <p>
-                            The game features a simple interface, responsive controls, and smooth performance directly in your browser.
-                            Whether you're solving a quick puzzle during a break or challenging yourself to improve your logic skills,
-                            this project aims to make Sudoku accessible and enjoyable for everyone.
-                        </p>
+                        <section>
+                            <h2 className="pt-2 text-xl font-semibold">Learn to Solve Harder Puzzles</h2>
+                            <p className="mt-2 text-md leading-relaxed">
+                                Sudoku is a logic puzzle, and every puzzle can be solved without guessing. The{' '}
+                                <a href="/sudokuTips/">Tips section</a> teaches twelve solving techniques,
+                                from beginner to advanced: cross-hatching, counting (full house), naked and hidden singles,
+                                naked and hidden pairs and triples, pointing and claiming, X-Wing, XY-Wing and XYZ-Wing,
+                                Skyscraper, Two-String Kite, and Simple Coloring.
+                            </p>
+                            <p className="mt-2 text-md leading-relaxed">
+                                Each guide explains the logic behind the technique, shows it on a diagram, walks through a worked example,
+                                and lists the mistakes that trip people up. You can also read how the game itself works on the{' '}
+                                <a href="/detailedGuide/">How It Works</a> page, check the rules of X Sudoku in the{' '}
+                                <a href="/sudokuVariantsGuide/">variant guide</a>, or find quick answers in the{' '}
+                                <a href="/faq/">FAQ</a>.
+                            </p>
+                        </section>
 
-                        <p>
-                            Designed with simplicity in mind, sudokuplays.com runs entirely on the web with no downloads required.
-                        </p>
+                        <section>
+                            <h2 className="pt-2 text-xl font-semibold">Who Makes It</h2>
+                            <p className="mt-2 text-md leading-relaxed">
+                                I build and maintain Sudoku Plays myself, with occasional help from AI tools for drafting and code.
+                                I review every guide and check that each example really follows the logic of the technique it teaches.
+                                You can see the other things I build on{' '}
+                                <a href="https://github.com/kiranofans" target="_blank" rel="noopener noreferrer">GitHub</a>.
+                            </p>
+                            {/* Add a sentence or two about your own background with Sudoku or software here. It builds trust. */}
+                            <p className="mt-2 text-md leading-relaxed">
+                                The site keeps improving. New features, techniques, and fixes are listed on the{' '}
+                                <a href="/changeLog/">What’s New</a> page, so you can see how it changes over time.
+                            </p>
+                        </section>
 
-                        {/* What you will find here */}
-                        <h2 className="text-2xl font-bold border-b border-gray-200 dark:border-gray-700 pb-2 mt-10 mb-4">What You Will Find Here</h2>
+                        <section>
+                            <h2 className="pt-2 text-xl font-semibold">Privacy and Ads</h2>
+                            <p className="mt-2 text-md leading-relaxed">
+                                Your game progress and daily-puzzle marks are stored in your own browser. The site uses Google Analytics
+                                to understand which pages are used and how to improve them. Sudoku Plays is free to use, and if ads are
+                                shown, they are served by Google AdSense, which may use cookies to show relevant ads. The{' '}
+                                <a href="/privacyPolicy/">Privacy Policy</a> explains what is collected and how to
+                                control it, and the <a href="/termsAndConditions/">Terms and Conditions</a> cover
+                                the rules for using the site.
+                            </p>
+                        </section>
 
-                        <ul className="list-disc pl-6 space-y-2">
-                            <li>Multiple difficulty levels to match your skill</li>
-                            <li>A responsive design that works on desktop and mobile</li>
-                            <li>Helpful tools and tips to improve your solving techniques</li>
-                            <li>A lightweight experience with fast loading and minimal clutter</li>
-                        </ul>
+                        <section>
+                            <h2 className="pt-2 text-xl font-semibold">Get in Touch</h2>
+                            <p className="mt-2 text-md leading-relaxed">
+                                Found a bug, spotted a mistake in a guide, or want a new Sudoku variant or technique added? Send a
+                                message through the <a href="/contact/">contact form</a>. Feedback helps decide what
+                                gets built next.
+                            </p>
+                            <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">Last updated: December 2026</p>
+                        </section>
 
-                        {/* Why this Site Exists */}
-                        <h2 className="text-2xl font-bold border-b border-gray-200 dark:border-gray-700 pb-2 mt-10 mb-4">Why This Site Exists</h2>
-                        <p>
-                            sudokuplays.com was created to make Sudoku easy to access and
-                            enjoyable without requiring downloads, accounts, or complicated features.
-                            It’s built with performance and usability in mind, so you can start playing
-                            instantly with almost no concerns about data collection or privacy.
-                        </p>
-
-                        {/* Continuous Improvement */}
-                        <h2 className="text-2xl font-bold border-b border-gray-200 dark:border-gray-700 pb-2 mt-10 mb-4">Continuous Improvement</h2>
-                        <p>
-                            We are actively enhancing the site with new features and better usability. Stay updated by visiting our <a href="https://sudokuplays.com/changeLog">What's New?</a> page,
-                            or sharpen your skills with strategy guides on our <a href='https://sudokuplays.com/Tips'>Tips</a> page.
-                        </p>
-                        <div className='p-4 mx-auto w-fit'>
-                            <ShareBoxes score={0} difficulty={''} timeUsed={''} isGameCompleted={false}
-                            />
+                        <div className="mt-6 flex text-center">
+                            <ShareBoxes />
+                        </div>
+                        <div className="max-w-[200px] justify-center mt-[2rem] mx-auto">
+                            <a
+                                href="/"
+                                className="new-game-btn"
+                                style={{
+                                    textDecoration: 'none',
+                                    display: 'inline-block',
+                                    padding: '10px 20px',
+                                    fontSize: '14px',
+                                    lineHeight: '1.4',
+                                }}
+                            >
+                                Play Sudoku
+                            </a>
                         </div>
                     </div>
-
-                    <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-                        <a href="/" className="new-game-btn" style={{ textDecoration: 'none', display: 'inline-block' }}>
-                            Back to Game
-                        </a>
-                    </div>
-                </main>
-            </Layout>
-        </ThemeProvider>
+                </main >
+            </Layout >
+        </ThemeProvider >
     );
 }
 
