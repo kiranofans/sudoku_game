@@ -2,7 +2,7 @@
 import AstroLayout from "../layouts/Layout.astro";
 import HiddenSinglePage from "../ReactPages/sudokuTechniques/HiddenSingle";
 import "../styles.css";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -99,10 +99,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title={techniqueMeta.hiddenSingle.title}
-    metaDescription={techniqueMeta.hiddenSingle.description}
-    metaTitle={techniqueMeta.hiddenSingle.title}
-    canonicalURL={techniqueMeta.hiddenSingle.path}
+    title={pagesMeta.hiddenSingle.title}
+    metaDescription={pagesMeta.hiddenSingle.description}
+    metaTitle={pagesMeta.hiddenSingle.title}
+    canonicalURL={pagesMeta.hiddenSingle.path}
     schema={schema}
 >
     <HiddenSinglePage client:load />

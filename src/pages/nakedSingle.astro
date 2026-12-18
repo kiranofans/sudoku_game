@@ -2,7 +2,7 @@
 import NakedSinglePage from "../ReactPages/sudokuTechniques/NakedSingle";
 import "../styles.css";
 import AstroLayout from "../layouts/Layout.astro";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -109,10 +109,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title={techniqueMeta.nakedSingle.title}
-    metaDescription={techniqueMeta.nakedSingle.description}
-    metaTitle={techniqueMeta.nakedSingle.title}
-    canonicalURL={techniqueMeta.nakedSingle.path}
+    title={pagesMeta.nakedSingle.title}
+    metaDescription={pagesMeta.nakedSingle.description}
+    metaTitle={pagesMeta.nakedSingle.title}
+    canonicalURL={pagesMeta.nakedSingle.path}
     schema={schema}
 >
     <h1 class="sr-only">Naked Single Technique in Sudoku</h1>

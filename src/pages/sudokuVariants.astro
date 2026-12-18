@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import SudokuVariants from "../ReactPages/SudokuVariants.tsx";
 import "../styles.css";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -9,68 +10,76 @@ const schema = {
         {
             "@type": "WebPage",
             "@id": "https://sudokuplays.com/sudokuVariants/#webpage",
-            "url": "https://sudokuplays.com/sudokuVariants/",
-            "name": "X Sudoku - Sudoku Variants | Sudoku Plays",
-            "description": "Play X Sudoku online. Follow classic Sudoku rules and ensure both long diagonals contain the numbers 1–9 exactly once.",
-            "breadcrumb": {
-                "@id": "https://sudokuplays.com/sudokuVariants/#breadcrumb"
+            url: "https://sudokuplays.com/sudokuVariants/",
+            name: "X Sudoku - Sudoku Variants | Sudoku Plays",
+            description:
+                "Play X Sudoku online. Follow classic Sudoku rules and ensure both long diagonals contain the numbers 1–9 exactly once.",
+            breadcrumb: {
+                "@id": "https://sudokuplays.com/sudokuVariants/#breadcrumb",
             },
-            "inLanguage": "en",
-            "isPartOf": {
+            inLanguage: "en",
+            isPartOf: {
                 "@type": "WebSite",
                 "@id": "https://sudokuplays.com/#website",
-                "name": "Sudoku Plays",
-                "url": "https://sudokuplays.com/"
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
             },
-            "mainEntity": {
-                "@id": "https://sudokuplays.com/sudokuVariants/#game"
-            }
+            mainEntity: {
+                "@id": "https://sudokuplays.com/sudokuVariants/#game",
+            },
         },
         {
             "@type": "BreadcrumbList",
             "@id": "https://sudokuplays.com/sudokuVariants/#breadcrumb",
-            "itemListElement": [
+            itemListElement: [
                 {
                     "@type": "ListItem",
-                    "position": 1,
-                    "item": {
+                    position: 1,
+                    item: {
                         "@type": "WebPage",
                         "@id": "https://sudokuplays.com/",
-                        "url": "https://sudokuplays.com/",
-                        "name": "Home"
-                    }
+                        url: "https://sudokuplays.com/",
+                        name: "Home",
+                    },
                 },
                 {
                     "@type": "ListItem",
-                    "position": 2,
-                    "item": {
+                    position: 2,
+                    item: {
                         "@id": "https://sudokuplays.com/sudokuVariants/",
-                        "name": "X Sudoku"
-                    }
-                }
-            ]
+                        name: "X Sudoku",
+                    },
+                },
+            ],
         },
         {
             "@type": "VideoGame",
             "@id": "https://sudokuplays.com/sudokuVariants/#game",
-            "name": "X Sudoku (Diagonal Sudoku)",
-            "url": "https://sudokuplays.com/sudokuVariants/",
-            "genre": "Puzzle Game",
-            "applicationCategory": "GameApplication",
-            "operatingSystem": "Web",
-            "description": "Play classic Sudoku with the additional rule that both long diagonals must contain the numbers 1–9 exactly once.",
-            "isPartOf": {
+            name: "X Sudoku (Diagonal Sudoku)",
+            url: "https://sudokuplays.com/sudokuVariants/",
+            genre: "Puzzle Game",
+            applicationCategory: "GameApplication",
+            operatingSystem: "Web",
+            description:
+                "Play classic Sudoku with the additional rule that both long diagonals must contain the numbers 1–9 exactly once.",
+            isPartOf: {
                 "@type": "WebSite",
                 "@id": "https://sudokuplays.com/#website",
-                "name": "Sudoku Plays",
-                "url": "https://sudokuplays.com/"
-            }
-        }
-    ]
+                name: "Sudoku Plays",
+                url: "https://sudokuplays.com/",
+            },
+        },
+    ],
 };
 ---
 
-<Layout title="X Sudoku - Sudoku Variants | Sudoku Plays" schema={schema}>
+<Layout
+    title="X Sudoku - Sudoku Variants | Sudoku Plays"
+    schema={schema}
+    metaDescription={pagesMeta.variantsMeta.description}
+    metaTitle={pagesMeta.variantsMeta.title}
+    canonicalURL={pagesMeta.variantsMeta.path}
+>
     <h1 class="sr-only">Play X Sudoku Online</h1>
     <SudokuVariants client:load />
 </Layout>

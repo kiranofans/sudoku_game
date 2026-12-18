@@ -2,7 +2,7 @@
 import SimpleColoring from "../ReactPages/sudokuTechniques/SimpleColoring";
 import ALayout from "../layouts/Layout.astro";
 import "../styles.css";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -115,10 +115,10 @@ const schema = {
 ---
 
 <ALayout
-    title={techniqueMeta.simpleColoring.title}
-    metaDescription={techniqueMeta.simpleColoring.description}
-    metaTitle={techniqueMeta.simpleColoring.title}
-    canonicalURL={techniqueMeta.simpleColoring.path}
+    title={pagesMeta.simpleColoring.title}
+    metaDescription={pagesMeta.simpleColoring.description}
+    metaTitle={pagesMeta.simpleColoring.title}
+    canonicalURL={pagesMeta.simpleColoring.path}
     schema={schema}
 >
     <h1 class="sr-only">Simple Coloring Technique in Sudoku</h1>

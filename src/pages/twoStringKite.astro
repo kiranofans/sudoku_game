@@ -2,7 +2,7 @@
 import TwoStringKite from "../ReactPages/sudokuTechniques/TwoStringKite";
 import "../styles.css";
 import ALayout from "../layouts/Layout.astro";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -115,10 +115,10 @@ const schema = {
 ---
 
 <ALayout
-    title={techniqueMeta.twoStringKite.title}
-    metaDescription={techniqueMeta.twoStringKite.description}
-    metaTitle={techniqueMeta.twoStringKite.title}
-    canonicalURL={techniqueMeta.twoStringKite.path}
+    title={pagesMeta.twoStringKite.title}
+    metaDescription={pagesMeta.twoStringKite.description}
+    metaTitle={pagesMeta.twoStringKite.title}
+    canonicalURL={pagesMeta.twoStringKite.path}
     schema={schema}
 >
     <h1 class="sr-only">Two-String Kite Technique in Sudoku</h1>

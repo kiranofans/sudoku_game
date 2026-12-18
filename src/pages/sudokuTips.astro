@@ -1,7 +1,7 @@
 ---
 import AstroLayout from "../layouts/Layout.astro";
 import SudokuTipsPage from "../ReactPages/SudokuTips.tsx";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -91,10 +91,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title={techniqueMeta.tipsHub.title}
-    metaDescription={techniqueMeta.tipsHub.description}
-    metaTitle={techniqueMeta.tipsHub.title}
-    canonicalURL={techniqueMeta.tipsHub.path}
+    title={pagesMeta.tipsHub.title}
+    metaDescription={pagesMeta.tipsHub.description}
+    metaTitle={pagesMeta.tipsHub.title}
+    canonicalURL={pagesMeta.tipsHub.path}
     schema={schema}
 >
     <SudokuTipsPage client:load />

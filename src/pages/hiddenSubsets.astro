@@ -2,7 +2,7 @@
 import AstroLayout from "../layouts/Layout.astro";
 import "../styles.css";
 import HiddenSubsets from "@/ReactPages/sudokuTechniques/HiddenSubsets";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -115,10 +115,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title={techniqueMeta.hiddenSubsets.title}
-    metaDescription={techniqueMeta.hiddenSubsets.description}
-    metaTitle={techniqueMeta.hiddenSubsets.title}
-    canonicalURL={techniqueMeta.hiddenSubsets.path}
+    title={pagesMeta.hiddenSubsets.title}
+    metaDescription={pagesMeta.hiddenSubsets.description}
+    metaTitle={pagesMeta.hiddenSubsets.title}
+    canonicalURL={pagesMeta.hiddenSubsets.path}
     schema={schema}
 >
     <h1 class="sr-only">Hidden Subsets: Pairs and Triples in Sudoku</h1>

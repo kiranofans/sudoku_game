@@ -2,7 +2,7 @@
 import XWing from "../ReactPages/sudokuTechniques/XWing";
 import "../styles.css";
 import AstroLayout from "../layouts/Layout.astro";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 
 const schema = {
     "@context": "https://schema.org",
@@ -115,10 +115,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title={techniqueMeta.xWing.title}
-    metaDescription={techniqueMeta.xWing.description}
-    metaTitle={techniqueMeta.xWing.title}
-    canonicalURL={techniqueMeta.xWing.path}
+    title={pagesMeta.xWing.title}
+    metaDescription={pagesMeta.xWing.description}
+    metaTitle={pagesMeta.xWing.title}
+    canonicalURL={pagesMeta.xWing.path}
     schema={schema}
 >
     <h1 class="sr-only">X-Wing Technique in Sudoku</h1>

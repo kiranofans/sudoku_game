@@ -2,7 +2,7 @@
 import CountingPage from "@/ReactPages/sudokuTechniques/Counting";
 import AstroLayout from "../layouts/Layout.astro";
 import "../styles.css";
-import { techniqueMeta } from "@/data/techniquesMeta";
+import { pagesMeta } from "@/data/pagesMeta";
 const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -29,10 +29,10 @@ const schema = {
 ---
 
 <AstroLayout
-    title={techniqueMeta.counting.title}
-    metaDescription={techniqueMeta.counting.description}
-    metaTitle={techniqueMeta.counting.title}
-    canonicalURL={techniqueMeta.counting.path}
+    title={pagesMeta.counting.title}
+    metaDescription={pagesMeta.counting.description}
+    metaTitle={pagesMeta.counting.title}
+    canonicalURL={pagesMeta.counting.path}
     schema={schema}
 >
     <h1 class="sr-only">Counting Technique in Sudoku</h1>
