@@ -43,7 +43,10 @@ function Contact() {
                     subject: data.subject,
                     message: data.message
                 },
-                emailJsPubKey
+                {
+                    publicKey: emailJsPubKey,
+                }
+
             );
             console.log('EmailJS environment check:', {
                 publicKey: !!emailJsPubKey,
@@ -51,7 +54,7 @@ function Contact() {
                 templateID: !!emailJsTemplateID,
                 mode: import.meta.env.MODE,
             });
-            console.log("SUCESS!", response, response);
+            console.log("SUCESS!" + emailJsPubKey + " " + emailJsServiceID + " " + emailJsTemplateID, response, response);
             setMessageStatus('Your message has been sent successfully. Thank you!');
             alert("Email sent successfully");
             form.reset();
