@@ -23,6 +23,14 @@ function ChangeLog({ }) {
                             items={issues} />
                         <Timeline>
                             <ChangelogEntry
+                                date={'2026-12-18'}
+                                version={'v1.0.1'}
+                                title={'Minor Improvements & Bug Fixes'}
+                                items={[
+                                    <>Updated  <a href="/about">About</a> and <a href="/contact">Contact</a> page.</>
+                                ]}
+                            />
+                            <ChangelogEntry
                                 date={'2026-12-13'}
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}

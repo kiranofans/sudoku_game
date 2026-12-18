@@ -26,6 +26,7 @@ pnpm-debug.log*
 .env.development
 .env.production
 .env.*.local
+!.env.example
 
 # ----------------------
 # Cache folders
