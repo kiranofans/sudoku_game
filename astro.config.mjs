@@ -16,6 +16,7 @@ export default defineConfig({
     build: {
         assets: 'assets',
     },
+    trailingSlash: 'always',
     vite: {
         plugins: [tailwindcss()],
         resolve: {
