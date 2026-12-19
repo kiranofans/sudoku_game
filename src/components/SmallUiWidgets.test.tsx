@@ -131,7 +131,7 @@ describe('TipLinkCard', () => {
                 label="Beginner technique"
                 title="Counting"
                 description="Count candidates to narrow down placements."
-                href="/counting"
+                href="/counting/"
                 iconText="#"
             />
         );

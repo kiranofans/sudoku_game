@@ -130,7 +130,7 @@ function SudokuTips() {
                                             label="Beginner Technique"
                                             title="Counting"
                                             description="Use the rows and columns crossing a 3×3 box to eliminate impossible positions and find where a missing digit must go."
-                                            href="/counting"
+                                            href="/counting/"
                                             iconText="Counting #"
                                         />
                                     </div>
@@ -139,7 +139,7 @@ function SudokuTips() {
                                             label="Beginner Technique"
                                             title="Hidden Single"
                                             description="Look at a row, column, or box & ask where a specific number must go, even if the cell itself could hold other candidates."
-                                            href="/hiddenSingle"
+                                            href="/hiddenSingle/"
                                             iconText="Hidden Single 🔍"
                                         />
                                     </div>
@@ -148,7 +148,7 @@ function SudokuTips() {
                                             label="Beginner Technique"
                                             title="Naked Single"
                                             description="A naked single is a cell that has only one possible digit left, after you rule out every digit already in its row, column & box."
-                                            href="/nakedSingle"
+                                            href="/nakedSingle/"
                                             iconText="Naked Single 🧩"
                                         />
                                     </div>
@@ -169,7 +169,7 @@ function SudokuTips() {
                                     <TipLinkCard label="Intermediate Technique"
                                         title="Naked Subsets"
                                         description="Naked pairs, triples, & quads are three closely related techniques that help you spot & eliminate candidates in rows, columns, & boxes."
-                                        href="/nakedSubsets"
+                                        href="/nakedSubsets/"
                                         imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for Naked=subsets"
                                     />
@@ -179,7 +179,7 @@ function SudokuTips() {
                                         label="Intermediate Technique"
                                         title="Hidden Subsets"
                                         description="A hidden subset is a group of digits that can go in only that many cells of a row, column, or box."
-                                        href="/hiddenSubsets"
+                                        href="/hiddenSubsets/"
                                         imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />
@@ -188,7 +188,7 @@ function SudokuTips() {
                                     <TipLinkCard label="Intermediate Technique"
                                         title="Pointing & Claiming"
                                         description="This Sudoku technique work on a digit that is stuck in the overlap between a box and a row or column."
-                                        href="/pointingClaiming"
+                                        href="/pointingClaiming/"
                                         imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />
@@ -197,7 +197,7 @@ function SudokuTips() {
                                     <TipLinkCard label="Intermediate Technique"
                                         title="X-Wing (Basic Fish)"
                                         description="The classic bridge between intermediate & hard puzzles."
-                                        href="/xWing"
+                                        href="/xWing/"
                                         imageSrc="/images/svg/intermediate-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                     />
@@ -234,7 +234,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Wings (XY & XYZ)"
                                         description="Upgrades the Y-Wing by giving the pivot cell three candidates instead of two, narrowing the elimination zone to cells that see all three cells."
-                                        href="/xyzWing"
+                                        href="/xyzWing/"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>
@@ -243,7 +243,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Skyscraper"
                                         description="Connects two parallel strong links (like two columns where a digit only appears twice) to eliminate candidates at the 'roof' of the pattern."
-                                        href="/skyscraper"
+                                        href="/skyscraper/"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>
@@ -252,7 +252,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Two-String Kite"
                                         description="Links a row and a column through a shared 3x3 box to force a candidate elimination where their ends meet."
-                                        href="/twoStringKite"
+                                        href="/twoStringKite/"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>
@@ -261,7 +261,7 @@ function SudokuTips() {
                                         label="Advanced Technique"
                                         title="Simple Coloring"
                                         description="Tracks a single candidate across a network of conjugate pairs (either/or links) to spot contradictions or shared eliminations."
-                                        href="/simpleColoring"
+                                        href="/simpleColoring/"
                                         imageSrc="/images/svg/advanced-tips.svg"
                                         imageAlt="Sudoku grid with a row and column highlighted for cross-hatching" />
                                 </div>
