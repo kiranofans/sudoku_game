@@ -131,7 +131,8 @@ function SudokuTips() {
                                             title="Counting"
                                             description="Use the rows and columns crossing a 3×3 box to eliminate impossible positions and find where a missing digit must go."
                                             href="/counting/"
-                                            iconText="Counting #"
+                                            imageSrc="/images/svg/beginner-tips.svg"
+                                            imageAlt="Sudoku grid with a row and column highlighted for counting"
                                         />
                                     </div>
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
@@ -140,7 +141,8 @@ function SudokuTips() {
                                             title="Hidden Single"
                                             description="Look at a row, column, or box & ask where a specific number must go, even if the cell itself could hold other candidates."
                                             href="/hiddenSingle/"
-                                            iconText="Hidden Single 🔍"
+                                            imageSrc="/images/svg/beginner-tips.svg"
+                                            imageAlt="Sudoku grid with a row and column highlighted for hidden single"
                                         />
                                     </div>
                                     <div className="flex min-h-[360px] w-full max-w-[280px]">
@@ -149,7 +151,8 @@ function SudokuTips() {
                                             title="Naked Single"
                                             description="A naked single is a cell that has only one possible digit left, after you rule out every digit already in its row, column & box."
                                             href="/nakedSingle/"
-                                            iconText="Naked Single 🧩"
+                                            imageSrc="/images/svg/beginner-tips.svg"
+                                            imageAlt="Sudoku grid with a row and column highlighted for naked single"
                                         />
                                     </div>
                                 </div>
