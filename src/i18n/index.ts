@@ -1,6 +1,6 @@
+
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
 
 import en from './locales/en.json';
 import zh from './locales/zh.json';
@@ -20,36 +20,18 @@ const resources = {
   'zh-TW': { translation: zhtw }
 } as const;
 
-const isBrowser = typeof window !== 'undefined';
-
 if (!i18n.isInitialized) {
-  if (isBrowser) {
-    i18n.use(LanguageDetector);
-  }
-
   i18n
     .use(initReactI18next)
     .init({
       resources,
+      lng: 'en',
       fallbackLng: 'en',
-      // Use English during SSR prerendering to avoid hydration/browser-API issues
-      lng: isBrowser ? undefined : 'en',
       supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
       interpolation: {
-        escapeValue: false, // React already escapes values
-      },
-      detection: {
-        order: ['localStorage', 'navigator', 'htmlTag'],
-        caches: ['localStorage'],
-        lookupLocalStorage: 'i18nextLng',
+        escapeValue: false,
       },
     });
-
-  if (isBrowser) {
-    i18n.on('languageChanged', (lng) => {
-      document.documentElement.lang = lng;
-    });
-  }
 }
 
 export default i18n;

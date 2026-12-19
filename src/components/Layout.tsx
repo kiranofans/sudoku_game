@@ -1,3 +1,4 @@
+import i18n, { SUPPORTED_LANGUAGES } from '../i18n';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import packageJson from '../../package.json';
@@ -42,6 +43,36 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
     checkMobilePortrait();
     window.addEventListener('resize', checkMobilePortrait);
     return () => window.removeEventListener('resize', checkMobilePortrait);
+  }, []);
+
+  // Restore saved language after initial hydration
+  useEffect(() => {
+    const supportedLanguages = SUPPORTED_LANGUAGES.map(lang => lang.code);
+
+    const savedLanguage = localStorage.getItem('i18nextLng');
+
+    const handleLanguageChange = (lng: string) => {
+      if (!supportedLanguages.includes(lng as typeof supportedLanguages[number])) {
+        return;
+      }
+
+      document.documentElement.lang = lng;
+      localStorage.setItem('i18nextLng', lng);
+    };
+
+    // Save language whenever the user changes it
+    i18n.on('languageChanged', handleLanguageChange);
+
+    // Restore previously selected language
+    if (savedLanguage && supportedLanguages.includes(savedLanguage as typeof supportedLanguages[number])) {
+      void i18n.changeLanguage(savedLanguage);
+    } else {
+      document.documentElement.lang = 'en';
+    }
+
+    return () => {
+      i18n.off('languageChanged', handleLanguageChange);
+    };
   }, []);
 
   const { t } = useTranslation();
