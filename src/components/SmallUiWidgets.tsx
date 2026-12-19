@@ -47,7 +47,6 @@ export function SudokuVariantsWidget({
     const availableVariations = Object.values(sudokuVariations).filter((variation) => variation.id !== currentVariant);
     const { t } = useTranslation();
 
-
     return (
         <>
             <div className={isSidebar ? 'flex w-full flex-col gap-3' : 'mt-4 flex snap-x gap-4 overflow-x-auto pb-3'}>
@@ -181,25 +180,77 @@ export interface DailyPuzzleWidgetProps {
     variant?: SudokuVariantId;
     completedPuzzles?: CompletedDailyPuzzle[];
     onDateSelect?: (date: Date) => void;
+
+    /** Local YYYY-MM-DD key computed on the server (or caller) for initial render */
+    initDateKey?: string;
+}
+
+function parseLocalDateKey(dateKey: string): Date {
+    const [year, month, day] = dateKey.split("-").map(Number);
+    return new Date(year, (month || 1) - 1, day || 1);
+}
+
+const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+function normalizeDateKey(dateKey?: string): string | undefined {
+    if (!dateKey || !DATE_KEY_RE.test(dateKey)) return undefined;
+    const parsed = parseLocalDateKey(dateKey);
+    return Number.isNaN(parsed.getTime()) ? undefined : dateKey;
 }
 
 export function DailyPuzzleWidget({
     variant = 'classic',
     completedPuzzles = [],
     onDateSelect,
+    initDateKey,
 }: DailyPuzzleWidgetProps) {
     const { t } = useTranslation();
-    const [selectedDate, setSelectedDate] = useState(() => new Date());
-    const today = new Date();
-    const todayKey = getLocalDateKey(today);
-    const selectedDateKey = getLocalDateKey(selectedDate);
-    const weekStart = new Date(selectedDate);
-    weekStart.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7));
-    const weekDates = Array.from({ length: 7 }, (_, index) => {
-        const date = new Date(weekStart);
-        date.setDate(weekStart.getDate() + index);
-        return date;
-    });
+    const validInitKey = normalizeDateKey(initDateKey);
+
+    // Track "today" as a key so SSR and first client hydration match.
+    // If initDateKey isn't provided, start undefined until mounted on the client.
+    const [todayKey, setTodayKey] = useState<string | undefined>(validInitKey);
+
+    // Keep selectedDateKey as a string (or derive from validInitKey) instead of calling new Date() in SSR.
+    const [selectedDateKey, setSelectedDateKey] = useState<string | undefined>(validInitKey);
+
+    useEffect(() => {
+        const clientTodayKey = getLocalDateKey(new Date());
+        setTodayKey(clientTodayKey);
+        setSelectedDateKey((prev) => prev ?? clientTodayKey);
+    }, []);
+
+    // If a parent later supplies/updates initDateKey while still uninitialized, adopt it.
+    useEffect(() => {
+        if (!validInitKey) return;
+        setTodayKey((prev) => prev ?? validInitKey);
+        setSelectedDateKey((prev) => prev ?? validInitKey);
+    }, [validInitKey]);
+
+    const activeDateKey = selectedDateKey ?? validInitKey;
+    const selectedDate = activeDateKey ? parseLocalDateKey(activeDateKey) : undefined;
+
+    const weekDates = selectedDate
+        ? (() => {
+            const weekStart = new Date(selectedDate);
+            weekStart.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7));
+            return Array.from({ length: 7 }, (_, index) => {
+                const date = new Date(weekStart);
+                date.setDate(weekStart.getDate() + index);
+                return date;
+            });
+        })()
+        : [];
+
+    // const today = new Date();
+    // const todayKey = getLocalDateKey(today);
+    // const selectedDateKey = getLocalDateKey(selectedDate);
+    // const weekStart = new Date(selectedDate);
+    // weekStart.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7));
+    // const weekDates = Array.from({ length: 7 }, (_, index) => {
+    //     const date = new Date(weekStart);
+    //     date.setDate(weekStart.getDate() + index);
+    //     return date;
+    // });
     const completedPuzzlesByDate = new Map(
         completedPuzzles
             .filter((puzzle) => puzzle.variant === variant)
@@ -207,6 +258,7 @@ export function DailyPuzzleWidget({
     );
     const weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 
+    const locale = i18n.language || 'en';
     //Use the browsers system timezoneand date time translation; no need to specific timezone unless needed
     const weekdayLabels = Array.from({ length: 7 }, (_, i) =>
         new Intl.DateTimeFormat(i18n.language, { weekday: 'short', })
@@ -214,22 +266,21 @@ export function DailyPuzzleWidget({
     );
 
     //
-    const monthLabel = selectedDate.toLocaleDateString(i18n.language, {
-        month: 'long',
-        year: 'numeric',
-    });
-    const shortMonthLabel = selectedDate.toLocaleDateString(i18n.language, {
-        month: 'short',
-        year: 'numeric',
-    });
+    const monthLabel = selectedDate
+        ? selectedDate.toLocaleDateString(locale, { month: 'long', year: 'numeric' })
+        : '';
+    const shortMonthLabel = selectedDate
+        ? selectedDate.toLocaleDateString(locale, { month: 'short', year: 'numeric' })
+        : '';
 
     function selectDate(date: Date) {
         const nextDate = new Date(date);
-        setSelectedDate(nextDate);
-        onDateSelect?.(new Date(nextDate));
+        setSelectedDateKey(getLocalDateKey(nextDate));
+        onDateSelect?.(nextDate);
     }
 
     function changeWeek(offset: number) {
+        if (!selectedDate) return;
         const nextDate = new Date(selectedDate);
         nextDate.setDate(selectedDate.getDate() + offset * 7);
         selectDate(nextDate);
@@ -274,8 +325,8 @@ export function DailyPuzzleWidget({
                 {weekDates.map((date, index) => {
                     const dateKey = getLocalDateKey(date);
                     const isSelected = dateKey === selectedDateKey;
-                    const isToday = dateKey === todayKey;
-                    const isFuture = dateKey > todayKey;
+                    const isToday = todayKey !== undefined && dateKey === todayKey;
+                    const isFuture = todayKey !== undefined && dateKey > todayKey;
                     const isHighlighted = isSelected || isToday;
                     const completion = isFuture ? undefined : completedPuzzlesByDate.get(dateKey);
                     const isCompleted = completion !== undefined;
@@ -1117,28 +1168,6 @@ export function DigitMap({ digit, focus, others = [], eliminated = [], box, line
                 >
                     {digit}
                 </text>
-            ))}
-
-            {colorA.map(([r, c]) => (
-                <rect
-                    key={`color-a-${r}-${c}`}
-                    x={(c - 1) * CELL}
-                    y={(r - 1) * CELL}
-                    width={CELL}
-                    height={CELL}
-                    className="fill-sky-200 dark:fill-sky-800/70"
-                />
-            ))}
-
-            {colorB.map(([r, c]) => (
-                <rect
-                    key={`color-b-${r}-${c}`}
-                    x={(c - 1) * CELL}
-                    y={(r - 1) * CELL}
-                    width={CELL}
-                    height={CELL}
-                    className="fill-orange-200 dark:fill-orange-800/70"
-                />
             ))}
 
             {eliminated.map(([r, c]) => (
