@@ -281,7 +281,7 @@ function Contact() {
                                         Sudoku Guide
                                     </a>
 
-                                    <a href="/sudokuTips"
+                                    <a href="/sudokuTips/"
                                         className="text-sky-600 dark:text-sky-400 hover:underline">
                                         Sudoku Tips
                                     </a>

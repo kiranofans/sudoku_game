@@ -29,7 +29,7 @@ export default function useXsudokuGuide(): SudokuVariantGuideData {
         guideTitle: 'Diagonal Sudoku (X Sudoku) Guide',
         guideDescription:
             'X Sudoku uses the familiar 9×9 Sudoku grid with one extra rule: each of its two long diagonals must also contain every digit from 1 to 9 exactly once.',
-        href: '/sudokuVariants',
+        href: '/sudokuVariants/',
         sections: [
             {
                 title: 'The X Sudoku Rules',

@@ -119,12 +119,12 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
           </div>
 
           <div className='controls-row'>
-            <a href="/sudokuTips" className={`header-nav-item desktop-only-nav${currentPath === '/sudokuTips' ? ' active' : ''}`}>{t('nav.tips')}</a>
+            <a href="/sudokuTips/" className={`header-nav-item desktop-only-nav${currentPath === '/sudokuTips/' ? ' active' : ''}`}>{t('nav.tips')}</a>
             <span className="header-nav-separator desktop-only-nav">|</span>
 
-            <a href="/about" className={`header-nav-item desktop-only-nav${currentPath === '/about' ? ' active' : ''}`}>{t('nav.about')}</a>
+            <a href="/about/" className={`header-nav-item desktop-only-nav${currentPath === '/about/' ? ' active' : ''}`}>{t('nav.about')}</a>
             <span className="header-nav-separator desktop-only-nav">|</span>
-            <a href="/contact" className={`header-nav-item desktop-only-nav${currentPath === '/contact' ? ' active' : ''}`}>{t('nav.contact')}</a>
+            <a href="/contact/" className={`header-nav-item desktop-only-nav${currentPath === '/contact/' ? ' active' : ''}`}>{t('nav.contact')}</a>
 
             <div className='flex items-center sx:gap-0.5 md:gap-1 sm:gap-1'>
               {headerContent}
@@ -144,12 +144,12 @@ const Layout: React.FC<LayoutProps> = ({ children, headerContent, mobileScore, i
             <span>&copy; {currentYear} sudokuplays.com v{packageJson.version} | {t("footer.rights")}</span>
           </div>
           <div className="footer-links">
-            <a href="/privacyPolicy" className="footer-btn">{t('footer.privacyPolicy')}</a>
-            <a href="/termsAndConditions" className="footer-btn">{t('footer.termsAndConditions')}</a>
-            <a href="/faq" className="footer-btn" style={{ textDecoration: 'none' }}>{t('footer.faq')}</a>
-            <a href="/detailedGuide" className="footer-btn" style={{ textDecoration: "none" }}>{t("footer.howItWorks")}</a>
-            <a href='/about' className='footer-btn' style={{ textDecoration: "none" }}>{t('footer.about')}</a>
-            <a href='/contact' className='footer-btn' style={{ textDecoration: "none" }}>{t('footer.contact')}</a>
+            <a href="/privacyPolicy/" className="footer-btn">{t('footer.privacyPolicy')}</a>
+            <a href="/termsAndConditions/" className="footer-btn">{t('footer.termsAndConditions')}</a>
+            <a href="/faq/" className="footer-btn" style={{ textDecoration: 'none' }}>{t('footer.faq')}</a>
+            <a href="/detailedGuide/" className="footer-btn" style={{ textDecoration: "none" }}>{t("footer.howItWorks")}</a>
+            <a href='/about/' className='footer-btn' style={{ textDecoration: "none" }}>{t('footer.about')}</a>
+            <a href='/contact/' className='footer-btn' style={{ textDecoration: "none" }}>{t('footer.contact')}</a>
 
           </div>
           <div className="social-links">

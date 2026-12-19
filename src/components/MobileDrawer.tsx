@@ -49,7 +49,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
             Play Game
           </a>
           <a
-            href="/sudokuTips"
+            href="/sudokuTips/"
             className="p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-200"
             onClick={onClose}
           >

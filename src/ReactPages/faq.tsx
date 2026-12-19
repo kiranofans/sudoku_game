@@ -146,7 +146,7 @@ function faq() {
 
                                 ) : index === 6 ? (
                                     <span>
-                                        You can improve Sudoku skill by playing regularly and learning strategies from the <a href="/sudokuTips" className="underline hover:text-blue-500">Tips page</a>, like scanning and pencil marks.
+                                        You can improve Sudoku skill by playing regularly and learning strategies from the <a href="/sudokuTips/" className="underline hover:text-blue-500">Tips page</a>, like scanning and pencil marks.
                                     </span>
                                 ) : (
                                     faq.answer

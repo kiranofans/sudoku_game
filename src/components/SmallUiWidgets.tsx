@@ -21,7 +21,7 @@ export const sudokuVariations = {
         id: 'x-sudoku',
         titleKey: 'variations.xSudoku.title',
         descriptionKey: 'variations.xSudoku.description',
-        href: '/sudokuVariants',
+        href: '/sudokuVariants/',
         guideTitleKey: 'variations.xSudoku.guideTitle',
         guideDescriptionKey: 'variations.xSudoku.guideDescription',
     },

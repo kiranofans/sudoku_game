@@ -27,7 +27,7 @@ function ChangeLog({ }) {
                                 version={'v1.0.1'}
                                 title={'Minor Improvements & Bug Fixes'}
                                 items={[
-                                    <>Updated  <a href="/about">About</a> and <a href="/contact">Contact</a> page.</>
+                                    <>Updated  <a href="/about/">About</a> and <a href="/contact/">Contact</a> page.</>
                                 ]}
                             />
                             <ChangelogEntry
@@ -35,9 +35,9 @@ function ChangeLog({ }) {
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}
                                 items={[
-                                    <>Added Intermediate technique <a href="/xWing">X Wing</a>, and advanced technique <a href='/xyzWing'>Wings (XY & XYZ)</a>, <a href='/skyscraper'>Skyscraper</a>, <a href='/twoStringKite'>Two-String Kite</a>, and <a href='/simpleColoring'>Simple Coloring</a> pages.</>,
-                                    <>Modified <a href='/sudokuTips'>Tips</a> page and relavant widgets' UI layout.</>,
-                                    <>Fixed <a href="/nakedSubsets">Naked Subsets</a> page path issue on this What's new page.</>
+                                    <>Added Intermediate technique <a href="/xWing/">X Wing</a>, and advanced technique <a href='/xyzWing/'>Wings (XY & XYZ)</a>, <a href='/skyscraper/'>Skyscraper</a>, <a href='/twoStringKite/'>Two-String Kite</a>, and <a href='/simpleColoring/'>Simple Coloring</a> pages.</>,
+                                    <>Modified <a href='/sudokuTips/'>Tips</a> page and relavant widgets' UI layout.</>,
+                                    <>Fixed <a href="/nakedSubsets/">Naked Subsets</a> page path issue on this What's new page.</>
                                 ]}
                             />
                             <ChangelogEntry
@@ -45,8 +45,8 @@ function ChangeLog({ }) {
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}
                                 items={[
-                                    <>Added <a href="/nakedSubsets">Naked Subsets</a>, <a href='/hiddenSubsets'>Hidden Subsets</a>, and <a href='/pointingClaiming'>Poiting & Claiming</a> technique pages for intermediate level.</>,
-                                    <>Modified <a href='/sudokuTips'>Tips</a> page and relavant widgets' UI layout.</>
+                                    <>Added <a href="/nakedSubsets/">Naked Subsets</a>, <a href='/hiddenSubsets/'>Hidden Subsets</a>, and <a href='/pointingClaiming/'>Poiting & Claiming</a> technique pages for intermediate level.</>,
+                                    <>Modified <a href='/sudokuTips/'>Tips</a> page and relavant widgets' UI layout.</>
                                 ]}
                             />
                             <ChangelogEntry
@@ -54,9 +54,9 @@ function ChangeLog({ }) {
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}
                                 items={[
-                                    <>Added <a href="/hiddenSingle">Hidden Single</a> and <a href='/nakedSingle'>Naked Single</a> technique pages for beginners.</>,
-                                    <>Changed <a href="/counting">Counting</a> page title to "Counting / Full House".</>,
-                                    <>Modified <a href='/sudokuTips'>Tips</a> page and relavant widgets' UI layout.</>
+                                    <>Added <a href="/hiddenSingle/">Hidden Single</a> and <a href='/nakedSingle/'>Naked Single</a> technique pages for beginners.</>,
+                                    <>Changed <a href="/counting/">Counting</a> page title to "Counting / Full House".</>,
+                                    <>Modified <a href='/sudokuTips/'>Tips</a> page and relavant widgets' UI layout.</>
                                 ]}
                             />
                             <ChangelogEntry
@@ -64,8 +64,8 @@ function ChangeLog({ }) {
                                 version={'v1.0.1'}
                                 title={'Improvements & Features'}
                                 items={[
-                                    <>Added <a href="/crossHatching">Cross-Hatching</a> and <a href='/counting'>Counting</a> technique pages for beginners.</>,
-                                    <>Modified <a href='/sudokuTips'>Tips</a> page UI layout.</>
+                                    <>Added <a href="/crossHatching/">Cross-Hatching</a> and <a href='/counting/'>Counting</a> technique pages for beginners.</>,
+                                    <>Modified <a href='/sudokuTips/'>Tips</a> page UI layout.</>
 
                                 ]}
                             />
@@ -85,7 +85,7 @@ function ChangeLog({ }) {
                                 title={'Improvement & Feature'}
                                 items={[
                                     <>Added Sudoku Variants section in <a href="/">Home</a> page's side content.</>,
-                                    <>Added a new <a href="/sudokuVariants">Sudoku Variant</a> game page to play other Sudoku games.</>,
+                                    <>Added a new <a href="/sudokuVariants/">Sudoku Variant</a> game page to play other Sudoku games.</>,
                                     <>Also added detailed play guide for each Sudoku game in the Sudoku Variant game page.</>
                                 ]}
                             />
@@ -96,7 +96,7 @@ function ChangeLog({ }) {
                                 items={[
                                     <>Tried to change the site's logo which may be subjected to change later.</>,
                                     <>Removed Umami analytics, and replaced with Google Analytics.</>,
-                                    <>Roughly updated the <a href="/privacyPolicy">Privacy Policy</a> and <a href="/termsAndConditions">Terms And Conditions</a> pages.</>
+                                    <>Roughly updated the <a href="/privacyPolicy/">Privacy Policy</a> and <a href="/termsAndConditions/">Terms And Conditions</a> pages.</>
                                 ]}
                             />
                             <ChangelogEntry
@@ -115,7 +115,7 @@ function ChangeLog({ }) {
                                 version={'v1.0.0'}
                                 title={'Improvement'}
                                 items={[
-                                    <>Updated & modified <a href="/privacyPolicy">Privacy Policy</a> and <a href="/termsAndConditions">Terms & Conditions</a>.</>,
+                                    <>Updated & modified <a href="/privacyPolicy/">Privacy Policy</a> and <a href="/termsAndConditions/">Terms & Conditions</a>.</>,
                                     <>Making the in page navigation menu auto scrolling/jumping to remaining items and applied it to Privacy Policy & Terms & Conditions pages.</>,
                                 ]} />
                             <ChangelogEntry
@@ -154,7 +154,7 @@ function ChangeLog({ }) {
                                 version="v1.0.0"
                                 title="Improvements & Features"
                                 items={[
-                                    <>Added new Game Difficulties section to <a href="\detailedGuide">How SudokuPlays Works?</a> page</>,
+                                    <>Added new Game Difficulties section to <a href="/detailedGuide/">How SudokuPlays Works?</a> page</>,
                                     <>Added brief & concise introduction below the help page title, and moved old sentence to the Objective section</>
                                 ]}
                             />
@@ -172,10 +172,10 @@ function ChangeLog({ }) {
                                 date="2026-09-1"
                                 version="v1.0.0" title="Improvements & Bugs"
                                 items={[
-                                    <>Roughly finished the <a href="\detailedGuide">How SudokuPlays Works</a> page, and added share boxes to the page.</>,
+                                    <>Roughly finished the <a href="/detailedGuide/">How SudokuPlays Works</a> page, and added share boxes to the page.</>,
                                     <>Fixed the script type warning of astro and building errors.</>,
                                     <>Modified Known Issues box colors in dark theme mod, and wording.</>,
-                                    <>Modified <a href="\sudokuTips">Tips</a> page's wording and internally linked to How SudokuPlays Works page.</>
+                                    <>Modified <a href="/sudokuTips/">Tips</a> page's wording and internally linked to How SudokuPlays Works page.</>
                                 ]}
                             />
                             <ChangelogEntry
@@ -230,7 +230,7 @@ function ChangeLog({ }) {
                                 version="1.0.0"
                                 title="Improvements"
                                 items={[
-                                    <>Updated the <a href="/termsAndConditions">Terms & Conditions</a> page and checked typo.</>
+                                    <>Updated the <a href="/termsAndConditions/">Terms & Conditions</a> page and checked typo.</>
                                 ]}
                             />
                             <ChangelogEntry
@@ -238,8 +238,8 @@ function ChangeLog({ }) {
                                 version="1.0.0"
                                 title="Improvements"
                                 items={[
-                                    <>Updated <a href="/about">About</a>, <a href="/sudokuTips">Tips</a>, and <a href="/faq">FAQ</a> Pages.</>,
-                                    <>Updated the <a href="/privacyPolicy">Privacy Policy</a>.</>,
+                                    <>Updated <a href="/about/">About</a>, <a href="/sudokuTips/">Tips</a>, and <a href="/faq/">FAQ</a> Pages.</>,
+                                    <>Updated the <a href="/privacyPolicy/">Privacy Policy</a>.</>,
                                 ]}
                             />
                             <ChangelogEntry
@@ -273,7 +273,7 @@ function ChangeLog({ }) {
                                 version="1.0.0"
                                 title="Improvements & Features"
                                 items={[
-                                    <>Updated <a href="https://sudokuplays.com/changeLog">What's New?</a> page</>,
+                                    <>Updated <a href="/changeLog/">What's New?</a> page</>,
                                     <>Updated the Terms & Conditions.</>,
                                     <>Changed the color of timer controll button for dark theme.</>,
                                     <>Updated instructions modal for better understanding of the game.</>,
@@ -320,7 +320,7 @@ function ChangeLog({ }) {
                                         Revised the final score calculation to deduct the product of total time used and the difficulty multiplier from the base score.
                                     </>,
                                     <>
-                                        Updated <a href="https://sudokuplays.com/privacyPolicy">Privacy Policy</a> for regional compliance.
+                                        Updated <a href="/privacyPolicy/">Privacy Policy</a> for regional compliance.
                                     </>
 
                                 ]}
@@ -330,7 +330,7 @@ function ChangeLog({ }) {
                                 version="1.0.0"
                                 title="Improvements & New Features"
                                 items={[
-                                    <>Improved <a href="https://sudokuplays.com/contact">Contact</a> page by replacing the old design with a working emil contact form,
+                                    <>Improved <a href="/contact/">Contact</a> page by replacing the old design with a working emil contact form,
                                         enabling users to send messages directly to the site owner via EmailJS integration.
                                     </>,
                                 ]
@@ -355,13 +355,13 @@ function ChangeLog({ }) {
                                     <> Added a play/pause button for the countdown timer, allowing players to pause and resume gameplay anytime for a more relaxed and enjoyable experience.
                                         To try the new feature, go to homepage by clicking <a href="/" className="underline hover:text-blue-500">here</a>.
                                     </>,
-                                    <> Added a <a href="/changeLog" className="underline hover:text-blue-500">What's New?</a> page that displays version updates and changelogs to help players clearly understand what has been added, improved, or fixed over time. This ensures users are never confused after updates and can easily track the evolution of the game.
+                                    <> Added a <a href="/changeLog/" className="underline hover:text-blue-500">What's New?</a> page that displays version updates and changelogs to help players clearly understand what has been added, improved, or fixed over time. This ensures users are never confused after updates and can easily track the evolution of the game.
 
                                         <br /><br />
 
                                         Since this project is developed by a very small team (primarily a solo developer with occasional AI assistance), the changelog also serves as a transparent development log that shows continuous progress, even when updates are incremental or behind-the-scenes.
                                     </>,
-                                    <>Added <a href="/sudokuTips" className="underline hover:text-blue-500">Tips</a>, <a href="/faq" className="underline hover:text-blue-500">FAQ</a>, and <a href="/about" className="underline hover:text-blue-500">About</a> pages to help players learn Sudoku more easily, improve their skills over time, and learn more about this site. </>
+                                    <>Added <a href="/sudokuTips/" className="underline hover:text-blue-500">Tips</a>, <a href="/faq/" className="underline hover:text-blue-500">FAQ</a>, and <a href="/about/" className="underline hover:text-blue-500">About</a> pages to help players learn Sudoku more easily, improve their skills over time, and learn more about this site. </>
                                 ]}
                             />
                         </Timeline >

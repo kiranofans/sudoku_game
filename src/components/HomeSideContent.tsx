@@ -62,7 +62,7 @@ export const HomeSideContent: React.FC = () => {
                     </p>
                     <ArrowLinkButtonUI
                         label={t("homePageRightColumn.tipsLink")}
-                        href="/sudokuTips"
+                        href="/sudokuTips/"
                     />
                 </section>
             </div>

@@ -37,7 +37,7 @@ export default function NakedSubsets() {
                         intro="A naked subset is a group of two, three, or four cells in one row, column, or box that together use only that many different candidates. Those digits must fill those cells, so you can remove them from every other cell in the unit."
                         breadcrumbs={[
                             { label: "Home", href: '/' },
-                            { label: "Sudoku Tips", href: '/sudokuTips#beginner' },
+                            { label: "Sudoku Tips", href: '/sudokuTips/#beginner' },
                             { label: "Naked Subsets", href: '/nakedSubsets' },
                         ]}
                         sections={{
