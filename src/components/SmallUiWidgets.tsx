@@ -520,7 +520,7 @@ function KnownIssuesBox({
 
                                 <span className="my-2 text-xs line-clamp-1">
                                     {t("knownIssueBox.forMore")}{' '}
-                                    <a href="/changeLog">{t('nav.whatsNew')}</a>
+                                    <a href="/changeLog/">{t('nav.whatsNew')}</a>
                                 </span>
                             </>
                         )}
