@@ -672,7 +672,7 @@ export default function OutlinedCard({ icon, title, href, children,
                             {title}
                         </span>
                     )}
-                    <p className="dark:text-[#8b97a8] text-sm leading-relaxed">{body}</p>
+                    <div className="dark:text-[#8b97a8] text-sm leading-relaxed">{body}</div>
 
                     {/* Optional callout(s), the small nested gray card */}
                     {callout.length > 0 && (

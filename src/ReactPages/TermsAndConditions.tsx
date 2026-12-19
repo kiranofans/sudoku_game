@@ -81,177 +81,176 @@ function TermsAndConditions() {
 
                         <section id="regional-compliance" ref={(el) => { sectionRefs.current['regional-compliance'] = el; }} className="scroll-mt-24">
                             <h3 style={{ borderBottom: '1px solid var(--divider-color)', paddingBottom: '5px', marginTop: '1.5rem' }}>Regional Compliance</h3>
-                            <h4>
-                                <ListUi
-                                    isOrdered={true}
-                                    subSectionTitle='Canadian Privacy Compliance'
-                                    supplementalText='Compliance with Canadian Privacy Standards'
-                                    items={[
 
-                                    ]}
-                                />
-                                <ol className='list-decimal'>
-                                    <li style={{ marginBottom: '1rem' }}>
-                                        <strong className='text-sm'>
-                                            Canadian Privacy Compliance (BC PIPA & PIPEDA & Quebec Law 25)</strong>
-                                        <div><p className='mb-1 mt-2 text-sm'>
-                                            <b>Compliance with Canadian Privacy Standards</b></p>
-                                            <p>
-                                                This Service is governed by the laws of British Columbia and Canada. We also adhere to Quebec's
-                                                <b> Act respecting the protection of personal information in the private sector (Law 25). </b>
-                                                <ul className='md:list-disc ml-5 space-y-1 mt-2 text-sm'>
-                                                    <li>
-                                                        <b>Designated Privacy Officer: </b>
-                                                        In compliance with Law 25 and BC PIPA, we have appointed a Privacy Officer.
-                                                        For all data inquiries or to exercise your rights, contact: <b>Privacy Officer</b> at <a href="mailto:sitehelp.chat@gmail.com">sitehelp.chat@gmail.com</a>.
-                                                    </li>
-                                                    <li>
-                                                        <b>Analytics: </b>
-                                                        Google Analytics loads when you visit the Website and is not gated by an on-site consent prompt.
-                                                        It may use cookies or similar technologies as described in our Privacy Policy.
-                                                    </li>
-                                                    <li>
-                                                        <b>Analytics, Third-Party Advertising & Cookies: </b>
-                                                        <ol type="1" className='list-decimal space-y-2 ml-5 mt-1 text-sm'>
-                                                            <li>
-                                                                <b>Google Analytics (Current)</b>
-                                                                <p>We use Google Analytics to understand Website traffic and usage. Depending on our configuration, it may process page views, interactions, referring pages, browser and device information, and approximate location. It may use cookies or similar technologies. See our Privacy Policy for details.</p>
-                                                            </li>
-                                                            <li>
-                                                                <b>Future Advertising and Third-Party Cookies</b>
-                                                                <p>
-                                                                    Currently, SudokuPlays operates as an ad-free experience and does not deploy third-party advertising cookies. However, to support the ongoing maintenance and development of this free Service, we reserve the right to enable third-party advertising (such as Google AdSense) in the future.
-                                                                </p>
-                                                                <p className='mt-1'>
-                                                                    When active, these third-party vendors use cookies to serve advertisements based on your prior visits to this or other websites. If and when these services are enabled,
-                                                                    you may opt out of personalized advertising at any time by visiting <a href='https://www.google.com/search?q=https://www.google.com/settings/ads'>Google Ads Settings </a>
-                                                                    or <a href="https://optout.aboutads.info/?locale=en-CA" target="_blank" rel="noopener noreferrer">
-                                                                        www.aboutads.info</a>.
-                                                                </p>
-                                                            </li>
-                                                        </ol>
-                                                    </li>
-                                                    <li>
-                                                        <b>Data Portability & Erasure: </b>
-                                                        Residents of Quebec and Canada have the right to request a digital copy of their processed personal information in a structured,
-                                                        commonly used technological format. You may also request the deletion of your data;
-                                                        as we do not host user accounts, this is typically achieved by clearing your browser's LocalStorage and cache.                                            </li>
-                                                </ul>
-                                            </p>
-                                        </div>
-                                    </li>
-                                    <li style={{ marginBottom: '1rem' }}>
-                                        <b className='text-sm'>
-                                            California Consumer Privacy Act (CCPA/CPRA) - "LA Law"
-                                        </b>
+                            <ListUi
+                                isOrdered={true}
+                                subSectionTitle='Canadian Privacy Compliance'
+                                supplementalText='Compliance with Canadian Privacy Standards'
+                                items={[
+
+                                ]}
+                            />
+                            <ol className='list-decimal'>
+                                <li style={{ marginBottom: '1rem' }}>
+                                    <strong className='text-sm'>
+                                        Canadian Privacy Compliance (BC PIPA & PIPEDA & Quebec Law 25)</strong>
+                                    <div><p className='mb-1 mt-2 text-sm'>
+                                        <b>Compliance with Canadian Privacy Standards</b></p>
                                         <div>
-                                            <p className='mb-1 mt-2 text-sm'>
-                                                <b>California Resident Notice at Collection and Privacy Rights</b>
-                                            </p>
-                                            Under the California Consumer Privacy Act (CCPA), as amended by the California Privacy Rights Act (CPRA),
-                                            California residents have specific rights regarding their "Personal Information."
+                                            This Service is governed by the laws of British Columbia and Canada. We also adhere to Quebec's
+                                            <b> Act respecting the protection of personal information in the private sector (Law 25). </b>
+                                            <ul className='md:list-disc ml-5 space-y-1 mt-2 text-sm'>
+                                                <li>
+                                                    <b>Designated Privacy Officer: </b>
+                                                    In compliance with Law 25 and BC PIPA, we have appointed a Privacy Officer.
+                                                    For all data inquiries or to exercise your rights, contact: <b>Privacy Officer</b> at <a href="mailto:sitehelp.chat@gmail.com">sitehelp.chat@gmail.com</a>.
+                                                </li>
+                                                <li>
+                                                    <b>Analytics: </b>
+                                                    Google Analytics loads when you visit the Website and is not gated by an on-site consent prompt.
+                                                    It may use cookies or similar technologies as described in our Privacy Policy.
+                                                </li>
+                                                <li>
+                                                    <b>Analytics, Third-Party Advertising & Cookies: </b>
+                                                    <ol type="1" className='list-decimal space-y-2 ml-5 mt-1 text-sm'>
+                                                        <li>
+                                                            <b>Google Analytics (Current)</b>
+                                                            <p>We use Google Analytics to understand Website traffic and usage. Depending on our configuration, it may process page views, interactions, referring pages, browser and device information, and approximate location. It may use cookies or similar technologies. See our Privacy Policy for details.</p>
+                                                        </li>
+                                                        <li>
+                                                            <b>Future Advertising and Third-Party Cookies</b>
+                                                            <p>
+                                                                Currently, SudokuPlays operates as an ad-free experience and does not deploy third-party advertising cookies. However, to support the ongoing maintenance and development of this free Service, we reserve the right to enable third-party advertising (such as Google AdSense) in the future.
+                                                            </p>
+                                                            <p className='mt-1'>
+                                                                When active, these third-party vendors use cookies to serve advertisements based on your prior visits to this or other websites. If and when these services are enabled,
+                                                                you may opt out of personalized advertising at any time by visiting <a href='https://www.google.com/search?q=https://www.google.com/settings/ads'>Google Ads Settings </a>
+                                                                or <a href="https://optout.aboutads.info/?locale=en-CA" target="_blank" rel="noopener noreferrer">
+                                                                    www.aboutads.info</a>.
+                                                            </p>
+                                                        </li>
+                                                    </ol>
+                                                </li>
+                                                <li>
+                                                    <b>Data Portability & Erasure: </b>
+                                                    Residents of Quebec and Canada have the right to request a digital copy of their processed personal information in a structured,
+                                                    commonly used technological format. You may also request the deletion of your data;
+                                                    as we do not host user accounts, this is typically achieved by clearing your browser's LocalStorage and cache.                                            </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li style={{ marginBottom: '1rem' }}>
+                                    <b className='text-sm'>
+                                        California Consumer Privacy Act (CCPA/CPRA) - "LA Law"
+                                    </b>
+                                    <div>
+                                        <p className='mb-1 mt-2 text-sm'>
+                                            <b>California Resident Notice at Collection and Privacy Rights</b>
+                                        </p>
+                                        Under the California Consumer Privacy Act (CCPA), as amended by the California Privacy Rights Act (CPRA),
+                                        California residents have specific rights regarding their "Personal Information."
 
-                                            <ul className="md:list-disc ml-5 space-y-1 text-sm">
-                                                <li className='mb-1 mt-2 text-sm'>
-                                                    <b className='text-sm'>Notice at Collection: </b>
-                                                    We process technical and usage information through Google Analytics, as described in our Privacy Policy, and store gameplay information in LocalStorage. We do not collect "Sensitive Personal Information" as defined by California law.</li>
-                                                <li className='mb-1 mt-2 text-sm'>
-                                                    <b className='text-sm'>Right to Opt-Out of Sale or Sharing: </b>
-                                                    Currently, sudokuplays.com does not sell or share your personal information for monetary compensation or cross-context behavioral advertising.
-                                                    However, we reserve the right to enable third-party advertising networks (such as Google AdSense) in the future.
-                                                    When enabled, this may be classified as<b> "Sharing" for cross-context behavioral advertising</b>.
-                                                    You may opt out by visiting <a href="https://myadcenter.google.com/" className=''>Google's my Ad Center</a>.
-                                                </li>
-                                                <li className="mb-1 mt-2 text-sm">
-                                                    <b>Mandatory GPC Recognition: </b>
-                                                    In accordance with 2026 regulations, if your browser sends a GPC signal, we will treat it as a valid request to opt-out of future advertising sharing.
-                                                    Since we do not use a local consent manager for now, honoring your GPC signal is handled by our commitment to serve only non-personalized ads to users with this signal enabled.
-                                                </li>
-                                                {/* For future use when google adsense is enabled*/}
-                                                {/* <li className="mb-1 mt-2 text-sm">
+                                        <ul className="md:list-disc ml-5 space-y-1 text-sm">
+                                            <li className='mb-1 mt-2 text-sm'>
+                                                <b className='text-sm'>Notice at Collection: </b>
+                                                We process technical and usage information through Google Analytics, as described in our Privacy Policy, and store gameplay information in LocalStorage. We do not collect "Sensitive Personal Information" as defined by California law.</li>
+                                            <li className='mb-1 mt-2 text-sm'>
+                                                <b className='text-sm'>Right to Opt-Out of Sale or Sharing: </b>
+                                                Currently, sudokuplays.com does not sell or share your personal information for monetary compensation or cross-context behavioral advertising.
+                                                However, we reserve the right to enable third-party advertising networks (such as Google AdSense) in the future.
+                                                When enabled, this may be classified as<b> "Sharing" for cross-context behavioral advertising</b>.
+                                                You may opt out by visiting <a href="https://myadcenter.google.com/" className=''>Google's my Ad Center</a>.
+                                            </li>
+                                            <li className="mb-1 mt-2 text-sm">
+                                                <b>Mandatory GPC Recognition: </b>
+                                                In accordance with 2026 regulations, if your browser sends a GPC signal, we will treat it as a valid request to opt-out of future advertising sharing.
+                                                Since we do not use a local consent manager for now, honoring your GPC signal is handled by our commitment to serve only non-personalized ads to users with this signal enabled.
+                                            </li>
+                                            {/* For future use when google adsense is enabled*/}
+                                            {/* <li className="mb-1 mt-2 text-sm">
                                                     <b>Opt-Out Confirmation: </b> If you manually exercise your right to opt-out, we will provide a visible confirmation that your "Opt-Out Request has been Honored."
                                                 </li> */}
-                                                <li className="mb-1 mt-2 text-sm">
-                                                    <b>Right to Know & Delete: </b>
-                                                    You have the right to request access to the specific pieces of data we have collected about you since January 1, 2022, or request its deletion.
-                                                </li>
-                                                <li className='mb-1 mt-2 text-sm'>
-                                                    <b>Non-Discrimination: </b>
-                                                    We will not deny service, suggest different pricing,
-                                                    or degrade your game experience if you choose to exercise your privacy rights.
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </li>
-                                    <li style={{ marginBottom: '1rem' }}>
+                                            <li className="mb-1 mt-2 text-sm">
+                                                <b>Right to Know & Delete: </b>
+                                                You have the right to request access to the specific pieces of data we have collected about you since January 1, 2022, or request its deletion.
+                                            </li>
+                                            <li className='mb-1 mt-2 text-sm'>
+                                                <b>Non-Discrimination: </b>
+                                                We will not deny service, suggest different pricing,
+                                                or degrade your game experience if you choose to exercise your privacy rights.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li style={{ marginBottom: '1rem' }}>
 
-                                        <div>
-                                            <b>European Union & UK Compliance (GDPR)</b>
-                                            <p>
-                                                <b>General Data Protection Regulation (GDPR) Disclosure </b>
-                                            </p>
-                                            For users residing in the European Economic Area (EEA) or the United Kingdom,
-                                            the processing of your data is governed by the GDPR.
-                                            <ul className="md:list-disc ml-5 space-y-1 text-sm">
-                                                <li className='mb-1 mt-2 text-sm'>
-                                                    <b>Legal Basis for Processing: </b>
-                                                    We process data based on <b>Art. 6(1)(f) (Legitimate Interests)</b> for essential site security and non-invasive traffic analytics,
-                                                    and <b>Art. 6(1)(b) (Contractual Necessity)</b> for using LocalStorage to maintain your game state and verify the delivery of hints following an advertisement.                                        </li>
-                                                <li className='mb-1 mt-2 text-sm'>
-                                                    <b>Data Controller: </b>
-                                                    <a href="/">sudokuplays.com</a> acts as the Data Controller.
-                                                    Since we utilize a "static" frontend-only architecture,
-                                                    we do not store your personal data on our own servers.
-                                                </li>
-                                                <li className='mb-1 mt-2 text-sm'>
-                                                    <b>Ad Technology Partners: </b>
-                                                    To support this free service, we reserve the right to utilize Google AdSense in the future.
-                                                    <b> Currently, third-party advertising is disabled</b> for all users in the EEA and UK. When enabled,
-                                                    we will provide a method for you to manage your preferences. In the meantime, you can control how Google uses your data
-                                                    for ads across the web at <a href="https://myadcenter.google.com/" className=''>Google's my Ad Center</a>.
-                                                    {/* You can manage these partners at any time via our <b>Privacy Settings/Consent Banner</b>. */}
-                                                </li>
-                                                <li>
-                                                    <b>Data Subject Rights: </b>
-                                                    You have the right to access, rectify, or erase your data.
-                                                    Because your data is stored exclusively in your browser’s <b>LocalStorage</b>,
-                                                    you can exercise your "Right to be Forgotten" immediately and independently by clearing your browser's cache and site data.
-                                                </li>
-                                                <li className='mb-1 mt-2 text-sm'>
-                                                    <b>International Transfers: </b>
-                                                    Technical data may be processed by our partners (like Google) in the United States.
-                                                    We ensure these transfers are protected by Standard Contractual Clauses (SCCs) or other recognized adequacy frameworks.                                        </li>
-                                            </ul>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div><b className='text-sm'>Specific Disclosure: LocalStorage & Website Analytics</b>
-                                            <ul className='md:list-disc ml-5 space-y-1 text-sm'>
-                                                <li>
-                                                    <b>Web LocalStorage: </b>
-                                                    We use LocalStorage (data stored only on your device) to maintain your current game state, track high scores, and store a 24-hour "Hint Memo" for ad-reward verification and "Score History". This data is functional, remains under your control, and is never transmitted to our servers.
-                                                </li>
-                                                <li>
-                                                    <b>Cloudflare Web Analytics and Google Analytics: </b>
-                                                    We use these services to understand Website traffic, performance, and usage.
-                                                    Google Analytics may use cookies or similar technologies and may process technical and usage information as described in our Privacy Policy.
-                                                    Cloudflare states that its Web Analytics product does not use cookies or LocalStorage for analytics.
-                                                </li>
-                                                <li>
-                                                    <b>No Server-Side Tracking: </b>
-                                                    Since we do not use a backend database or server-side accounts, we do not store, sell, or rent your individual gameplay data.
-                                                </li>
-                                            </ul>
-                                            <p className='mb-1 mt-2 text-sm'>
-                                                To provide a seamless gaming experience without requiring user accounts, we utilize the following technologies:
-                                            </p>
-                                            This Service utilizes Web LocalStorage to maintain game state, high scores, and a 24-hour
-                                            "Hint Memo" for ad verification. Unlike traditional tracking cookies, this data is stored locally on your device and is not transmitted to our servers. We utilize Cloudflare Analytics for privacy-first, non-invasive traffic monitoring
-                                            which does not collect personal identifiers or track users across external websites.
-                                        </div>
-                                    </li>
-                                </ol>
-                            </h4>
+                                    <div>
+                                        <b>European Union & UK Compliance (GDPR)</b>
+                                        <p>
+                                            <b>General Data Protection Regulation (GDPR) Disclosure </b>
+                                        </p>
+                                        For users residing in the European Economic Area (EEA) or the United Kingdom,
+                                        the processing of your data is governed by the GDPR.
+                                        <ul className="md:list-disc ml-5 space-y-1 text-sm">
+                                            <li className='mb-1 mt-2 text-sm'>
+                                                <b>Legal Basis for Processing: </b>
+                                                We process data based on <b>Art. 6(1)(f) (Legitimate Interests)</b> for essential site security and non-invasive traffic analytics,
+                                                and <b>Art. 6(1)(b) (Contractual Necessity)</b> for using LocalStorage to maintain your game state and verify the delivery of hints following an advertisement.                                        </li>
+                                            <li className='mb-1 mt-2 text-sm'>
+                                                <b>Data Controller: </b>
+                                                <a href="/">sudokuplays.com</a> acts as the Data Controller.
+                                                Since we utilize a "static" frontend-only architecture,
+                                                we do not store your personal data on our own servers.
+                                            </li>
+                                            <li className='mb-1 mt-2 text-sm'>
+                                                <b>Ad Technology Partners: </b>
+                                                To support this free service, we reserve the right to utilize Google AdSense in the future.
+                                                <b> Currently, third-party advertising is disabled</b> for all users in the EEA and UK. When enabled,
+                                                we will provide a method for you to manage your preferences. In the meantime, you can control how Google uses your data
+                                                for ads across the web at <a href="https://myadcenter.google.com/" className=''>Google's my Ad Center</a>.
+                                                {/* You can manage these partners at any time via our <b>Privacy Settings/Consent Banner</b>. */}
+                                            </li>
+                                            <li>
+                                                <b>Data Subject Rights: </b>
+                                                You have the right to access, rectify, or erase your data.
+                                                Because your data is stored exclusively in your browser’s <b>LocalStorage</b>,
+                                                you can exercise your "Right to be Forgotten" immediately and independently by clearing your browser's cache and site data.
+                                            </li>
+                                            <li className='mb-1 mt-2 text-sm'>
+                                                <b>International Transfers: </b>
+                                                Technical data may be processed by our partners (like Google) in the United States.
+                                                We ensure these transfers are protected by Standard Contractual Clauses (SCCs) or other recognized adequacy frameworks.                                        </li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div><b className='text-sm'>Specific Disclosure: LocalStorage & Website Analytics</b>
+                                        <ul className='md:list-disc ml-5 space-y-1 text-sm'>
+                                            <li>
+                                                <b>Web LocalStorage: </b>
+                                                We use LocalStorage (data stored only on your device) to maintain your current game state, track high scores, and store a 24-hour "Hint Memo" for ad-reward verification and "Score History". This data is functional, remains under your control, and is never transmitted to our servers.
+                                            </li>
+                                            <li>
+                                                <b>Cloudflare Web Analytics and Google Analytics: </b>
+                                                We use these services to understand Website traffic, performance, and usage.
+                                                Google Analytics may use cookies or similar technologies and may process technical and usage information as described in our Privacy Policy.
+                                                Cloudflare states that its Web Analytics product does not use cookies or LocalStorage for analytics.
+                                            </li>
+                                            <li>
+                                                <b>No Server-Side Tracking: </b>
+                                                Since we do not use a backend database or server-side accounts, we do not store, sell, or rent your individual gameplay data.
+                                            </li>
+                                        </ul>
+                                        <p className='mb-1 mt-2 text-sm'>
+                                            To provide a seamless gaming experience without requiring user accounts, we utilize the following technologies:
+                                        </p>
+                                        This Service utilizes Web LocalStorage to maintain game state, high scores, and a 24-hour
+                                        "Hint Memo" for ad verification. Unlike traditional tracking cookies, this data is stored locally on your device and is not transmitted to our servers. We utilize Cloudflare Analytics for privacy-first, non-invasive traffic monitoring
+                                        which does not collect personal identifiers or track users across external websites.
+                                    </div>
+                                </li>
+                            </ol>
                         </section>
 
                         <section id="links-to-other-websites" ref={(el) => { sectionRefs.current['links-to-other-websites'] = el; }} className="scroll-mt-24">
