@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 export type Theme = 'light' | 'dark' | 'system';
@@ -11,49 +12,52 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    // This allows the server to finish the build without crashing.
     const [theme, setTheme] = useState<Theme>('system');
-
-    // 1. Start with a safe default for the server
     const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
+    const [themeLoaded, setThemeLoaded] = useState(false);
 
-    // 1. Initial hydration from localStorage
+    // Load saved preference after the initial render
     useEffect(() => {
-        const saved = localStorage.getItem('theme') as Theme;
-        if (saved) {
+        const saved = localStorage.getItem('theme');
+
+        if (saved === 'light' || saved === 'dark' || saved === 'system') {
             setTheme(saved);
         }
+
+        setThemeLoaded(true);
     }, []);
 
-    // 2. Apply theme changes to DOM and localStorage
+    // Apply theme after loading the saved preference
     useEffect(() => {
+        if (!themeLoaded) return;
+
+        const root = document.documentElement;
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
         const updateTheme = () => {
-            const root = window.document.documentElement;
-            let nextResolved: 'light' | 'dark';
-            
-            if (theme === 'system') {
-                nextResolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            } else {
-                nextResolved = theme as 'light' | 'dark';
-            }
+            const nextResolved: 'light' | 'dark' =
+                theme === 'system'
+                    ? (mediaQuery.matches ? 'dark' : 'light')
+                    : theme;
 
             setResolvedTheme(nextResolved);
+
             root.classList.remove('light-theme', 'dark-theme');
             root.classList.add(`${nextResolved}-theme`);
             root.style.colorScheme = nextResolved;
-            
-            localStorage.setItem('theme', theme);
         };
 
         updateTheme();
+        localStorage.setItem('theme', theme);
 
         if (theme === 'system') {
-            const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-            const listener = () => updateTheme();
-            mediaQuery.addEventListener('change', listener);
-            return () => mediaQuery.removeEventListener('change', listener);
+            mediaQuery.addEventListener('change', updateTheme);
+
+            return () => {
+                mediaQuery.removeEventListener('change', updateTheme);
+            };
         }
-    }, [theme]);
+    }, [theme, themeLoaded]);
 
     return (
         <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
@@ -64,8 +68,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
 export const useTheme = () => {
     const context = useContext(ThemeContext);
+
     if (context === undefined) {
         throw new Error('useTheme must be used within a ThemeProvider');
     }
+
     return context;
 };
