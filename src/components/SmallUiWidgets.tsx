@@ -111,7 +111,7 @@ export function SudokuVariantsWidget({
                     <p className="mb-3">{t("sudokuVariants.variantsSuodkuGuideDepict2")}<b>{t("nav.quickGuide")}</b>
                         {t("sudokuVariants.variantsSuodkuGuideDepict3")}<strong>{t(activeVariation.guideTitleKey)}</strong>{t("sudokuVariants.variantsSuodkuGuideDepict4")}
                     </p>
-                    <a href="/sudokuVariantsGuide"
+                    <a href="/sudokuVariantsGuide/"
                         className="gap-3">
                         {t(activeVariation.guideTitleKey)}{t("sudokuVariants.xSudokuGuideLinkBtn")}<span aria-hidden="true">→</span>
                     </a>

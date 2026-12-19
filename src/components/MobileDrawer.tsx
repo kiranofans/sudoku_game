@@ -63,20 +63,20 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
             {t("nav.about")}
           </a>
           <a
-            href="/contact"
+            href="/contact/"
             className="p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-200"
             onClick={onClose}
           >
             {t("nav.contact")}
           </a>
           <a
-            href="/faq"
+            href="/faq/"
             className="p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-200"
             onClick={onClose}
           >
             FAQ
           </a>
-          <a href="/detailedGuide"
+          <a href="/detailedGuide/"
             className="p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 
             dark:text-gray-200"
             onClick={onClose}>
@@ -99,14 +99,14 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) => {
         {/* Bottom Nav: Privacy Policy & Terms and Conditions above footer */}
         <nav aria-label="Legal navigation" className="mt-auto pt-4 flex flex-col gap-1 font-medium">
           <a
-            href="/privacyPolicy"
+            href="/privacyPolicy/"
             className="p-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             onClick={onClose}
           >
             Privacy Policy
           </a>
           <a
-            href="/termsAndConditions"
+            href="/termsAndConditions/"
             className="p-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             onClick={onClose}
           >

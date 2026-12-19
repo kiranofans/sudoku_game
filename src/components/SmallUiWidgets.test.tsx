@@ -113,7 +113,7 @@ describe('TipLinkCard', () => {
                 label="Beginner technique"
                 title="Cross-hatching"
                 description="Scan across the 3×3 boxes."
-                href="/crossHatching"
+                href="/crossHatching/"
                 imageSrc="/images/svg/beginner-tips.svg"
                 imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
             />

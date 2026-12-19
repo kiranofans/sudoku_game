@@ -48,7 +48,7 @@ export const HomeSideContent: React.FC = () => {
 
                     <ArrowLinkButtonUI
                         label={t("homePageRightColumn.howItWorksLink")}
-                        href="/detailedGuide"
+                        href="/detailedGuide/"
                     />
                 </section>
 

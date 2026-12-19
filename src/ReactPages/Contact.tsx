@@ -276,7 +276,7 @@ function Contact() {
                                 </p>
 
                                 <div className="flex flex-wrap justify-center gap-x-5 gap-y-3">
-                                    <a href="/detailedGuide"
+                                    <a href="/detailedGuide/"
                                         className="text-sky-600 dark:text-sky-400 hover:underline">
                                         Sudoku Guide
                                     </a>

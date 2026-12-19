@@ -165,7 +165,7 @@ export const InstructionsDropdown: React.FC<{
                     </h3>
                     <div className="">
                         <a
-                            href="/detailedGuide"
+                            href="/detailedGuide/"
                             onClick={() => trackGA4Event('help_link_click', { link_location: 'quick_guide' })}
                             className="inline-flex items-center font-medium text-blue-600 transition hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
                         >

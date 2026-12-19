@@ -76,7 +76,7 @@ function PrivacyPolicy() {
                                     We do not require you to register or create a player account.
                                 </p>
                                 <p>
-                                    If you contact us through the <a href="/contact" className="text-blue-600 dark:text-blue-400 hover:underline">Contact page</a> or by email, we receive the information you choose to send.
+                                    If you contact us through the <a href="/contact/" className="text-blue-600 dark:text-blue-400 hover:underline">Contact page</a> or by email, we receive the information you choose to send.
                                     This may include your email address, name (if you provide it), the subject of your message, and the contents of your message or any attachment.
                                     Please do not send sensitive personal information unless it is necessary for your inquiry.
                                 </p>
@@ -512,7 +512,7 @@ function PrivacyPolicy() {
                                     </a>
                                     <br />
                                     Contact page:{' '}
-                                    <a href="/contact" className="text-blue-600 dark:text-blue-400 hover:underline">
+                                    <a href="/contact/" className="text-blue-600 dark:text-blue-400 hover:underline">
                                         https://sudokuplays.com/contact/
                                     </a>
                                 </p>

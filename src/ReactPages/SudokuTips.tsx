@@ -120,7 +120,7 @@ function SudokuTips() {
                                             label="Beginner Technique"
                                             title="Cross-hatching"
                                             description="Scan across the 3×3 boxes to rule out impossible positions and find where a digit must go."
-                                            href="/crossHatching"
+                                            href="/crossHatching/"
                                             imageSrc="/images/svg/beginner-tips.svg"
                                             imageAlt="Sudoku grid with a row and column highlighted for cross-hatching"
                                         />
@@ -272,7 +272,7 @@ function SudokuTips() {
                     </div>
 
                     <div className="mt-12 text-center text-md text-gray-500 dark:text-gray-400">
-                        Still feeling lost? Check out our <a href="/detailedGuide">
+                        Still feeling lost? Check out our <a href="/detailedGuide/">
                             How SudokuPlays Works</a> guide for more help using the site and playing Sudoku.
 
                     </div>
